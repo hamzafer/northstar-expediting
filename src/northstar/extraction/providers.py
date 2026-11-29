@@ -48,6 +48,10 @@ class LLMCallResult(BaseModel):
     stop_reason: str = "end_turn"
 
 
+class ReplayMissError(KeyError):
+    """The offline replay cache has no answer for this exact prompt (inputs or prompt changed)."""
+
+
 class LLMProvider(Protocol):
     def complete(
         self,
@@ -77,6 +81,11 @@ def load_dotenv_into_env(env_path: Path) -> None:
 
 def prompt_sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def replay_key_hash(system_prompt: str, user_prompt: str) -> str:
+    """Replay key over the FULL prompt (system + user), so any input change misses the cache."""
+    return prompt_sha(f"{system_prompt}\n---\n{user_prompt}")
 
 
 class AnthropicProvider:
@@ -263,7 +272,7 @@ def call_with_replay_and_cap(
     replay_only: bool = True,
 ) -> LLMCallResult:
     """Resolve from replay cache or execute a live call guarded by SpendCap."""
-    p_hash = prompt_sha(f"{system_prompt}\n---\n{user_prompt}")
+    p_hash = replay_key_hash(system_prompt, user_prompt)
     cached = replay_store.get(
         email_id=email_id, call_kind=call_kind, model=model, prompt_hash=p_hash
     )
@@ -271,7 +280,7 @@ def call_with_replay_and_cap(
         return cached
 
     if replay_only or provider is None:
-        raise KeyError(
+        raise ReplayMissError(
             f"Replay cache miss for ({email_id}, {call_kind}, {model}, {p_hash}) "
             "while running in offline replay mode."
         )

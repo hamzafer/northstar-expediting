@@ -10,10 +10,17 @@ from northstar.extraction.providers import (
     load_dotenv_into_env,
     prompt_sha,
 )
-from northstar.extraction.service import draft_message, extract_email, is_ooo_noise, verify_quote
+from northstar.extraction.service import (
+    FatalLLMError,
+    draft_message,
+    extract_email,
+    is_ooo_noise,
+    verify_quote,
+)
 
 __all__ = [
     "AnthropicProvider",
+    "FatalLLMError",
     "LLMCallResult",
     "LLMProvider",
     "OpenAIProvider",

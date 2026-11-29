@@ -106,7 +106,8 @@ def test_late_with_float_stays_quiet_while_rules_baseline_false_alarms() -> None
     res = recompute_schedule(po, extraction, date(2026, 5, 15), cfg)
     assert res.remaining_float_days == 9
     assert res.action == "do_nothing"
-    assert res.rules_baseline_action == "escalate"
+    # The fair no-AI rule also uses float, so it agrees here (no straw-man baseline).
+    assert res.rules_baseline_action == "do_nothing"
 
 
 def test_internal_hold_with_spare_buffer_routes_to_nudge_internal() -> None:
@@ -208,3 +209,45 @@ def test_unblocked_email_with_late_step_date_overrides_optimistic_delivery_claim
     assert res.projected_arrival_date == date(2026, 6, 18)
     assert res.remaining_float_days == -2
     assert res.action == "escalate"
+
+
+def test_vague_window_already_past_is_counted_from_today() -> None:
+    cfg = load_project_config()
+    po = _make_po(po_id="PO-V1", need_by_date=date(2026, 6, 1), activity_float_days=0)
+    ext = EmailExtraction(
+        po_id="PO-V1",
+        current_step="shipping",
+        step_blocked=False,
+        blocker_owner="none",
+        date_precision="vague",
+        vague_window_start=date(2026, 5, 1),
+        vague_window_end=date(2026, 5, 31),
+        vague_phrase="this month",
+        evidence_quote="this month",
+        confidence=0.9,
+        quote_verified=True,
+    )
+    res = recompute_schedule(po, ext, date(2026, 5, 15), cfg)
+    assert res.projected_arrival_date == date(2026, 5, 15)
+    assert res.date_confidence == "vague"
+    assert res.action == "chase_vendor"
+
+
+def test_supplier_who_just_wrote_is_not_quiet() -> None:
+    cfg = load_project_config()
+    po = _make_po(po_id="PO-Q1", last_contact_date=date(2026, 4, 1))
+    ext = EmailExtraction(
+        po_id="PO-Q1",
+        current_step="manufacture",
+        step_blocked=False,
+        blocker_owner="none",
+        claimed_delivery_date=po.promised_date,
+        date_precision="exact",
+        evidence_quote="on track",
+        confidence=0.9,
+        quote_verified=True,
+    )
+    stale = recompute_schedule(po, ext, date(2026, 5, 15), cfg)
+    fresh = recompute_schedule(po, ext, date(2026, 5, 15), cfg, last_heard=date(2026, 5, 14))
+    assert stale.action == "chase_vendor"
+    assert fresh.action == "do_nothing"

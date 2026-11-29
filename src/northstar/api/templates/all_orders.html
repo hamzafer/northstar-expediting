@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block main %}
+<div>
+  <h1>All orders</h1>
+  <p class="muted lede">Every open order on this project, rechecked last night. Sorted by spare days, least first.</p>
+</div>
+<form method="get" action="/all-orders" class="filters" id="filters"
+      hx-get="/all-orders" hx-trigger="input changed delay:150ms from:#f-search, change from:select" hx-target="#orders-table" hx-select="#orders-table" hx-swap="outerHTML" hx-push-url="true">
+  <div class="filter-field" style="flex:1 1 240px;max-width:320px;">
+    <label for="f-search" class="muted">Search</label>
+    <input id="f-search" name="q" class="ctrl" type="search" placeholder="PO, item or supplier" value="{{ q }}" autocomplete="off">
+  </div>
+  <div class="filter-field">
+    <label for="f-region" class="muted">Region</label>
+    <select id="f-region" name="region" class="ctrl">
+      {% for value, label in [("ALL","All regions"),("NA","North America"),("EU","Europe"),("ME","Middle East"),("APAC","Asia-Pacific")] %}
+      <option value="{{ value }}" {{ 'selected' if region == value }}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filter-field">
+    <label for="f-step" class="muted">Current step</label>
+    <select id="f-step" name="step" class="ctrl">
+      {% for value, label in [("ALL","All steps"),("drawing_approval","Drawing approval"),("manufacture","Manufacture"),("inspection","Inspection"),("shipping","Shipping")] %}
+      <option value="{{ value }}" {{ 'selected' if step == value }}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <input type="hidden" name="view" value="{{ view_filter }}">
+  <div class="chip-filters">
+    <a class="btn btn-pill {{ 'dark' if view_filter == 'all' }}" href="/all-orders?view=all">All {{ total }}</a>
+    <a class="btn btn-pill {{ 'dark' if view_filter == 'needs' }}" href="/all-orders?view=needs">Needs you {{ needs_total }}</a>
+    <a class="btn btn-pill {{ 'dark' if view_filter == 'quiet' }}" href="/all-orders?view=quiet">Quiet suppliers {{ quiet_total }}</a>
+  </div>
+</form>
+<div id="orders-table">
+<div class="card" style="padding:0;overflow:hidden;">
+  <div class="tbl-wrap">
+    <table class="grid-tbl orders-tbl">
+      <thead><tr><th>Order</th><th>Supplier</th><th>Region</th><th>Current step</th><th>Needed on site</th><th>Projected</th><th style="text-align:right;">Spare days</th><th>Status</th><th>Last heard</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td class="nowrap"><a href="/needs-you?po={{ r.po_id }}" style="font-weight:600;">{{ r.po_id }}</a> {{ r.item }}</td>
+          <td>{{ r.vendor }}</td>
+          <td>{{ r.region }}</td>
+          <td>{{ r.step }}</td>
+          <td class="nowrap">{{ r.needed }}</td>
+          <td class="nowrap {{ r.projected_tone }}">{{ r.projected }}</td>
+          <td class="num {{ r.spare_tone }}" style="text-align:right;font-weight:600;" {% if r.spare_note %}title="{{ r.spare_note }}"{% endif %}>{{ r.spare }}{% if r.spare_note %}<sup class="muted">*</sup>{% endif %}</td>
+          <td><span class="pill pill-{{ r.status_tone }}">{{ r.status }}</span></td>
+          <td class="nowrap {{ r.last_heard_tone }}">{{ r.last_heard }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="9" class="muted" style="padding:20px;text-align:center;">No orders match these filters.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="head-row muted" style="font-size:13px;margin-top:12px;">
+  <span>Showing {{ rows|length }} of {{ total }}</span>
+  <span>Spare days = needed on site minus projected arrival, plus schedule float (* float absorbs a late arrival; hover for detail). Worked out by code, not the AI.</span>
+</div>
+</div>
+{% endblock %}

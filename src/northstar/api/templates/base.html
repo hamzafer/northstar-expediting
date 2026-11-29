@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }} · NorthStar Procurement Expediting</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/app.css?v={{ asset_v }}">
+<script src="/static/htmx.min.js" defer></script>
+</head>
+<body hx-boost="true" hx-indicator="#busy">
+<div class="shell" data-screen="{{ screen }}">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="NorthStar"><path d="M13 1 L15.6 10.4 L25 13 L15.6 15.6 L13 25 L10.4 15.6 L1 13 L10.4 10.4 Z" fill="#0B5FA5"></path></svg>
+      <span class="brand-name">NorthStar</span>
+      <span class="sep"></span>
+      <span class="muted" style="font-weight:500;">Procurement Expediting</span>
+    </div>
+    <span class="proj-btn" title="One project in this demo">{{ project_name }}</span>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span class="muted num" id="hdr-date">{{ header_date }} · {{ last_run }}</span>
+      <div class="user-chip">
+        <span class="avatar">MK</span>
+        <span style="font-weight:500;">Mara K., expediter</span>
+      </div>
+    </div>
+  </header>
+  <div class="body-row">
+    <nav class="sidebar" aria-label="Main">
+      <a href="/needs-you" class="{{ 'active' if screen == 'needs_you' }}">Needs you <span class="badge-red" id="nav-badge">{{ needs_count }}</span></a>
+      <a href="/all-orders" class="{{ 'active' if screen == 'all_orders' }}">All orders</a>
+      <a href="/activity" class="{{ 'active' if screen == 'activity' }}">Activity</a>
+      <span class="nav-group">For the team running it</span>
+      <a href="/accuracy" class="{{ 'active' if screen == 'accuracy' }}">Accuracy</a>
+      <a href="/health" class="{{ 'active' if screen == 'health' }}">Health</a>
+      <div class="side-meta">
+        <strong style="color:#15232D;">This project</strong>
+        <span>{{ order_count }} open orders</span>
+        <span>4 regional systems</span>
+        <span>Mailbox: read-only</span>
+      </div>
+    </nav>
+    <main class="content" id="app-main">
+      {% if store_error %}<div class="store-error" role="alert">{{ store_error }}</div>{% endif %}
+      {% block main %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% if toast %}<div class="toast show" role="status">{{ toast }}</div>{% endif %}
+<div id="busy" class="busy" aria-hidden="true"></div>
+<script>
+  // Busy states: once htmx has collected the form (so the clicked button's value is sent),
+  // relabel that button ("Sending…") and lock the form until the new page arrives.
+  document.addEventListener("htmx:beforeRequest", function (e) {
+    var form = e.target.closest && e.target.closest("form.busy-form");
+    if (!form) return;
+    var btn = e.detail.requestConfig && e.detail.requestConfig.triggeringEvent &&
+              e.detail.requestConfig.triggeringEvent.submitter;
+    form.classList.add("is-busy");
+    if (btn && btn.dataset.busy) { btn.dataset.label = btn.textContent; btn.textContent = btn.dataset.busy; btn.classList.add("is-busy-btn"); }
+    form.querySelectorAll("button, textarea, select").forEach(function (el) { el.setAttribute("aria-disabled", "true"); });
+  });
+  document.addEventListener("htmx:responseError", function () {
+    document.querySelectorAll("form.is-busy").forEach(function (f) { f.classList.remove("is-busy"); });
+  });
+  // Drop the one-time ?done= flag so a reload does not repeat the toast.
+  (function () {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has("done")) { u.searchParams.delete("done"); history.replaceState(null, "", u.toString()); }
+  })();
+</script>
+</body>
+</html>

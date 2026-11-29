@@ -10,7 +10,7 @@ def test_workspace_loads_demo_offline_and_routes_hero_orders(tmp_path: Path) -> 
     sink = TelemetrySink(log_path=tmp_path / "telemetry.jsonl")
     ws = load_workspace(telemetry=sink, decisions_log_path=tmp_path / "decisions.jsonl")
 
-    assert len(ws.orders) == 32
+    assert len(ws.orders) == 33
     assert ws.orders["PO-4471"].schedule.action == "escalate"
     assert ws.orders["PO-4471"].draft is not None
     assert ws.orders["PO-4502"].schedule.action == "escalate"

@@ -75,7 +75,11 @@ class EmailExtraction(BaseModel):
     blocker_owner: BlockerOwner
     claimed_delivery_date: date | None = None
     step_expected_done_date: date | None = None
+    blocked_until_date: date | None = None
     date_precision: DatePrecision
+    vague_window_start: date | None = None
+    vague_window_end: date | None = None
+    vague_phrase: str | None = None
     evidence_quote: str
     confidence: float = Field(ge=0.0, le=1.0)
     quote_verified: bool = False
@@ -85,12 +89,17 @@ class EmailExtraction(BaseModel):
     ) = None
 
 
+DateConfidence = Literal["firm", "vague", "erp_only"]
+
+
 class ScheduleAssessment(BaseModel):
     """Deterministic 4-step domino math and routing outcome."""
 
     po_id: str
     projected_arrival_date: date
     remaining_float_days: int
+    date_confidence: DateConfidence = "firm"
+    vague_phrase: str | None = None
     action: ActionKind
     recipient: Literal["none", "vendor", "internal_engineer", "project_manager", "expediter"]
     math_trace: list[str]
@@ -105,6 +114,7 @@ class DraftMessage(BaseModel):
     recipient: str
     subject: str
     body: str
+    failure_reason: Literal["truncated_max_tokens", "parse_error", "provider_error"] | None = None
 
 
 # --- Discriminated Union: Action Outcomes ---

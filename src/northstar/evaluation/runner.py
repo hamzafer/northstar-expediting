@@ -1,7 +1,10 @@
 """Evaluation harness & multi-model benchmark runner (Rules Baseline vs Claude frontier models)."""
 
 import argparse
+import hashlib
 import json
+import math
+import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,10 +18,10 @@ from northstar.extraction import (
     AnthropicProvider,
     LLMProvider,
     ReplayStore,
-    draft_message,
     extract_email,
     load_dotenv_into_env,
 )
+from northstar.extraction.service import DRAFT_PROMPT, EXTRACT_PROMPT
 from northstar.ingestion import clean_pos
 from northstar.schedule import recompute_schedule, rules_baseline, rules_baseline_regex
 from northstar.schemas import GroundTruthRecord, PurchaseOrder, VendorEmail
@@ -75,6 +78,74 @@ class ModelEvalSummary(BaseModel):
     cost_per_po_usd: float
     by_bucket: list[BucketScore]
     failure_cases: list[FailureCase] = Field(default_factory=list)
+    critical_slip_recall_ci95: tuple[float, float] = (0.0, 1.0)
+    false_alarm_rate_ci95: tuple[float, float] = (0.0, 1.0)
+    false_alarms: int = 0
+    false_alarm_pool: int = 0
+    draft_failures: int = 0
+
+
+SELECTION_RULE = (
+    "Highest critical-slip recall, then lowest false-alarm rate, then highest action accuracy; "
+    "the cheaper model wins any remaining tie."
+)
+
+
+def select_default_model(models: list["ModelEvalSummary"]) -> str | None:
+    """Pick the default model: best accuracy regardless of cost, cheaper wins a tie."""
+    if not models:
+        return None
+    best = min(
+        models,
+        key=lambda m: (
+            -m.critical_slip_recall,
+            m.false_alarm_rate,
+            -m.action_accuracy,
+            m.total_cost_usd,
+        ),
+    )
+    return best.model
+
+
+def wilson_ci95(successes: int, total: int) -> tuple[float, float]:
+    """95% Wilson score interval for a proportion (honest error bars on small eval sets)."""
+    if total == 0:
+        return (0.0, 1.0)
+    z = 1.96
+    phat = successes / total
+    denom = 1 + z * z / total
+    centre = (phat + z * z / (2 * total)) / denom
+    half = z * math.sqrt(phat * (1 - phat) / total + z * z / (4 * total * total)) / denom
+    return (round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4))
+
+
+def _git_sha() -> str | None:
+    try:
+        sha = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", "src", "prompts", "config", "data/eval"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return f"{sha}+uncommitted" if dirty else (sha or None)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _dir_sha(directory: Path) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(directory.glob("*.json")):
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
 
 
 class EvalRunSummary(BaseModel):
@@ -87,6 +158,11 @@ class EvalRunSummary(BaseModel):
     rules_baseline: ModelEvalSummary
     rules_baseline_regex: ModelEvalSummary | None = None
     models: list[ModelEvalSummary]
+    selected_model: str | None = None
+    selection_rule: str = SELECTION_RULE
+    git_sha: str | None = None
+    eval_set_sha: str | None = None
+    prompt_files: dict[str, str] = Field(default_factory=dict)
 
 
 def run_eval(
@@ -160,6 +236,10 @@ def run_eval(
         rules_baseline=rules_summary,
         rules_baseline_regex=regex_summary,
         models=model_summaries,
+        selected_model=select_default_model(model_summaries),
+        git_sha=_git_sha(),
+        eval_set_sha=_dir_sha(target_dir),
+        prompt_files={"extract": EXTRACT_PROMPT, "draft": DRAFT_PROMPT},
     )
 
     if save_run_dir is not None:
@@ -184,50 +264,23 @@ def populate_demo_replay(
     demo_dir: Path = DEFAULT_DEMO_DIR,
     llm_log_path: Path = DEFAULT_LLM_LOG,
 ) -> dict[str, int]:
-    """Run live extraction + post-routing drafting on data/demo/ and cache in model-output/."""
-    store = ReplayStore(replay_dir)
-    raw_pos = json.loads((demo_dir / "raw_pos.json").read_text(encoding="utf-8"))
-    po_by_id = {po.po_id: po for po in clean_pos(raw_pos, config).cleaned}
-    emails = [
-        VendorEmail.model_validate(e)
-        for e in json.loads((demo_dir / "emails.json").read_text(encoding="utf-8"))
-    ]
+    """Run the demo workspace live (both rounds) so the replay cache holds exactly its prompts."""
+    from northstar.review.store import ReviewWorkspace
 
-    extracted = 0
-    drafted = 0
-    for em in emails:
-        if not em.po_id or em.po_id not in po_by_id:
-            continue
-        po = po_by_id[em.po_id]
-        ext, _ = extract_email(
-            em,
-            po,
-            config,
-            model=config.llm.default_model,
-            replay_store=store,
-            provider=provider,
-            spend_cap=spend_cap,
-            replay_only=False,
-            llm_log_path=llm_log_path,
-        )
-        extracted += 1
-        sched = recompute_schedule(po, ext, config.reference_today, config)
-        draft, _ = draft_message(
-            po,
-            ext,
-            sched,
-            config,
-            email_id=em.email_id,
-            model=config.llm.default_model,
-            replay_store=store,
-            provider=provider,
-            spend_cap=spend_cap,
-            replay_only=False,
-            llm_log_path=llm_log_path,
-        )
-        if draft is not None:
-            drafted += 1
-    return {"extracted": extracted, "drafted": drafted}
+    ws = ReviewWorkspace(
+        config=config,
+        demo_dir=demo_dir,
+        replay_dir=replay_dir,
+        provider=provider,
+        spend_cap=spend_cap,
+        llm_log_path=llm_log_path,
+    )
+    ws.run_next_day()
+    calls = ws.llm_calls
+    return {
+        "extracted": sum(1 for c in calls if c.gen_ai_operation_name == "extract"),
+        "drafted": sum(1 for c in calls if c.gen_ai_operation_name == "draft"),
+    }
 
 
 def _eval_rules_baseline(
@@ -335,7 +388,9 @@ def _eval_llm_model(
                     call_res.cache_creation_input_tokens,
                 )
             )
-        sched = recompute_schedule(po, ext, config.reference_today, config)
+        sched = recompute_schedule(
+            po, ext, config.reference_today, config, last_heard=email.sent_date
+        )
         latency_ms = call_res.latency_ms if call_res else 0.0
         cost_usd = call_res.cost_usd if call_res else 0.0
         outcomes.append(
@@ -396,6 +451,8 @@ def _aggregate_metrics(
         if gt.bucket in ("on_track", "late_with_float")
     ]
     false_alarms = sum(1 for _, act in non_crit_pool if act == "escalate")
+    recall_ci = wilson_ci95(crit_caught, crit_total)
+    fa_ci = wilson_ci95(false_alarms, len(non_crit_pool))
     false_alarm_rate = false_alarms / len(non_crit_pool) if non_crit_pool else 0.0
 
     non_noise = [(gt, qv) for gt, _, qv, _, _, _ in outcomes if not gt.is_ooo_noise]
@@ -480,6 +537,10 @@ def _aggregate_metrics(
         cost_per_po_usd=cost_per_po,
         by_bucket=by_bucket,
         failure_cases=failures,
+        critical_slip_recall_ci95=recall_ci,
+        false_alarm_rate_ci95=fa_ci,
+        false_alarms=false_alarms,
+        false_alarm_pool=len(non_crit_pool),
     )
 
 
@@ -539,6 +600,7 @@ def main() -> None:
     parser.add_argument("--gate", action="store_true", help="Exit non-zero if eval gates fail.")
     parser.add_argument("--save-run", action="store_true", help="Save run artifact under runs/.")
     parser.add_argument("--populate-demo", action="store_true", help="Populate demo replay cache.")
+    parser.add_argument("--demo-only", action="store_true", help="Only populate demo replay.")
     parser.add_argument("--models", type=str, default=None, help="Comma-separated model override.")
     args = parser.parse_args()
 
@@ -556,6 +618,13 @@ def main() -> None:
     if args.live:
         load_dotenv_into_env(REPO_ROOT / ".env")
         provider = AnthropicProvider()
+
+    if args.demo_only:
+        if provider is None:
+            sys.exit("--demo-only needs --live")
+        counts = populate_demo_replay(config=cfg, provider=provider, spend_cap=cap)
+        print(f"Demo replay populated: {counts} (live spend=${cap.spent_usd:.4f})")
+        return
 
     summary, _ = run_eval(
         DEFAULT_EVAL_DIR,

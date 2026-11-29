@@ -1,4 +1,4 @@
-.PHONY: setup test lint format format-check typecheck check eval verify dev
+.PHONY: setup test lint format format-check typecheck check eval verify dev serve serve-redis snapshot e2e
 
 setup:
 	uv sync
@@ -27,3 +27,16 @@ verify: check eval
 
 dev:
 	uv run uvicorn northstar.api.app:app --reload --port 8000
+
+snapshot:
+	uv run python -c "from northstar.review.demo import write_snapshot; write_snapshot()"
+
+serve:
+	scripts/serve.sh
+
+serve-redis:
+	scripts/serve.sh --redis
+
+# Browser e2e (Playwright + local Chrome). BASE_URL=https://... runs it against a deployment.
+e2e:
+	uv run pytest -m e2e tests/e2e -p no:cacheprovider

@@ -1,542 +1,902 @@
 [
   {
-    "email_id": "EM-E001",
-    "po_id": "PO-8001",
-    "sender": "astrid@nordflopumps.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8001 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nQuick combined update on our two active packages for Harbor Terminal.\n\n1) PO-8901 is currently delayed at customs and will not arrive until 28/06/2026.\n2) For PO-8001 (Chilled water pumps), all shop tests passed yesterday with zero punch items, and our carrier confirmed site arrival on 14 Jun 2026 as planned.\n\nLet us know if gate access paperwork is needed before dispatch.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.",
+    "email_id": "EM-V001",
+    "po_id": "PO-7097",
+    "sender": "a.fahmy@niledeltatrafo.com.eg",
+    "sent_date": "2026-05-02",
+    "subject": "PO-7097 - revised delivery date 20/06/2026",
+    "body": "Dear Sirs,\n\nWe inform you that the delivery of the berth 2 auxiliary transformers is revised from 10/06/2026 to 20/06/2026, because of the holiday period in our factory.\n\nAll other terms remain the same.\n\nBest regards,\nAhmed Fahmy\nContracts Department\nNile Delta Transformers S.A.E., 10th of Ramadan City",
     "round": 1
   },
   {
-    "email_id": "EM-E002",
-    "po_id": "PO-8002",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8002 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nGood news closing the loop on PO-8002: the sub-vendor backlog we mentioned last week was cleared over the weekend. Final inspection is signed off and the Backup diesel generator loaded onto the truck for delivery on 15/06/2026.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems\n\n> On 08 May 2026, Mara K. wrote:\n> Hearing rumours of a 10-day delay pushing arrival to 29 June 2026. Please confirm.",
+    "email_id": "EM-V002",
+    "po_id": "PO-7019",
+    "sender": "gil.navarro@mwpump.com",
+    "sent_date": "2026-05-04",
+    "subject": "PO-7019 new build completion",
+    "body": "Hello,\n\nSmall change on PO-7019. Our machine shop got behind on the volutes, so the pumps will finish manufacturing on June 1 rather than mid-May. Test and freight are as before.\n\nGil Navarro\nMountain West Pump & Supply, Salt Lake City",
     "round": 1
   },
   {
-    "email_id": "EM-E003",
-    "po_id": "PO-8003",
-    "sender": "hannah@borealthermal.com",
+    "email_id": "EM-V003",
+    "po_id": "PO-7038",
+    "sender": "jess@perthfence.com.au",
+    "sent_date": "2026-05-05",
+    "subject": "7038",
+    "body": "Hi,\n\nHoarding panels on 7038 will land 30 May, not 22 May. Truck availability.\n\nJess\nPerth Fence Hire & Supply",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V004",
+    "po_id": "PO-7077",
+    "sender": "a.qahtani@riyadhpumps.sa",
+    "sent_date": "2026-05-06",
+    "subject": "PO-7077 Sump Pumps Status",
+    "body": "Dear Valued Customer,\n\nWith reference to PO-7077, we would like to update you that the motors are wound and the pumps assembly is going on. The manufacturing will be finished on 25th May 2026, and the testing and transportation follow the plan.\n\nWe noticed one spelling mistake in the nameplate drawing (the tag number has an extra zero). We correct it in the engraving, no change in the program.\n\nBest regards,\nAbdullah Al-Qahtani\nSales Engineer\nRiyadh Industrial Pumps Est., 2nd Industrial City",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V005",
+    "po_id": "PO-7094",
+    "sender": "sales@gulfshield.bh",
+    "sent_date": "2026-05-07",
+    "subject": "PO-7094 fencing material loading",
+    "body": "Dear NorthStar Team,\n\nKindly note all fencing panels, posts and the razor wire for PO-7094 is completed and inspection done by our QA on 5th May. Material is loading in containers today, two 40ft.\n\nVessel sailing from Khalifa bin Salman port on 12th May and the containers reach to your site by 24/05/2026 as per forwarder schedule. BL copy we will share after sailing.\n\nThanks and regards\nMohammed Al-Sayed\nSales Department\nGulf Shield Fencing Co. W.L.L.\nManama, Kingdom of Bahrain",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V006",
+    "po_id": "PO-7095",
+    "sender": "hilal.balushi@omansteelfab.om",
+    "sent_date": "2026-05-07",
+    "subject": "Delay notification - PO-7095",
+    "body": "Dear Sir,\n\nThis is to notify a delay for the substation cable trays, PO-7095. The galvanizing plant in Sohar has a big backlog after a breakdown, and our trays are waiting in queue.\n\nOur revised delivery date is 28th June 2026. We have asked the galvanizer for priority and will inform if any improvement.\n\nYours faithfully,\nHilal Al Balushi\nProduction Planning\nOman Steel Fabrication LLC, Rusayl",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V007",
+    "po_id": "PO-7002",
+    "sender": "lpetersen@prairiediesel.com",
+    "sent_date": "2026-05-08",
+    "subject": "Status: PO-7002 genset / PO-7105 enclosure",
+    "body": "Hello NorthStar,\n\nHere's where things stand on your two orders with us.\n\nPO-7002, the 750 kW black-start unit: engine and alternator are coupled on the skid and wiring is underway. We expect to finish the build June 12, load bank test right after, and we are holding a delivery date of June 30. Nothing has changed there.\n\nPO-7105, the sound-attenuated enclosure, is running behind. The panel line had a press failure and those enclosures are about two weeks late. I know they go together on site, so I'll ask our shop to ship the generator on its own skid so you can set it first.\n\nThanks,\nLars Petersen\nCustomer Service Lead\nPrairie Diesel Works, Fargo ND",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V008",
+    "po_id": "PO-7017",
+    "sender": "m.zielinski@keystoneperimeter.com",
+    "sent_date": "2026-05-08",
+    "subject": "PO-7017 - we're going to miss 5/26",
+    "body": "Hi folks,\n\nBeing upfront with you: we are going to miss the May 26 delivery on PO-7017. Our crash-rated post supplier failed their own weld inspection and we had to re-order. Revised delivery to the harbor terminal is June 9.\n\nI'll send weekly updates until it ships.\n\nMark Zielinski\nKeystone Perimeter Products\nAllentown, PA | (610) 555-0133",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V009",
+    "po_id": "PO-7025",
+    "sender": "j.vandijk@frigotherm.nl",
+    "sent_date": "2026-05-08",
+    "subject": "RE: PO-7025 chillers",
+    "body": "Hello,\n\nBoth chillers for PO-7025 are on the assembly line with compressors installed. Refrigerant piping and the control panels are next, and the build will be done on 3 June. Factory run test is three days and transport to the harbour five days.\n\nSo we stay with 11 June for delivery.\n\nMet vriendelijke groet,\nJoost van Dijk\nProjectleider\nFrigotherm Nederland B.V. | Tilburg\n\n> On 2 April, Joost van Dijk wrote:\n> The compressors from our supplier are three weeks late, we are working on a recovery plan and will advise.\n> > On 1 April, NorthStar Expediting wrote:\n> > Please confirm compressor status.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V010",
+    "po_id": "PO-7087",
+    "sender": "y.alenezi@kepco-kw.com",
+    "sent_date": "2026-05-08",
+    "subject": "PO-7087 inspection call",
+    "body": "Dear Sir,\n\nWe have raised the inspection call for berth 4 switchgear. The client's appointed inspector has replied that the earliest availability is 1st June, and the witness test will take three days, finishing on 03/06/2026.\n\nThe panels are tested internally and fully ready, we will dispatch on the same day the inspection release note is issued.\n\nRegards,\nYousef Al-Enezi\nQC Engineer\nKuwait Electrical Panels Co., Shuwaikh",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V011",
+    "po_id": "PO-7007",
+    "sender": "MAILER-DAEMON@mail.northstar-construct.com",
+    "sent_date": "2026-05-09",
+    "subject": "Undeliverable: PO-7007 expediting query",
+    "body": "Delivery has failed to these recipients or groups:\n\nh.devries@rotterdamvalve.nl\nThe email address you entered couldn't be found. Please check the recipient's email address and try to resend the message.\n\nDiagnostic information for administrators:\nRemote server returned '550 5.1.1 RESOLVER.ADR.RecipNotFound; not found'",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V012",
+    "po_id": "PO-7032",
+    "sender": "k.alharbi@saudifluid.com.sa",
+    "sent_date": "2026-05-09",
+    "subject": "PO-7032 production report",
+    "body": "Dear Sir,\n\nWeekly production report for the desalination feed pumps:\n\n- Casings: machined\n- Rotors: balanced\n- Mechanical seals: our seal supplier in Germany confirms they arrive to us on 2nd June\n- Final assembly: completed 06/06/2026 after the seals arrive\n\nThe program after assembly is as per contract.\n\nBest regards,\nKhalid Al-Harbi\nPlanning Engineer\nSaudi Fluid Engineering Co., Dammam",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V013",
+    "po_id": "PO-7056",
+    "sender": "f.alhashimi@gulfswitchgear.ae",
+    "sent_date": "2026-05-09",
+    "subject": "PO-7056 delivery plan",
+    "body": "Dear Sir,\n\nPlease be informed that the RMUs of PO-7056 are in final assembly. We plan the delivery in the first half of next month, and the exact date will be fixed after the routine test.\n\nBest regards,\nFaisal Al Hashimi\nGulf Switchgear Industries, Abu Dhabi",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V014",
+    "po_id": "PO-7096",
+    "sender": "r.pillai@muscataircon.om",
+    "sent_date": "2026-05-09",
+    "subject": "PO-7096 drawings resubmission",
+    "body": "Dear Sir,\n\nOur consultant asked to add the fresh air damper to the drawings, so the drawing approval of PO-7096 takes longer than planned. We resubmit tomorrow and the approval is expected by 20/05/2026.\n\nAfter this, the normal manufacturing time applies.\n\nRegards,\nRajeev Pillai\nTechnical Office\nMuscat Air Conditioning LLC, Ghala",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V015",
+    "po_id": "PO-7099",
+    "sender": "g.khoury@levantelectric.com.lb",
+    "sent_date": "2026-05-09",
+    "subject": "PO-7099 – revised delivery 05/08/2026",
+    "body": "Dear Expediting Team,\n\nWe have reviewed the production plan for the 10 MVA shore power transformer. Because of the late arrival of the copper conductor, we are not able to keep the July date.\n\nOur revised and committed delivery is 05/08/2026 to your site. We will share the weekly progress photos from now on.\n\nBest regards,\nGeorges Khoury\nProject Manager, Levant Electric Industries SAL, Beirut",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V016",
+    "po_id": "PO-7015",
+    "sender": "s.khan@emiratesheavygen.ae",
+    "sent_date": "2026-05-10",
+    "subject": "PO-7015: delivery moves to 20 June",
+    "body": "Dear all,\n\nPlease note that PO-7015 delivery moves to 20 June 2026. During the first FAT run the governor on genset no. 2 was hunting at 75% load and we have decided to replace the controller rather than tune it on site.\n\nThe replacement controller is in our store, so the retest is a formality. But with the retest, packing and the sea leg, 20/06/2026 is the earliest realistic arrival and that is the date I am giving you.\n\nRegards,\nSameer Khan\nHead of Project Execution\nEmirates Heavy Gen FZE, Jebel Ali Free Zone",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V017",
+    "po_id": "PO-7021",
+    "sender": "n.alansari@bpm-bahrain.com",
+    "sent_date": "2026-05-10",
+    "subject": "PO-7021 - FAT witness date",
+    "body": "Dear Team,\n\nThe reefer yard gensets are fully assembled and pre-tested internally, all good. We are only waiting the FAT witness.\n\nYour third party inspection agency informed us that their engineer is now available on 8th to 10th June instead of the slot we had in May. We accepted the new slot and the FAT will close on 10/06/2026. Everything is ready from our side.\n\nBest regards,\nNasser Al-Ansari\nProject Engineer\nBahrain Power Machinery W.L.L., Sitra",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V018",
+    "po_id": "PO-7055",
+    "sender": "m.darwish@alfajr-eng.sa",
+    "sent_date": "2026-05-10",
+    "subject": "PO-7055 status",
+    "body": "Dear Customer,\n\nWe are working on the lighting generators of PO-7055 with full team. The canopy fabrication took more time than expected. Delivery is expected sometime in the second half of June, insha'Allah, and we will confirm exact date after the load test.\n\nRegards,\nMahmoud Darwish\nAl Fajr Engineering Est., Dammam",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V019",
+    "po_id": "PO-7072",
+    "sender": "h.ibrahim@dohametal.qa",
+    "sent_date": "2026-05-10",
+    "subject": "PO-7072 inspection",
+    "body": "Dear NorthStar,\n\nCrane rail trays are galvanized and stacked. The coating thickness inspection by the TPI is now fixed on 28/05/2026, as the inspector was busy with another project in our yard.\n\nWe dispatch after the release.\n\nRegards,\nHassan Ibrahim\nDoha Metal Industries, Mesaieed",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V020",
+    "po_id": "PO-7084",
+    "sender": "support@kyushuheavy.jp",
+    "sent_date": "2026-05-10",
+    "subject": "[Ticket #KHE-88213] Thanks, received - PO-7084",
+    "body": "Thank you for contacting Kyushu Heavy Electric customer support.\n\nYour request has been received and logged as ticket KHE-88213. A member of our team will respond within two business days. Please keep the ticket number in the subject line of any reply.\n\nThis is an automated message, please do not reply.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V021",
+    "po_id": "PO-7100",
+    "sender": "r.menon@alnoorpower.ae",
+    "sent_date": "2026-05-10",
+    "subject": "PO 7100 - Genset dispatched",
+    "body": "Dear Sir/Madam,\n\nWe are pleased to inform that the 1500 kVA generator under PO 7100 left our Sharjah yard yesterday on a low-bed trailer and is now in transit. ETA at your harbour site is 28-05-2026, the driver will call the site 24 hours before.\n\nOne small point: during final walkdown our QC found one canopy door hinge slightly bent. A replacement hinge is packed in the spares box and our technician will fit it during commissioning. This does not affect the set or the delivery.\n\nBest regards,\nRajesh Menon\nLogistics Executive\nAl Noor Power Systems LLC, Sharjah, UAE",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V022",
+    "po_id": "PO-7001",
+    "sender": "betsy.ramirez@lonestartray.com",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7001 aluminum tray - on schedule",
+    "body": "Hi there,\n\nJust checking in on PO-7001. Extrusions arrived from the mill last week and the welding crew is about halfway through the straight sections. Fittings are cut.\n\nWe should wrap up production on Thursday of next week, May 21. Then a quick two-day dimensional and finish check and it goes on our own flatbed, five days to you. That keeps us on the 5/28 date in your system.\n\nHave a great week,\nBetsy Ramirez\nInside Sales | Lone Star Tray & Strut | Houston, TX",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V023",
+    "po_id": "PO-7003",
+    "sender": "projects@qcs-qatar.com",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7003 revised submittal",
+    "body": "Dear Sir,\n\nAs discussed, we are revising the gatehouse split unit submittal to include the condensate pump detail. Revised drawings go to you on 18 May and our consultant expects final approval by 20/05/2026.\n\nProduction slot of 14 days is already reserved with the factory, so after approval the plan is unchanged. We are confident for the June date.\n\nRegards,\nFatima Rahman\nProjects Coordinator\nQatar Cooling Solutions W.L.L.\nIndustrial Area Street 24, Doha",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V024",
+    "po_id": "PO-7004",
+    "sender": "s.weber@lueftung-rhein.de",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7004 offene Punkte",
+    "body": "Dear Mr. or Ms.,\n\nThank you for the nice cooperation so far. For PO-7004 we have one open point: we still need the confirmed duct connection dimensions from your MEP lead. Our design department can only finalize the fan housings with this information, and the drawings stay open until then.\n\nWhen we receive the dimensions, we will send the final drawings within one day.\n\nFreundliche Grüße\nSabine Weber\nTechnischer Vertrieb\nLüftungstechnik Rhein GmbH, Köln",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V025",
+    "po_id": "PO-7006",
+    "sender": "a.burke@cumberlandpower.com",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7006 revised delivery 6/24",
+    "body": "Hello,\n\nPO-7006 delivery is moving from June 15 to June 24. The radiator vendor shipped the wrong core size and the correct one is on its way. Everything else on the unit is complete.\n\nApologies for the change.\n\nAlan Burke\nCumberland Engine & Power, Knoxville TN",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V026",
+    "po_id": "PO-7008",
+    "sender": "planning@sharjahsteel.ae",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7008 galvanizing",
+    "body": "Dear Sir,\n\nThe trays of PO-7008 are fabricated and waiting at the galvanizer. They have a backlog and we can't say yet when our batch goes in the bath. When it is done we will finish the order.\n\nRegards,\nPlanning Department\nSharjah Steel Products LLC",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V027",
+    "po_id": "PO-7016",
+    "sender": "h.petersen@zaunbau-nord.de",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7016 Verzinkung",
+    "body": "Dear Sir or Madam,\n\nThe posts for PO-7016 are still at the galvanizing plant, which is running about one week behind. We do not have a new date from them yet. The mesh rolls are finished and waiting.\n\nWe will report as soon as the posts are back.\n\nMit freundlichen Grüßen\nHauke Petersen\nZaunbau Nord GmbH, Husum",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V028",
+    "po_id": "PO-7030",
+    "sender": "c.moreau@pompesvallee.fr",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7030 avancement",
+    "body": "Hello,\n\nGood progress this month on PO-7030: the motors are here, the baseplates are painted and the mechanical seals are in stock.\n\nThe impeller castings are still at the foundry in Lyon. They confirm shipment to us on 29 May, and the assembly will take about ten days after the castings arrive, so assembly is finished on 8 June. We are then ready for the performance test.\n\nBien cordialement,\nCamille Moreau\nChargée d'affaires\nPompes Vallée S.A.S., Saint-Étienne",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V029",
+    "po_id": "PO-7034",
+    "sender": "sigrid.haugland@brekke-pumpe.no",
+    "sent_date": "2026-05-11",
+    "subject": "RE: PO-7034 intake pumps - status",
+    "body": "Hi Expediting team,\n\nQuick status on PO-7034 (2 x seawater intake pumps). Both pump casings are machined and the rotating assemblies went into balancing on Friday. Manufacture should be complete on 5 June, after which the hydro and performance test takes about four days in our Stavanger test bay. Road transport to the harbour is roughly a week, so delivery to site lands on 16 June.\n\nThe casting problem from March is behind us, the replacement castings passed NDT without remarks.\n\nMed vennlig hilsen\nSigrid Haugland\nProject Coordinator | Brekke Pumpeservice AS\n+47 51 88 40 12\n\n-----Original Message-----\nFrom: NorthStar Expediting\nSent: 18 March 2026 09:14\n> Sigrid, can you confirm the impact of the casting rejection on the schedule?\n\n> From: Sigrid Haugland\n> Unfortunately the volute casting failed NDT and we expect a delay of approx. 3 weeks on manufacture. We will revert with a recovery plan.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V030",
+    "po_id": "PO-7036",
+    "sender": "t.alzahrani@aggenerators.com",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7036 fuel tank option",
+    "body": "Dear Sir,\n\nFor PO-7036, the engine and alternator are on the base frame. Production is stopped at the fuel tank, because we are waiting your confirmation if you want the 8-hour or the 24-hour belly tank. Our quotation had both options.\n\nThe schedule will move by the days we wait. Please confirm the option to us.\n\nBest regards,\nTurki Al-Zahrani\nSales Engineer\nArabian Gulf Generators Co., Jeddah",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V031",
+    "po_id": "PO-7039",
+    "sender": "javier.ortega@bombasibericas.es",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7039 - nueva fecha de entrega / new delivery date",
+    "body": "Dear NorthStar team,\n\nI regret to inform you that the ballast pumps for PO-7039 will be late. The production of the pump shafts needed to be repeated because the material certificate of the bar stock was not conform, and we only knew this last week.\n\nThe new delivery date at your site is 3 July 2026. We have already started the new shafts and this date includes the test and the transport.\n\nWe apologise for the inconvenience.\n\nUn saludo,\nJavier Ortega\nJefe de Proyectos\nBombas Ibéricas S.A., Zaragoza",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V032",
+    "po_id": "PO-7054",
+    "sender": "kumar@lioncityfencing.sg",
+    "sent_date": "2026-05-11",
+    "subject": "RE: PO-7054 delivery",
+    "body": "Hi,\n\nNoted your request. Fence panels and gates for PO-7054 should reach you mid-June. Our production plan for June is not fixed yet, so I cannot promise a day.\n\nThanks,\nKumar Selvam\nLion City Fencing Pte Ltd",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V033",
+    "po_id": "PO-7059",
+    "sender": "s.whitlam@qldfirepump.com.au",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7059 witness test",
+    "body": "Hi all,\n\nThe fire pump sets for PO-7059 are skid mounted and run in. The insurer's witness engineer has rebooked our acceptance test, they can now attend from 2 June and the test wraps up on 5 June.\n\nNothing else outstanding from us, packing crates are built.\n\nRegards,\nSteve Whitlam\nProjects, Queensland Fire Pump Pty Ltd, Toowoomba",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V034",
+    "po_id": "PO-7066",
+    "sender": "vikram.rao@mrswitchgear.in",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7066 GIS - Revised Delivery Schedule",
+    "body": "Respected Sir/Madam,\n\nThis is regarding the GIS bay extension under PO-7066. Due to a change in the SF6 enclosure design requested by our principal in Germany, the manufacturing will take additional weeks. We have revised the delivery date to 14-08-2026, which is about four weeks later than the current date in your system.\n\nKindly do the needful to update your schedule. We will send the revised manufacturing programme by this Friday.\n\nThanks and regards,\nVikram Rao\nDeputy Manager - Projects\nMahindra-Rao Switchgear Pvt Ltd, Vadodara",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V035",
+    "po_id": "PO-7075",
+    "sender": "karen.hollis@westbrookpanels.com",
+    "sent_date": "2026-05-11",
+    "subject": "Automatic reply: PO-7075 status request",
+    "body": "Thank you for your email. I am out of the office from May 11 through May 18 with limited access to email. For anything on active orders please contact our project desk at projects@westbrookpanels.com.\n\nKaren Hollis",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V036",
+    "po_id": "PO-7080",
+    "sender": "r.whitfield@appalachiantx.com",
+    "sent_date": "2026-05-11",
+    "subject": "Re: PO-7080 pad-mounts",
+    "body": "Hi,\n\nAll three pad-mounts passed routine test last week and are on the trucks as of this morning. Delivery is set for June 2.\n\nRob Whitfield\nAppalachian Transformer Co.\nRoanoke, VA\n\nOn Mon, Mar 9, 2026, Rob Whitfield wrote:\n> Our core steel shipment is held up at the mill. Expect delay of 2-3 weeks to the build, I'll know more once the coils land.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V037",
+    "po_id": "PO-7082",
+    "sender": "k.oduya@cascadeflow.com",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7082",
+    "body": "Drawings came back approved Friday, thanks for the quick turnaround.\n\nValve bodies are in machining now. Manufacturing complete 6/8, then 4 days hydrotest and seat leak, then 5 days truck. Same as the schedule we sent in April.\n\nKemi Oduya\nCascade Flow Controls | Order Desk",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V038",
+    "po_id": "PO-7089",
+    "sender": "fiona.mackay@caledonianclimate.co.uk",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7089 CRAC units - slipping to 19 June",
+    "body": "Hi,\n\nSorry, this one is going to slip. The EC fans for the CRAC units on PO-7089 are stuck with the fan maker, who has quoted us 11 June to dispatch. Once those land we need about a week to finish and test.\n\nRealistically the units reach you on 19 June. I've told our MD and we are looking for fans from another source, but please plan around the 19th.\n\nBest wishes,\nFiona Mackay\nOperations Coordinator\nCaledonian Climate Ltd, Livingston",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V039",
+    "po_id": "PO-7090",
+    "sender": "g.ferrari@pompelombarde.it",
+    "sent_date": "2026-05-11",
+    "subject": "PO-7090 consegna",
+    "body": "Dear Sirs,\n\nWe have had to change the motor supplier for the fire water pumps on PO-7090. With the new supplier we believe the delivery will be by end of Q2. We will be more precise when the motors are confirmed.\n\nKind regards,\nGiulia Ferrari\nCustomer Service\nPompe Lombarde S.p.A., Brescia",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V040",
+    "po_id": "PO-7010",
+    "sender": "noreply@coastalcomfort.com",
     "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8003 (Air handling units)",
-    "body": "Hi team,\n\nFollowing up on your weekly tracker check for 8003 (Air handling units). No issues on our side: drawings were approved weeks ago, assembly wrapped Monday, witness inspection passed, and freight is booked to arrive on site 16 June 2026.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal",
+    "subject": "Read: PO-7010 weekly status",
+    "body": "Your message\n\nTo: Luis Mendez\nSubject: PO-7010 weekly status\nSent: Monday, May 11, 2026 4:02 PM\n\nwas read on Tuesday, May 12, 2026 8:47 AM.",
     "round": 1
   },
   {
-    "email_id": "EM-E004",
-    "po_id": "PO-8004",
-    "sender": "devon@brightlinesupply.com",
+    "email_id": "EM-V041",
+    "po_id": "PO-7012",
+    "sender": "m.okafor@sunbelthvac.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7012 timing",
+    "body": "Hi,\n\nRooftop units on PO-7012 are in the queue behind a big school district order. Our planner says end of Q2 for delivery, I'll push for a real date.\n\nMichael Okafor\nSunbelt HVAC Manufacturing, Fort Worth TX",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V042",
+    "po_id": "PO-7018",
+    "sender": "j.bauer@schaltanlagen-bauer.at",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7018 Leistungsschalter",
+    "body": "Dear colleagues,\n\nThe circuit breakers for the MCC on PO-7018 come from our supplier one week later than planned. The installation of the breakers is the last manufacturing step, so we finish manufacture on 5 June instead of 29 May.\n\nFAT and delivery follow directly after.\n\nMit besten Grüßen\nJohanna Bauer\nProjektabwicklung\nSchaltanlagen Bauer KG, Linz",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V043",
+    "po_id": "PO-7024",
+    "sender": "l.russo@generatoriadriatica.it",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7024 - SLD comments",
+    "body": "Dear Sirs,\n\nWe remain at disposal for PO-7024. We wait your comments on the single line diagram and control philosophy since 22 April. Without these comments our engineering is in stand-by and we cannot release the order of the alternator.\n\nPlease let us know when we can expect them.\n\nDistinti saluti,\nLuca Russo\nProject Engineer\nGeneratori Adriatica S.p.A., Ancona",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V044",
+    "po_id": "PO-7026",
+    "sender": "dwight.mcallister@ridgeline-elec.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7026 FAT dates confirmed",
+    "body": "Good morning,\n\nWanted to let you know the factory acceptance test for the 15 kV lineup on PO-7026 is locked in for May 20 and 21 at our Tulsa plant. Your inspector has the agenda and the test procedure rev C. All sections are wired and the internal pre-test came back clean.\n\nAssuming the FAT goes as planned we will crate on the 22nd and the freight carrier is booked to deliver on May 29.\n\nLet me know if anyone from NorthStar wants to attend in person, we can arrange badges.\n\nDwight McAllister\nProject Manager, Ridgeline Electrical Mfg.\nDirect 918-555-0147\nHeads up: I'm out of office next Friday, Tom Reyes will cover any FAT questions.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V045",
+    "po_id": "PO-7027",
+    "sender": "priya.shah@thamesgenpower.co.uk",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7027 500kVA set - FAT booked",
+    "body": "Dear NorthStar,\n\nGood news on PO-7027. The set is fully built and the ATS panel has been through our internal checks. We have booked the FAT for 26 to 28 May in Dartford, including the four hour load bank run.\n\nFollowing the FAT the set will be loaded and should arrive on site on 5 June.\n\nKind regards,\nPriya Shah\nProject Administrator, Thames Gen-Power Ltd\n\nI'll be out of the office next Friday (22 May). For anything urgent please call the main line on 01322 555 018.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V046",
+    "po_id": "PO-7033",
+    "sender": "ana.ferreira@lusitania-trafo.pt",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7033 - production stopped, new plan",
+    "body": "Dear Sirs,\n\nOur main winding machine broke down on 4 May and the spare spindle comes from Italy. Until it is repaired the winding of your grounding transformer is stopped, so I must inform a new schedule.\n\nThe supplier confirms the repair for next week. With this, the active part will be finished on 12/06/2026, then 5 days for tests and 8 days transport. The new delivery is 25/06/2026.\n\nWe are very sorry for this situation.\n\nCom os melhores cumprimentos,\nAna Ferreira\nGestora de Encomendas\nTransformadores Lusitânia, Lda., Porto",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V047",
+    "po_id": "PO-7042",
+    "sender": "contact@cheminscables-rhone.fr",
+    "sent_date": "2026-05-12",
+    "subject": "Accusé de réception - PO-7042",
+    "body": "Bonjour,\n\nNous accusons réception de votre message concernant la commande PO-7042. Notre service commercial vous répondra dans les meilleurs délais.\n\nCeci est un message automatique, merci de ne pas y répondre.\n\nChemins de Câbles Rhône SARL",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V048",
+    "po_id": "PO-7043",
+    "sender": "j.harlan@columbiabasinpump.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7043 new date",
+    "body": "Hi NorthStar team,\n\nPO-7043 update. The large stormwater pumps need a bigger motor frame than we quoted, so the motors had to be re-ordered and the build is running behind. Our best committed date for delivery is now July 17, 2026, about two and a half weeks after the date you have.\n\nIf you'd like we can set up a call with our engineering lead to walk through it.\n\nRegards,\nJenna Harlan\nColumbia Basin Pump Co. | Spokane, WA",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V049",
+    "po_id": "PO-7047",
+    "sender": "ole.strand@fjordteknikk.no",
+    "sent_date": "2026-05-12",
+    "subject": "Fraværsmelding: RE: PO-7047",
+    "body": "Hei,\n\nJeg er på ferie til og med 25. mai og har ikke tilgang til e-post. Henvendelser om ordre kan sendes til ordre@fjordteknikk.no.\n\nVennlig hilsen\nOle Strand",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V050",
+    "po_id": "PO-7052",
+    "sender": "c.donnelly@ironbridgepower.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7052 revised delivery",
+    "body": "Hello,\n\nI have to give you some bad news on PO-7052. Our vacuum breaker deliveries for the MV-2 lineup were cut by our parent company to cover a hospital job, and we will not make the June 12 ship. Our new committed delivery to your site is July 10, 2026.\n\nI realize this hurts your energization plan. If partial delivery of the incoming sections would help, I can look into that, but the full lineup will be July 10.\n\nSincerely,\nColleen Donnelly\nSenior Project Manager\nIronbridge Power Equipment, Pittsburgh PA",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V051",
+    "po_id": "PO-7053",
+    "sender": "u.keller@aquadyn.ch",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7053 datasheet sign-off",
+    "body": "Dear Sir or Madam,\n\nWe have not yet received the signed datasheet for PO-7053. The flange rating question (PN16 or PN25) is still open on your side, and our production planning can only book the order once the datasheet is countersigned.\n\nThe original 12 June date will move accordingly. Please send us the decision.\n\nFreundliche Grüsse\nUrs Keller\nProjektleitung Export\nAquadyn Pumpen AG, Winterthur",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V052",
+    "po_id": "PO-7057",
+    "sender": "ravi.krishnan@penangvalve.com.my",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7057 forged body status",
+    "body": "Hi,\n\nUpdate for PO-7057. Our forging house had to repeat the heat treatment on the valve bodies because the hardness check was not uniform. The bodies come back to us next week.\n\nMachining and assembly then follow, and we finish manufacturing on 12/06/2026. Trim and seats are ready in our stores.\n\nThanks,\nRavi Krishnan\nSales and Service, Penang Valve Industries Sdn Bhd, Bayan Lepas",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V053",
+    "po_id": "PO-7058",
+    "sender": "paul.greer@summitelectric.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7058 - still targeting 6/15",
+    "body": "Hi team,\n\nHope all is well over there. Just a friendly reminder that we are still waiting on your engineering group's comments on the Rev B GA and single-line drawings we sent April 20 for PO-7058. Once those come back we can release the enclosure steel to fabrication.\n\nOn our side everything is staged and we are still targeting the 6/15 ship date in your system.\n\nThanks!\nPaul Greer\nApplication Engineer\nSummit Electric Assemblies, Charlotte NC",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V054",
+    "po_id": "PO-7064",
+    "sender": "hank.miller@blueridgepower.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7064 load bank test",
+    "body": "Morning,\n\nThe admin building genset is built and ready. The engineer of record's inspector had to move our witnessed load bank test, the new booking is June 1 and 2. That's the first slot their office could give us.\n\nWe'll ship as soon as the inspector signs off.\n\nHank Miller\nBlue Ridge Power Systems\nAsheville, NC",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V055",
+    "po_id": "PO-7065",
+    "sender": "chen.yuting@khvalve.com.tw",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7065 inspection waiting",
+    "body": "Dear Sir,\n\nValves for PO-7065 are ready for the final inspection. The inspector from the certification body has many jobs now, and we will do the inspection as soon as the inspector is free.\n\nBest regards,\nChen Yu-Ting\nKaohsiung Valve Manufacturing Co.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V056",
+    "po_id": "PO-7068",
+    "sender": "ciaran.walsh@securifence.ie",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7068 palisade - coating",
+    "body": "Hi lads,\n\nPalisade pales and rails for PO-7068 are all fabricated. They're now at our powder coater in Athlone who had a burner fault last week. They've given us 1 June to have everything coated and back here.\n\nFrom there it's the usual checks and the boat over.\n\nCiarán Walsh\nSecurifence Ireland Ltd, Mullingar",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V057",
+    "po_id": "PO-7073",
+    "sender": "r.castellano@patriotswitchgear.com",
+    "sent_date": "2026-05-12",
+    "subject": "RE: PO-7073 ship date?",
+    "body": "Hi,\n\nThanks for checking in on PO-7073. The bus duct section is taking longer than our planners figured and I don't want to give you a date I can't stand behind. Honestly I'd plan on late next month for delivery.\n\nI'll firm it up once the bus work is done.\n\nRick Castellano\nPatriot Switchgear Corp., Newark NJ",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V058",
+    "po_id": "PO-7074",
+    "sender": "o.haddad@petravalve.jo",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7074 - Inspection progress",
+    "body": "Dear Team,\n\nWitness inspection by the third party inspector started today for PO-7074 gate valves. Shell and seat tests on the first eight valves are accepted. The remaining valves will be tested tomorrow and the day after, so all inspection will close on 17/05/2026.\n\nDelivery to site remains 26/05/2026 by road through Aqaba.\n\nKind regards,\nOmar Haddad\nQA/QC and Expediting\nPetra Valve Manufacturing, Sahab Industrial Estate, Amman",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V059",
+    "po_id": "PO-7078",
+    "sender": "n.schultz@badgerstatevalve.com",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7078 now in production",
+    "body": "Hi,\n\nAfter the drawing resubmittal we lost about a week, but PO-7078 is now in production. Machining and assembly finish June 10, then the usual test and transit.\n\nNora Schultz\nBadger State Valve Co., Milwaukee",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V060",
+    "po_id": "PO-7083",
+    "sender": "jh.park@hanseongpump.co.kr",
+    "sent_date": "2026-05-12",
+    "subject": "RE: RE: PO-7083 jockey pump schedule",
+    "body": "Dear Sir,\n\nThank you for your mail. Jockey pumps for PO-7083 are now in performance test. Test will be finished on 19th May and then we pack in wooden case. Sea freight from Busan is 8 days.\n\nTest curve and NPSH data will be send to you after test finish.\n\nBest Regards,\nJ.H. Park\nOverseas Sales Team\nHanseong Pump Industries Co., Ltd. / Changwon, Korea\n\n---- Original message ----\nFrom: J.H. Park\nDate: 2026-04-08\nSorry for delay of drawing submission, our engineer was sick. Drawing will be sent this Friday.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V061",
+    "po_id": "PO-7086",
+    "sender": "tom.price@solentheating.co.uk",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7086 heat pumps",
+    "body": "Hello,\n\nThe gatehouse heat pumps aren't quite finished, the controls boards came in short. We're looking at a few more weeks before they're with you, I'm afraid.\n\nTom Price\nSolent Heating & Cooling Ltd, Southampton",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V062",
+    "po_id": "PO-7092",
+    "sender": "aroha.ngata@kiwiboundary.co.nz",
+    "sent_date": "2026-05-12",
+    "subject": "PO-7092 gates - late",
+    "body": "Kia ora,\n\nThe sliding gates on PO-7092 need a design change on the drive rail, and the fence and gates ship together, so the whole delivery moves out. The new date is 12 June 2026, landed at your site.\n\nHappy to talk it through.\n\nNgā mihi,\nAroha Ngata\nCustomer Success, Kiwi Boundary Systems Ltd, Tauranga",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V063",
+    "po_id": "PO-7009",
+    "sender": "p.fischer@armaturen-fischer.de",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7009 Liefertermin",
+    "body": "Dear colleagues,\n\nRegarding PO-7009 we are still waiting the final confirmation from our foundry for the hydrant bodies. If all goes well we deliver towards the end of June.\n\nWe will give the exact week when we have the foundry confirmation.\n\nFreundliche Grüße\nPeter Fischer\nVertriebsinnendienst\nArmaturen Fischer GmbH, Mannheim",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V064",
+    "po_id": "PO-7013",
+    "sender": "t.sauer@elektro-sauer.de",
+    "sent_date": "2026-05-13",
+    "subject": "Abwesenheitsnotiz: PO-7013 Statusabfrage",
+    "body": "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihre Nachricht. Ich bin bis einschließlich 22.05.2026 nicht im Büro. Ihre E-Mail wird nicht weitergeleitet. In dringenden Fällen wenden Sie sich bitte an unsere Zentrale unter +49 711 555 2300.\n\nMit freundlichen Grüßen\nThomas Sauer",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V065",
+    "po_id": "PO-7020",
+    "sender": "postmaster@pacificrimgen.co.nz",
+    "sent_date": "2026-05-13",
+    "subject": "Delivered: PO-7020 status update request",
+    "body": "Your message has been delivered to the following recipients:\n\nandrew.liu@pacificrimgen.co.nz\n\nSubject: PO-7020 status update request",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V066",
+    "po_id": "PO-7028",
+    "sender": "info@chesapeakemarinepumps.com",
+    "sent_date": "2026-05-13",
+    "subject": "Re: PO-7028",
+    "body": "Hi,\n\nThe bilge pumps are coming along and should be with you sometime soon. Let me know if you need anything else.\n\nWes Thornton\nChesapeake Marine Pumps",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V067",
+    "po_id": "PO-7037",
+    "sender": "sm.lee@daehanpower.kr",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7037 drawing approval",
+    "body": "Dear Sir,\n\nThank you for your continued interest. For PO-7037 we resubmitted the outline drawing Rev.2 on 28 April. Until now we did not receive the approval or comments from NorthStar side, so the core cutting is on hold.\n\nKindly check with your engineering team.\n\nBest Regards,\nS.M. Lee\nSales Engineer\nDaehan Power Transformer Co., Cheongju",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V068",
+    "po_id": "PO-7044",
+    "sender": "ellen.bose@granitestatesg.com",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7044 drawings - need your markups",
+    "body": "Hi NorthStar,\n\nOur submittal package for the warehouse switchboards on PO-7044 has been with your electrical reviewer since May 1. We can't cut sheet metal until we get approval or markups back.\n\nOur ship date will slide day for day with the approval, so the June 10 date in your ERP is no longer realistic. Could you check with your reviewer?\n\nThanks,\nEllen Bose\nSubmittals Coordinator, Granite State Switchgear, Manchester NH",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V069",
+    "po_id": "PO-7048",
+    "sender": "mette.lund@havnekabel.dk",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7048 delivered",
+    "body": "Hej,\n\nThe stainless cable ladder on PO-7048 was delivered to your laydown area this morning, 13 May. Your storeman signed the delivery note for 46 bundles, a scan is attached.\n\nThank you for the order.\n\nVenlig hilsen\nMette Lund\nOrdrekontor, Havnekabel ApS, Esbjerg",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V070",
+    "po_id": "PO-7049",
+    "sender": "lily.chen@huatai-air.cn",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7049 schedule change notice",
+    "body": "Dear Customer,\n\nSorry to bring this news. For PO-7049, our factory was closed four days by local power rationing and the AHU production schedule is pushed. The production will now finish 10/06/2026.\n\nAfter test and sea shipment, the new arrival date to your site is 26 June 2026. We know your ERP shows 8 June, please update to the new date.\n\nWe will try our best to recover some days but please plan with 26 June.\n\nBest regards\nLily Chen\nInternational Business Dept.\nGuangzhou Huatai Air Equipment Co., Ltd.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V071",
+    "po_id": "PO-7050",
+    "sender": "dispatch@greatlakesfence.com",
+    "sent_date": "2026-05-13",
+    "subject": "PO 7050 shipped",
+    "body": "PO 7050 shipped this morning, 3 trucks. Delivery Tuesday 5/19. Tracking numbers below.\n\nGLF-55120, GLF-55121, GLF-55122\n\nGreat Lakes Fence Supply - Dispatch",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V072",
+    "po_id": "PO-7061",
+    "sender": "r.dekker@staalwerkbrabant.nl",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7061 layout approval",
+    "body": "Dear NorthStar,\n\nAll is fine on our side for PO-7061. We submitted the routing layout and support spacing for approval and the material is reserved in our warehouse.\n\nAs soon as your site team signs the layout we will start cutting. Until we have that signature, the production cannot begin.\n\nMet vriendelijke groeten,\nRuud Dekker\nWerkvoorbereiding\nStaalwerk Brabant B.V., Eindhoven",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V073",
+    "po_id": "PO-7062",
+    "sender": "h.sato@kaigandenki.co.jp",
+    "sent_date": "2026-05-13",
+    "subject": "[PO-7062] Notice of drawing approval and production start",
+    "body": "Dear NorthStar Expediting Department,\n\nWe sincerely thank you for the approval of the outline drawings for the 2.5 MVA auxiliary transformer (PO-7062), which we received on 11 May.\n\nBased on this approval we have released the order to our Hamamatsu factory. Production is planned to be completed on 19 June 2026. After that, routine testing is about four days and ocean transport is about ten days.\n\nWe will report the progress again at the end of May. We kindly ask for your continued support.\n\nSincerely yours,\nHiroshi Sato\nOverseas Project Section\nKaigan Denki K.K.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V074",
+    "po_id": "PO-7063",
+    "sender": "d.lafleur@gulfcoastcomposites.com",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7063 production update",
+    "body": "Hello NorthStar,\n\nYour FRP tray on PO-7063 is in our schedule. Our resin supplier put us on allocation this spring, and the vinyl ester batch for your order lands here May 26. Pultrusion and fitting work will be complete by June 9.\n\nOther than the resin, we're in good shape.\n\nDenise LaFleur\nGulf Coast Composites, Lake Charles LA",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V075",
+    "po_id": "PO-7067",
+    "sender": "tony.vasquez@mesawire.com",
+    "sent_date": "2026-05-13",
+    "subject": "RE: PO-7067 status?",
+    "body": "Hey,\n\nThanks for the nudge. I'll be straight with you, the basket tray for PO-7067 is behind. We lost two welders and the robot cell has been down. New delivery date is June 24.\n\nI'll call you Friday with an update.\n\nTony Vasquez\nMesa Wire Products, Phoenix",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V076",
+    "po_id": "PO-7070",
+    "sender": "t.novak@moravianengines.cz",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7070 - FAT moved, delivery 30.6.",
+    "body": "Dear colleagues,\n\nI need to inform you that we postponed the FAT of the crane backup generator. Our test bench is occupied by a warranty case and we cannot release it before end of May.\n\nSo the delivery of PO-7070 will be on 30.06.2026 and not in mid June. I am sorry for this.\n\nWith best regards,\nTomáš Novák\nSales Manager\nMoravian Engines s.r.o., Olomouc",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V077",
+    "po_id": "PO-7071",
+    "sender": "wang.jun@sy-northern.cn",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7071 production issue",
+    "body": "Dear Sir,\n\nThe core cutting line in our workshop is under repair, and production of your transformer is stopped until the machine is fixed. Our maintenance team says delivery to you will probably be early July.\n\nWe are sorry and will update when the machine runs again.\n\nWang Jun\nOverseas Sales, Shenyang Northern Electric Co.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V078",
+    "po_id": "PO-7076",
+    "sender": "m.etxeberria@valvulasnorte.es",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7076 shipping release",
+    "body": "Hello,\n\nThe knife gate valves are packed on pallets in Bilbao and the truck is booked. We are missing your shipping release and the site delivery permit for the harbour gate, without these the forwarder will not collect.\n\nPlease send them as soon as possible so we can move.\n\nSaludos,\nMiren Etxeberria\nLogística, Válvulas del Norte S.L.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V079",
+    "po_id": "PO-7079",
+    "sender": "m.brandt@kessler-trafo.de",
+    "sent_date": "2026-05-13",
+    "subject": "AW: PO-7079 Trafo FAT / Versand",
+    "body": "Dear colleagues,\n\nFAT for the 20 MVA unit was completed yesterday and all routine tests are passed, including the tap changer operation that caused us trouble earlier. The signed FAT report is attached.\n\nThe transformer is now being drained and prepared for transport with nitrogen filling. Heavy haulage is booked, arrival at site on 27 May 2026. Our supervisor will be present for offloading.\n\nMit freundlichen Grüßen\nMarkus Brandt\nAuftragsabwicklung\nKessler Transformatorenwerk GmbH, Regensburg\n\n> Von: NorthStar Expediting\n> Gesendet: Montag, 20. April 2026\n> Markus, what does the OLTC issue mean for the FAT?\n>\n> Von: Markus Brandt\n> The tap changer supplier sent a wrong drive shaft, FAT is postponed until we receive the correct part, I cannot give you a new date yet.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V080",
+    "po_id": "PO-7085",
+    "sender": "weiling.tan@sunrisemetal.sg",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-7085 and PO-7104",
+    "body": "Hello team,\n\nTwo items from us this week.\n\nPO-7085, ladder trays: fabrication is about 70% done and the galvanizing bath is reserved for our batch. We will finish manufacture on 29 May, then do the coating thickness checks (two days) and ship, transit is about six days so you get it in the first week of June. No concerns on this one.\n\nPO-7104, the fire-rated tray covers, is a different story. Our mineral board supplier has not delivered, so the covers will be roughly three weeks behind the original date. I will send a separate recovery schedule for 7104 on Monday.\n\nRegards,\nTan Wei Ling\nSales Coordinator\nSunrise Metalworks Pte Ltd | 12 Tuas Avenue 3, Singapore",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V081",
+    "po_id": "PO-7088",
+    "sender": "zhao.min@liyuantrafo.com",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7088 test status - on track",
+    "body": "Dear Sir,\n\nPO-7088 is on track. Most routine tests on the 40 MVA unit passed this week: ratio, winding resistance, impedance and losses are all inside guarantee.\n\nPartial discharge on the HV winding measured a little above the limit, so we are doing a re-drying and re-impregnation of the active part. The retest will be completed on 05/06/2026, then we ship.\n\nThank you for your understanding.\n\nZhao Min\nProject Manager, Export Division\nZhejiang Liyuan Transformer Co., Ltd., Shaoxing",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V082",
+    "po_id": "PO-7091",
+    "sender": "arif.hidayat@jayasteel.co.id",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7091 inspection rescheduled",
+    "body": "Dear Sir/Madam,\n\nOur perforated trays for PO-7091 were ready for inspection this week, but the SGS inspector postponed the visit. New inspection date is 22 May 2026. After inspection we ship by sea, six days.\n\nRegards,\nArif Hidayat\nMarketing, Jaya Steel Works, Surabaya",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V083",
+    "po_id": "PO-7093",
+    "sender": "ops@emiratesvalveworks.ae",
+    "sent_date": "2026-05-13",
+    "subject": "PO-7093 shipment at port",
+    "body": "Dear Sir,\n\nThe seawater butterfly valves for PO-7093 arrived at the destination port on time. The container is now selected for customs inspection and our clearing agent is waiting for the inspection appointment, customs did not give a date yet.\n\nAll the documents are complete.\n\nThanks & Regards,\nImran Siddiqui\nOperations, Emirates Valve Works LLC, Ajman",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V084",
+    "po_id": "PO-7005",
+    "sender": "a.wisniewska@agregaty-mazury.pl",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8004 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nQuick combined update on our two active packages for Harbor Terminal.\n\n1) PO-8904 is currently delayed at customs and will not arrive until 01 Jul 2026.\n2) For PO-8004 (Galvanized cable trays), all shop tests passed yesterday with zero punch items, and our carrier confirmed site arrival on 17 Jun as planned.\n\nLet us know if gate access paperwork is needed before dispatch.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192",
+    "subject": "PO-7005",
+    "body": "Good afternoon,\n\nFor PO-7005 the lighting tower generators will be delivered next month sometime, we are waiting for the engines from our distributor and cannot fix the day now.\n\nBest regards,\nAgnieszka Wiśniewska\nAgregaty Mazury Sp. z o.o., Olsztyn",
     "round": 1
   },
   {
-    "email_id": "EM-E005",
-    "po_id": "PO-8005",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8005 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nGood news closing the loop on PO-8005: the sub-vendor backlog we mentioned last week was cleared over the weekend. Final inspection is signed off and the High-pressure isolation valves loaded onto the truck for delivery on 18 Jun 2026.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.\n\n> On 08 May 2026, Mara K. wrote:\n> Hearing rumours of a 10-day delay pushing arrival to 02/07/2026. Please confirm.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E006",
-    "po_id": "PO-8006",
-    "sender": "priya@heliosgrid.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8006 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nFollowing up on your weekly tracker check for 8006 (Step-down transformer 20MVA). No issues on our side: drawings were approved weeks ago, assembly wrapped Monday, witness inspection passed, and freight is booked to arrive on site 19/06/2026.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E007",
-    "po_id": "PO-8007",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8007 (Security perimeter fencing)",
-    "body": "Hi team,\n\nQuick combined update on our two active packages for Harbor Terminal.\n\n1) PO-8907 is currently delayed at customs and will not arrive until 04 Jul.\n2) For PO-8007 (Security perimeter fencing), all shop tests passed yesterday with zero punch items, and our carrier confirmed site arrival on 20 June 2026 as planned.\n\nLet us know if gate access paperwork is needed before dispatch.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E008",
-    "po_id": "PO-8008",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8008 (Switchgear panels)",
-    "body": "Hi Mara,\n\nGood news closing the loop on PO-8008: the sub-vendor backlog we mentioned last week was cleared over the weekend. Final inspection is signed off and the Switchgear panels loaded onto the truck for delivery on 21 Jun.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192\n\n> On 08 May 2026, Mara K. wrote:\n> Hearing rumours of a 10-day delay pushing arrival to 05 Jul 2026. Please confirm.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E009",
-    "po_id": "PO-8009",
-    "sender": "astrid@nordflopumps.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8009 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nFollowing up on your weekly tracker check for 8009 (Chilled water pumps). No issues on our side: drawings were approved weeks ago, assembly wrapped Monday, witness inspection passed, and freight is booked to arrive on site 22 Jun 2026.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E010",
-    "po_id": "PO-8010",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8010 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nQuick combined update on our two active packages for Harbor Terminal.\n\n1) PO-8910 is currently delayed at customs and will not arrive until 07 July 2026.\n2) For PO-8010 (Backup diesel generator), all shop tests passed yesterday with zero punch items, and our carrier confirmed site arrival on 23/06/2026 as planned.\n\nLet us know if gate access paperwork is needed before dispatch.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E011",
-    "po_id": "PO-8011",
-    "sender": "hannah@borealthermal.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8011 (Air handling units)",
-    "body": "Hi team,\n\nGood news closing the loop on PO-8011: the sub-vendor backlog we mentioned last week was cleared over the weekend. Final inspection is signed off and the Air handling units loaded onto the truck for delivery on 24 June 2026.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal\n\n> On 08 May 2026, Mara K. wrote:\n> Hearing rumours of a 10-day delay pushing arrival to 08 Jul. Please confirm.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E012",
-    "po_id": "PO-8012",
-    "sender": "devon@brightlinesupply.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 8012 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nFollowing up on your weekly tracker check for 8012 (Galvanized cable trays). No issues on our side: drawings were approved weeks ago, assembly wrapped Monday, witness inspection passed, and freight is booked to arrive on site 25 Jun.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E013",
-    "po_id": "PO-8013",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8013 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nQuick combined update on our two active packages for Harbor Terminal.\n\n1) PO-8913 is currently delayed at customs and will not arrive until 28/06/2026.\n2) For PO-8013 (High-pressure isolation valves), all shop tests passed yesterday with zero punch items, and our carrier confirmed site arrival on 14 Jun 2026 as planned.\n\nLet us know if gate access paperwork is needed before dispatch.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E014",
-    "po_id": "PO-8014",
-    "sender": "priya@heliosgrid.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8014 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nGood news closing the loop on PO-8014: the sub-vendor backlog we mentioned last week was cleared over the weekend. Final inspection is signed off and the Step-down transformer 20MVA loaded onto the truck for delivery on 15/06/2026.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid\n\n> On 08 May 2026, Mara K. wrote:\n> Hearing rumours of a 10-day delay pushing arrival to 29 June 2026. Please confirm.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E015",
-    "po_id": "PO-8015",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8015 (Security perimeter fencing)",
-    "body": "Hi team,\n\nThanks for checking in before the weekly project controls cutoff.\n\nApologies for the late notice on 8015 (Security perimeter fencing). A CNC spindle failure halted machining for four days; our revised firm delivery date is now 16 Jun 2026.\n\nPlease advise if you want us to quote partial air freight.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 07/06/2026 for 8015.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E016",
-    "po_id": "PO-8016",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8016 (Switchgear panels)",
-    "body": "Hi Mara,\n\nThanks for checking in before the weekly project controls cutoff.\n\nCombined note: PO-8916 is on schedule for June 08, 2026, however PO-8016 (Switchgear panels) hit a foundry backlog and firm site arrival moves out to 06/18/2026.\n\nPlease advise if you want us to quote partial air freight.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking June 08, 2026 for PO-8016.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E017",
-    "po_id": "PO-8017",
-    "sender": "astrid@nordflopumps.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8017 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nThanks for checking in before the weekly project controls cutoff.\n\nPort congestion hit our container booking for PO-8017 (Chilled water pumps). Freight is rolled to the next vessel, moving firm site delivery to 20 June 2026.\n\nPlease advise if you want us to quote partial air freight.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 09 Jun for PO-8017.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E018",
-    "po_id": "PO-8018",
-    "sender": "tariq@kesslerpowersystems.com",
+    "email_id": "EM-V085",
+    "po_id": "PO-7011",
+    "sender": "orders@bayouvalve.com",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 8018 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nThanks for checking in before the weekly project controls cutoff.\n\nCombined note: PO-8918 is on schedule for 10 Jun 2026, however 8018 (Backup diesel generator) hit a foundry backlog and firm site arrival moves out to 22 Jun.\n\nPlease advise if you want us to quote partial air freight.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 10 Jun 2026 for 8018.",
+    "subject": "7011 ship date change",
+    "body": "PO 7011 ship date pushed to 6/22, delivery 6/26. Castings came in porous, recast in progress.\n\nSorry for the trouble.\nTrey Boudreaux, Bayou Valve",
     "round": 1
   },
   {
-    "email_id": "EM-E019",
-    "po_id": "PO-8019",
-    "sender": "hannah@borealthermal.com",
+    "email_id": "EM-V086",
+    "po_id": "PO-7014",
+    "sender": "nguyen.thao@vinaelectric.vn",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8019 (Air handling units)",
-    "body": "Hi team,\n\nThanks for checking in before the weekly project controls cutoff.\n\nApologies for the late notice on PO-8019 (Air handling units). A CNC spindle failure halted machining for four days; our revised firm delivery date is now 20 Jun 2026.\n\nPlease advise if you want us to quote partial air freight.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 11/06/2026 for PO-8019.",
+    "subject": "PO-7014 export clearance",
+    "body": "Dear valued partner,\n\nPO-7014 switchgear is packed and at Hai Phong port. Export customs ask additional HS code clarification for the protection relays, our agent is handling. We expect release on 20 May and the vessel takes 10 days, so arrival at your site is 30/05/2026.\n\nThank you for your patience.\n\nBest regards,\nNguyen Thi Thao\nExport Department\nVina Electric Equipment JSC, Hanoi",
     "round": 1
   },
   {
-    "email_id": "EM-E020",
-    "po_id": "PO-8020",
-    "sender": "devon@brightlinesupply.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8020 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nThanks for checking in before the weekly project controls cutoff.\n\nPort congestion hit our container booking for PO-8020 (Galvanized cable trays). Freight is rolled to the next vessel, moving firm site delivery to 06/22/2026.\n\nPlease advise if you want us to quote partial air freight.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking June 12, 2026 for PO-8020.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E021",
-    "po_id": "PO-8021",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8021 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nThanks for checking in before the weekly project controls cutoff.\n\nApologies for the late notice on 8021 (High-pressure isolation valves). A CNC spindle failure halted machining for four days; our revised firm delivery date is now 24 June 2026.\n\nPlease advise if you want us to quote partial air freight.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 13 Jun for 8021.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E022",
-    "po_id": "PO-8022",
-    "sender": "priya@heliosgrid.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8022 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nThanks for checking in before the weekly project controls cutoff.\n\nCombined note: PO-8922 is on schedule for 14 Jun 2026, however PO-8022 (Step-down transformer 20MVA) hit a foundry backlog and firm site arrival moves out to 26 Jun.\n\nPlease advise if you want us to quote partial air freight.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 14 Jun 2026 for PO-8022.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E023",
-    "po_id": "PO-8023",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8023 (Security perimeter fencing)",
-    "body": "Hi team,\n\nThanks for checking in before the weekly project controls cutoff.\n\nPort congestion hit our container booking for PO-8023 (Security perimeter fencing). Freight is rolled to the next vessel, moving firm site delivery to 24 Jun 2026.\n\nPlease advise if you want us to quote partial air freight.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking 15/06/2026 for PO-8023.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E024",
-    "po_id": "PO-8024",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8024 (Switchgear panels)",
-    "body": "Hi Mara,\n\nThanks for checking in before the weekly project controls cutoff.\n\nCombined note: PO-8924 is on schedule for June 16, 2026, however 8024 (Switchgear panels) hit a foundry backlog and firm site arrival moves out to 06/26/2026.\n\nPlease advise if you want us to quote partial air freight.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192\n\n> On 04 May 2026, Supplier Desk wrote:\n> Previously tracking June 16, 2026 for 8024.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E025",
-    "po_id": "PO-8025",
-    "sender": "astrid@nordflopumps.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8025 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nOverall our ERP tracker for PO-8025 (Chilled water pumps) still shows 11 Jun 2026 and our shop floor has reserved the bay.\n\nOne small catch before we cut steel: Rev-C shop drawings are still sitting with NorthStar engineering for sign-off comments. Assuming your engineers return comments by 20/05/2026, we will start fabrication immediately afterward.\n\nAlso confirming PO-8925 shipped on time yesterday.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E026",
-    "po_id": "PO-8026",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8026 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nHere is the Friday status note ahead of your controls meeting.\n\nFabrication on PO-8026 (Backup diesel generator) looks tidy and the baseline sheet still lists 12/06/2026, though the third-party witness inspector moved our mandatory FAT to 13 June 2026.\n\nLet us know if you need anything else for the weekly log.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E027",
-    "po_id": "PO-8027",
-    "sender": "hannah@borealthermal.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 8027 (Air handling units)",
-    "body": "Hi team,\n\nHere is the Friday status note ahead of your controls meeting.\n\nGood progress on 8027 (Air handling units) and we are still showing 13 June 2026 in the tracker. During NDT this morning we found weld porosity on housing #2; rework and stress relief will complete on 15 Jun before inspection.\n\nLet us know if you need anything else for the weekly log.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E028",
-    "po_id": "PO-8028",
-    "sender": "devon@brightlinesupply.com",
+    "email_id": "EM-V087",
+    "po_id": "PO-7022",
+    "sender": "gareth.lowe@pennineair.co.uk",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8028 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nOverall our ERP tracker for PO-8028 (Galvanized cable trays) still shows 14 Jun and our shop floor has reserved the bay.\n\nOne small catch before we cut steel: Rev-C shop drawings are still sitting with NorthStar engineering for sign-off comments. Assuming your engineers return comments by 28 May 2026, we will start fabrication immediately afterward.\n\nAlso confirming PO-8928 shipped on time yesterday.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192",
+    "subject": "PO-7022 AHUs - progress and a colour query",
+    "body": "Hi all,\n\nProgress on the four rooftop AHUs is good. Casings are assembled, fans and coils are fitted on units 1 to 3 and unit 4 follows next week. We'll be finished in the shop on 22 May, run the factory tests and load for delivery on 1 June as per the PO.\n\nOne question that does not hold anything up: the spec says RAL 7035 for the casing but the roof drawing notes RAL 7040. We are painting 7035 unless you tell us otherwise by the end of next week. Either shade is in stock.\n\nCheers,\nGareth Lowe\nContracts Engineer\nPennine Air Systems Ltd, Halifax",
     "round": 1
   },
   {
-    "email_id": "EM-E029",
-    "po_id": "PO-8029",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8029 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nHere is the Friday status note ahead of your controls meeting.\n\nOn paper PO-8029 (High-pressure isolation valves) is still holding 15 Jun 2026 in our portal. In practice, our sub-supplier's specialty windings are stuck awaiting port release until 17/06/2026, and we cannot finish assembly until those arrive.\n\nLet us know if you need anything else for the weekly log.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E030",
-    "po_id": "PO-8030",
-    "sender": "priya@heliosgrid.com",
+    "email_id": "EM-V088",
+    "po_id": "PO-7023",
+    "sender": "f.bianchi@elettroquadribianchi.it",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 8030 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nHere is the Friday status note ahead of your controls meeting.\n\nFabrication on 8030 (Step-down transformer 20MVA) looks tidy and the baseline sheet still lists 16/06/2026, though the third-party witness inspector moved our mandatory FAT to 19 June 2026.\n\nLet us know if you need anything else for the weekly log.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid",
+    "subject": "PO-7023 quadri MSB - spedizione",
+    "body": "Good morning,\n\nI confirm you that the two switchboards MSB-01 and MSB-02 have passed the test yesterday with your inspector present, the report is signed from both parts.\n\nThe truck is coming to load on Monday 18 May and the delivery at the harbour site is fixed on 22/05/2026. Please inform us the name of the person for receive the goods.\n\nBest regards / Cordiali saluti\nFederica Bianchi\nUfficio Commerciale Estero\nElettroquadri Bianchi S.r.l. - Bergamo",
     "round": 1
   },
   {
-    "email_id": "EM-E031",
-    "po_id": "PO-8031",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8031 (Security perimeter fencing)",
-    "body": "Hi team,\n\nOverall our ERP tracker for PO-8031 (Security perimeter fencing) still shows 17 June 2026 and our shop floor has reserved the bay.\n\nOne small catch before we cut steel: Rev-C shop drawings are still sitting with NorthStar engineering for sign-off comments. Assuming your engineers return comments by 12 Jun, we will start fabrication immediately afterward.\n\nAlso confirming PO-8931 shipped on time yesterday.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E032",
-    "po_id": "PO-8032",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8032 (Switchgear panels)",
-    "body": "Hi Mara,\n\nHere is the Friday status note ahead of your controls meeting.\n\nThe Switchgear panels under PO-8032 passed factory pack-out on time for 18 Jun. However, export customs clearance at the departure terminal is backed up and vessel release is now scheduled for 29 Jun 2026.\n\nLet us know if you need anything else for the weekly log.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E033",
-    "po_id": "PO-8033",
-    "sender": "astrid@nordflopumps.com",
+    "email_id": "EM-V089",
+    "po_id": "PO-7029",
+    "sender": "r.santos@manilapump.ph",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 8033 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nHere is the Friday status note ahead of your controls meeting.\n\nOn paper 8033 (Chilled water pumps) is still holding 11 Jun 2026 in our portal. In practice, our sub-supplier's specialty windings are stuck awaiting port release until 12/06/2026, and we cannot finish assembly until those arrive.\n\nLet us know if you need anything else for the weekly log.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.",
+    "subject": "PO-7029 customs hold",
+    "body": "Good day!\n\nThe dewatering pumps for PO-7029 are held by import customs for valuation review. Our broker says release will take a few days and the confirmed delivery to site is 26/05/2026.\n\nThank you po.\n\nRodel Santos\nExport Coordinator, Manila Pump Corporation, Valenzuela City",
     "round": 1
   },
   {
-    "email_id": "EM-E034",
-    "po_id": "PO-8034",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8034 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nOverall our ERP tracker for PO-8034 (Backup diesel generator) still shows 12/06/2026 and our shop floor has reserved the bay.\n\nOne small catch before we cut steel: Rev-C shop drawings are still sitting with NorthStar engineering for sign-off comments. Assuming your engineers return comments by 20 May 2026, we will start fabrication immediately afterward.\n\nAlso confirming PO-8934 shipped on time yesterday.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E035",
-    "po_id": "PO-8035",
-    "sender": "hannah@borealthermal.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8035 (Air handling units)",
-    "body": "Hi team,\n\nHere is the Friday status note ahead of your controls meeting.\n\nGood progress on PO-8035 (Air handling units) and we are still showing 13 June 2026 in the tracker. During NDT this morning we found weld porosity on housing #2; rework and stress relief will complete on 15 Jun before inspection.\n\nLet us know if you need anything else for the weekly log.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E036",
-    "po_id": "PO-8036",
-    "sender": "devon@brightlinesupply.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 8036 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nHere is the Friday status note ahead of your controls meeting.\n\nThe Galvanized cable trays under 8036 passed factory pack-out on time for 14 Jun. However, export customs clearance at the departure terminal is backed up and vessel release is now scheduled for 25 Jun 2026.\n\nLet us know if you need anything else for the weekly log.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E037",
-    "po_id": "PO-8037",
-    "sender": "kenji@valvexcontrols.com",
+    "email_id": "EM-V090",
+    "po_id": "PO-7031",
+    "sender": "d.kowalski@buckeyestrut.com",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8037 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nOverall our ERP tracker for PO-8037 (High-pressure isolation valves) still shows 15 Jun 2026 and our shop floor has reserved the bay.\n\nOne small catch before we cut steel: Rev-C shop drawings are still sitting with NorthStar engineering for sign-off comments. Assuming your engineers return comments by 30/05/2026, we will start fabrication immediately afterward.\n\nAlso confirming PO-8937 shipped on time yesterday.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.",
+    "subject": "PO-7031",
+    "body": "Hi,\n\nOur galvanizer is backed up so the reefer rack tray on PO-7031 will go out around Memorial Day, maybe the week after. I'll know better next week.\n\nDave Kowalski\nBuckeye Strut & Tray, Columbus OH",
     "round": 1
   },
   {
-    "email_id": "EM-E038",
-    "po_id": "PO-8038",
-    "sender": "priya@heliosgrid.com",
+    "email_id": "EM-V091",
+    "po_id": "PO-7035",
+    "sender": "s.whitaker@deltaactuation.com",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8038 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nHere is the Friday status note ahead of your controls meeting.\n\nFabrication on PO-8038 (Step-down transformer 20MVA) looks tidy and the baseline sheet still lists 16/06/2026, though the third-party witness inspector moved our mandatory FAT to 19 June 2026.\n\nLet us know if you need anything else for the weekly log.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid",
+    "subject": "PO-7035 shipment",
+    "body": "Hi,\n\nQuick note on PO-7035. The valves left our Monterrey assembly shop on time. At the border the truck was pulled for a CBP document exam and the broker is answering a question about the actuator country of origin. Customs has not given us a release time.\n\nEverything else on this order is on schedule and the paperwork is in good order, so we expect it to clear.\n\nSam Whitaker\nLogistics, Delta Actuation & Valve, San Antonio",
     "round": 1
   },
   {
-    "email_id": "EM-E039",
-    "po_id": "PO-8039",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8039 (Security perimeter fencing)",
-    "body": "Hi team,\n\nQuick heads-up on 8039 (Security perimeter fencing): our paint booth ran a few days behind, so truck arrival shifts slightly to 13 Jun 2026. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8939 drawings are signed off.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E040",
-    "po_id": "PO-8040",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8040 (Switchgear panels)",
-    "body": "Hi Mara,\n\nQuick heads-up on PO-8040 (Switchgear panels): our paint booth ran a few days behind, so truck arrival shifts slightly to 06/15/2026. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8940 drawings are signed off.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E041",
-    "po_id": "PO-8041",
-    "sender": "astrid@nordflopumps.com",
+    "email_id": "EM-V092",
+    "po_id": "PO-7040",
+    "sender": "kate.nguyen@melbair.com.au",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8041 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nQuick heads-up on PO-8041 (Chilled water pumps): our paint booth ran a few days behind, so truck arrival shifts slightly to 17 June 2026. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8941 drawings are signed off.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.",
+    "subject": "PO-7040 FAT witness - who is attending?",
+    "body": "Hi,\n\nUnits on PO-7040 are built and ready for FAT. We need NorthStar to nominate a witness or waive the witness point in writing, and until then the FAT can't be held. We asked on 6 May and again on 11 May.\n\nOur ERP date of 20 May has passed the point of being achievable.\n\nKate Nguyen\nProject Coordinator, Melbourne Air Engineering, Dandenong VIC",
     "round": 1
   },
   {
-    "email_id": "EM-E042",
-    "po_id": "PO-8042",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8042 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nQuick heads-up on 8042 (Backup diesel generator): our paint booth ran a few days behind, so truck arrival shifts slightly to 16 Jun. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8942 drawings are signed off.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E043",
-    "po_id": "PO-8043",
-    "sender": "hannah@borealthermal.com",
+    "email_id": "EM-V093",
+    "po_id": "PO-7041",
+    "sender": "grace.kim@northwindmech.com",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8043 (Air handling units)",
-    "body": "Hi team,\n\nQuick heads-up on PO-8043 (Air handling units): our paint booth ran a few days behind, so truck arrival shifts slightly to 18 Jun 2026. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8943 drawings are signed off.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal",
+    "subject": "PO-7041 MAU status",
+    "body": "Hi there,\n\nThe makeup air units for PO-7041 are coming along. During our in-house leak test two of the hot water coils lost pressure, so we're rebuilding those coils in our shop. The units will be finished on June 5 after the rebuild.\n\nThe cabinets and controls are complete.\n\nGrace Kim\nProject Coordinator, Northwind Mechanical Products, Minneapolis MN",
     "round": 1
   },
   {
-    "email_id": "EM-E044",
-    "po_id": "PO-8044",
-    "sender": "devon@brightlinesupply.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8044 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nQuick heads-up on PO-8044 (Galvanized cable trays): our paint booth ran a few days behind, so truck arrival shifts slightly to 06/20/2026. We know you have schedule buffer on this package, so we did not book costly air freight.\n\nSeparate note: PO-8944 drawings are signed off.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E045",
-    "po_id": "PO-8045",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8045 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nChecking in on 8045 (High-pressure isolation valves). Our baseline delivery is 13 Jun and we still have comfortable schedule buffer, but our Rev-B submittal is waiting on NorthStar internal civil engineering review. If your team clears comments by 22 May 2026, we can hold the shop slot cleanly.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E046",
-    "po_id": "PO-8046",
-    "sender": "priya@heliosgrid.com",
+    "email_id": "EM-V094",
+    "po_id": "PO-7045",
+    "sender": "b.oconnell@southerncross-sg.com.au",
     "sent_date": "2026-05-14",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8046 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nChecking in on PO-8046 (Step-down transformer 20MVA). Our baseline delivery is 14 Jun 2026 and we still have comfortable schedule buffer, but our Rev-B submittal is waiting on NorthStar internal civil engineering review. If your team clears comments by 18 May, we can hold the shop slot cleanly.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid",
+    "subject": "PO-7045 RMU update",
+    "body": "G'day team,\n\nAll six RMUs for PO-7045 are through the tank welding and gas filling. Final assembly finishes 2 June and our shipping booking holds a 15 June delivery.\n\nMinor admin thing: our export docs person needs the final consignee address with a postcode for the certificate of origin. Can someone send that across when convenient? It won't hold the build or the booking.\n\nCheers,\nBrendan O'Connell\nProject Delivery\nSouthern Cross Switchgear Pty Ltd, Brisbane",
     "round": 1
   },
   {
-    "email_id": "EM-E047",
-    "po_id": "PO-8047",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8047 (Security perimeter fencing)",
-    "body": "Hi team,\n\nChecking in on PO-8047 (Security perimeter fencing). Our baseline delivery is 15/06/2026 and we still have comfortable schedule buffer, but our Rev-B submittal is waiting on NorthStar internal civil engineering review. If your team clears comments by 04 Jun 2026, we can hold the shop slot cleanly.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E048",
-    "po_id": "PO-8048",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 8048 (Switchgear panels)",
-    "body": "Hi Mara,\n\nChecking in on 8048 (Switchgear panels). Our baseline delivery is June 16, 2026 and we still have comfortable schedule buffer, but our Rev-B submittal is waiting on NorthStar internal civil engineering review. If your team clears comments by 05/27/2026, we can hold the shop slot cleanly.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E049",
-    "po_id": "PO-8049",
-    "sender": "astrid@nordflopumps.com",
-    "sent_date": "2026-05-12",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8049 (Chilled water pumps)",
-    "body": "Hello NorthStar expediting team,\n\nShop floor work on PO-8049 (Chilled water pumps) is moving along nicely \u2014 hoping to get this shipped sometime late next month once coating cures.\n\nWill share a firmer date once we hear back from the floor.\n\nKind regards,\nAstrid Lindholm\nAccount Manager, Nordflo Pumps\nPlease consider the environment before printing.\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 14 Jun 2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E050",
-    "po_id": "PO-8050",
-    "sender": "tariq@kesslerpowersystems.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8050 (Backup diesel generator)",
-    "body": "Good morning Mara,\n\nThanks for chasing PO-8050 (Backup diesel generator). We are aiming for toward the end of Q2 depending on how sub-assembly testing goes (meanwhile PO-8950 is confirmed for 15/06/2026).\n\nWill share a firmer date once we hear back from the floor.\n\nThanks,\nTariq Al-Mansoor\nSupply Chain Operations \u2014 Kessler Power Systems\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 15/06/2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E051",
-    "po_id": "PO-8051",
-    "sender": "hannah@borealthermal.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8051 (Air handling units)",
-    "body": "Hi team,\n\nFreight booking for 8051 (Air handling units) is still being lined up with our forwarder; we should have it on site in a few weeks or so once carrier space opens.\n\nWill share a firmer date once we hear back from the floor.\n\nRegards,\nHannah Brooks\nExpediting Desk | Boreal Thermal\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 16 June 2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E052",
-    "po_id": "PO-8052",
-    "sender": "devon@brightlinesupply.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8052 (Galvanized cable trays)",
-    "body": "Hi Mara,\n\nThanks for chasing PO-8052 (Galvanized cable trays). We are aiming for toward the end of Q2 depending on how sub-assembly testing goes (meanwhile PO-8952 is confirmed for 17 Jun).\n\nWill share a firmer date once we hear back from the floor.\n\nBest regards,\nDevon Carter\nProject Coordinator | Brightline Supply\nTel: +44 20 7946 0192\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 17 Jun. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E053",
-    "po_id": "PO-8053",
-    "sender": "kenji@valvexcontrols.com",
-    "sent_date": "2026-05-11",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8053 (High-pressure isolation valves)",
-    "body": "Hello NorthStar expediting team,\n\nShop floor work on PO-8053 (High-pressure isolation valves) is moving along nicely \u2014 hoping to get this shipped sometime late next month once coating cures.\n\nWill share a firmer date once we hear back from the floor.\n\nKind regards,\nKenji Sato\nAccount Manager, Valvex Controls\nPlease consider the environment before printing.\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 18 Jun 2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E054",
-    "po_id": "PO-8054",
-    "sender": "priya@heliosgrid.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 8054 (Step-down transformer 20MVA)",
-    "body": "Good morning Mara,\n\nFreight booking for 8054 (Step-down transformer 20MVA) is still being lined up with our forwarder; we should have it on site in a few weeks or so once carrier space opens.\n\nWill share a firmer date once we hear back from the floor.\n\nThanks,\nPriya Nair\nSupply Chain Operations \u2014 Helios Grid\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 19/06/2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E055",
-    "po_id": "PO-8055",
-    "sender": "mateo@meridiansiteworks.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8055 (Security perimeter fencing)",
-    "body": "Hi team,\n\nShop floor work on PO-8055 (Security perimeter fencing) is moving along nicely \u2014 hoping to get this shipped sometime late next month once coating cures.\n\nWill share a firmer date once we hear back from the floor.\n\nRegards,\nMateo Silva\nExpediting Desk | Meridian SiteWorks\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 20 June 2026. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E056",
-    "po_id": "PO-8056",
-    "sender": "lukas@voltaroelectric.com",
-    "sent_date": "2026-05-13",
-    "subject": "Re: Weekly expediting check-in \u2014 PO-8056 (Switchgear panels)",
-    "body": "Hi Mara,\n\nThanks for chasing PO-8056 (Switchgear panels). We are aiming for toward the end of Q2 depending on how sub-assembly testing goes (meanwhile PO-8956 is confirmed for 21 Jun).\n\nWill share a firmer date once we hear back from the floor.\n\nBest regards,\nLukas Weber\nProject Coordinator | Voltaro Electric\nTel: +44 20 7946 0192\n\n> On 02 May 2026, Mara K. wrote:\n> Original PO target was 21 Jun. Please confirm exact milestone dates.",
-    "round": 1
-  },
-  {
-    "email_id": "EM-E057",
-    "po_id": "PO-8057",
-    "sender": "noreply@supplier.com",
+    "email_id": "EM-V095",
+    "po_id": "PO-7046",
+    "sender": "k.nowak@elektrometal.pl",
     "sent_date": "2026-05-14",
-    "subject": "Automatic reply: Out of Office",
-    "body": "Automatic reply: I am out of the office until 25 May with no email access.\n\nAstrid Lindholm | Nordflo Pumps",
+    "subject": "PO-7046 test results",
+    "body": "Dear Sirs,\n\nOn unit 1 of PO-7046 the applied voltage test was not successful, a flashover on one bushing. We replace the bushing and repeat the full test sequence, the retest will be ready on 04/06/2026 and finished one day later. Unit 2 passed all tests.\n\nBoth units will travel together.\n\nZ poważaniem,\nKrzysztof Nowak\nKierownik Projektu\nElektrometal Polska Sp. z o.o., Bydgoszcz",
     "round": 1
   },
   {
-    "email_id": "EM-E058",
-    "po_id": "PO-8058",
-    "sender": "noreply@supplier.com",
-    "sent_date": "2026-05-11",
-    "subject": "Automatic reply: Out of Office",
-    "body": "Out of Office AutoReply: Away on annual leave. For urgent PO-8058 matters email desk@kesslerpowersystems.com.",
+    "email_id": "EM-V096",
+    "po_id": "PO-7051",
+    "sender": "e.peeters@hekwerkvlaanderen.be",
+    "sent_date": "2026-05-14",
+    "subject": "Afwezig: PO-7051 vraag over levering",
+    "body": "Beste,\n\nIk ben afwezig tot en met maandag 18 mei. Uw bericht wordt niet doorgestuurd. Voor dringende vragen kunt u terecht bij mijn collega Bart Claes, b.claes@hekwerkvlaanderen.be.\n\nMet vriendelijke groeten,\nEls Peeters",
     "round": 1
   },
   {
-    "email_id": "EM-E059",
-    "po_id": "PO-8059",
-    "sender": "noreply@supplier.com",
-    "sent_date": "2026-05-13",
-    "subject": "Automatic reply: Out of Office",
-    "body": "Read receipt: Your message regarding PO-8059 was displayed on 15 May 2026.",
+    "email_id": "EM-V097",
+    "po_id": "PO-7060",
+    "sender": "somchai.p@thaiprecisionvalve.co.th",
+    "sent_date": "2026-05-14",
+    "subject": "PO-7060 relief valve - late delivery",
+    "body": "Dear Khun,\n\nFor PO-7060 the relief valves will arrive late to you. The spring supplier gave us the wrong set pressure range and we wait the new springs.\n\nNew delivery date is 18/06/2026. Please accept our apology.\n\nBest regards,\nSomchai Phongsri\nExport Sales\nThai Precision Valve Co., Ltd., Samut Prakan",
     "round": 1
   },
   {
-    "email_id": "EM-E060",
-    "po_id": "PO-8060",
-    "sender": "noreply@supplier.com",
-    "sent_date": "2026-05-13",
-    "subject": "Automatic reply: Out of Office",
-    "body": "Automatic reply: Public holiday today, Brightline Supply office reopens Monday morning.",
+    "email_id": "EM-V098",
+    "po_id": "PO-7069",
+    "sender": "khalid@alrawabivalves.ae",
+    "sent_date": "2026-05-14",
+    "subject": "Out of Office: PO-7069",
+    "body": "As-salamu alaykum,\n\nShukran for your message. Ana khaarij al-maktab (I am out of the office) until Sunday 24 May for Eid holidays. Your email will be answered when I am back, insha'Allah. For urgent matters call the office.\n\nMa'a salama,\nKhalid",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V099",
+    "po_id": "PO-7081",
+    "sender": "jen.ortiz@heartlandmagnetics.com",
+    "sent_date": "2026-05-14",
+    "subject": "PO-7081 transit",
+    "body": "Hi,\n\nYour lighting transformers on PO-7081 are on the truck from our Reynosa plant. The load is sitting at the Laredo crossing on a customs hold, and our broker can't say when it'll be released.\n\nWe'll keep you posted.\n\nJen Ortiz\nHeartland Magnetics, Wichita KS",
+    "round": 1
+  },
+  {
+    "email_id": "EM-V100",
+    "po_id": "PO-7098",
+    "sender": "n.papadakis@trafohellas.gr",
+    "sent_date": "2026-05-14",
+    "subject": "PO-7098 vessel change",
+    "body": "Dear Team,\n\nOur forwarder informed us that the container with the transformers of PO-7098 was rolled to the next vessel from Piraeus. The new arrival at your site is 2 June 2026.\n\nSorry for the extra week, it was outside our control.\n\nKind regards,\nNikos Papadakis\nLogistics Manager\nTrafo Hellas S.A., Inofyta",
     "round": 1
   }
 ]

@@ -1,6 +1,7 @@
 """Review deep module: human-in-the-loop state machine, append-only decisions, and Round 2 loop."""
 
 import json
+import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
@@ -8,9 +9,22 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from northstar.config import REPO_ROOT, ProjectConfig, load_project_config
-from northstar.extraction import ReplayStore, draft_message, extract_email
+from northstar.extraction import (
+    LLMCallResult,
+    LLMProvider,
+    ReplayStore,
+    draft_message,
+    extract_email,
+    is_ooo_noise,
+)
+from northstar.extraction.service import (
+    DRAFT_PROMPT,
+    EXTRACT_PROMPT,
+    draft_user_prompt,
+    extract_user_prompt,
+)
 from northstar.ingestion import clean_pos
-from northstar.schedule import recompute_schedule
+from northstar.schedule import assess_without_email, recompute_schedule
 from northstar.schemas import (
     CleaningReport,
     DecisionKind,
@@ -22,7 +36,16 @@ from northstar.schemas import (
     ScheduleAssessment,
     VendorEmail,
 )
+from northstar.telemetry.budget import SpendCap
 from northstar.telemetry.events import TelemetrySink
+
+REJECT_REASON_TEXT: dict[str, str] = {
+    "false_alarm": "not urgent, false alarm",
+    "wrong_step_or_date": "wrong date or step read",
+    "wrong_recipient": "wrong recipient",
+    "already_handled_offline": "already handled offline",
+    "quote_misread": "quote misread",
+}
 
 OrderLifecycle = Literal["queued", "decided", "closed_no_action", "round2_updated"]
 
@@ -34,6 +57,25 @@ class AuditEntry(BaseModel):
     date_label: str
     actor: str  # "Code" | "AI" | "Human"
     message: str
+
+
+class LLMSpan(BaseModel):
+    """One model call, named with OpenTelemetry GenAI semantic-convention attributes."""
+
+    email_id: str
+    gen_ai_operation_name: str
+    gen_ai_request_model: str
+    gen_ai_usage_input_tokens: int
+    gen_ai_usage_output_tokens: int
+    gen_ai_usage_cache_read_tokens: int
+    latency_ms: float
+    cost_usd: float
+    quote_verified: bool | None
+    from_replay: bool
+    prompt_file: str = ""
+    input_text: str = ""
+    output_text: str = ""
+    stop_reason: str = ""
 
 
 class OrderRecord(BaseModel):
@@ -48,13 +90,190 @@ class OrderRecord(BaseModel):
     decision: HumanDecision | None = None
     decision_history: list[HumanDecision] = Field(default_factory=list)
     audit: list[AuditEntry] = Field(default_factory=list)
+    llm_calls: list[LLMSpan] = Field(default_factory=list)
 
 
 class PipelineStepLog(BaseModel):
+    key: str = ""
     step: str
     actor: str
     detail: str
     count: int
+
+
+class UnmatchedEmail(BaseModel):
+    """An email that names no order and fits more than one: held for a person to match."""
+
+    email: VendorEmail
+    candidate_po_ids: list[str]
+
+
+class RoundStats(BaseModel):
+    round_number: int
+    orders: int
+    new_emails: int
+    matched_emails: int
+    unmatched_emails: int
+    noise_skipped: int
+    sent_to_ai: int
+    quotes_verified: int
+    drafts: int
+    flagged: int
+    updated_orders: int = 0
+
+
+_RECIPIENT_TEXT = {
+    "project_manager": "the project manager",
+    "vendor": "the supplier",
+    "internal_engineer": "our engineer",
+    "expediter": "the expediter",
+    "none": "nobody",
+}
+_STEP_TEXT = {
+    "drawing_approval": "drawing approval",
+    "manufacture": "manufacture",
+    "inspection": "inspection",
+    "shipping": "shipping",
+    "delivered": "delivered",
+}
+_BLOCKER_TEXT = {
+    "vendor": "the supplier",
+    "vendor_sub_supplier": "the supplier's sub-supplier",
+    "third_party_inspector": "the outside inspector",
+    "northstar_internal": "us (NorthStar)",
+    "external_customs": "customs",
+    "none": "nobody",
+}
+_ACTION_TEXT = {
+    "escalate": "escalate to the project manager",
+    "chase_vendor": "ask the supplier for a date",
+    "nudge_internal": "nudge our engineer",
+    "do_nothing": "no action",
+    "manual_review": "hold for a person",
+}
+_PO_REF_RE = re.compile(r"\bPO[-\s]?(\d{4,6})\b", re.IGNORECASE)
+
+
+def _day_label(value: date) -> str:
+    return f"{value.day} {value.strftime('%b')}"
+
+
+def _match_po_id(email: VendorEmail, pos: list[PurchaseOrder]) -> str | None:
+    known = {po.po_id for po in pos}
+    found = {f"PO-{m}" for m in _PO_REF_RE.findall(f"{email.subject} {email.body}")}
+    hits = sorted(found & known)
+    return hits[0] if len(hits) == 1 else None
+
+
+def _sender_domain(address: str) -> str:
+    return address.rsplit("@", 1)[-1].lower()
+
+
+def _vendor_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def _candidate_po_ids(email: VendorEmail, pos: list[PurchaseOrder]) -> list[str]:
+    domain = _sender_domain(email.sender).split(".")[0]
+    return sorted(po.po_id for po in pos if _vendor_slug(po.vendor) == domain)
+
+
+def _span(
+    call: LLMCallResult,
+    email_id: str,
+    quote_verified: bool | None,
+    *,
+    prompt_file: str,
+    input_text: str,
+) -> LLMSpan:
+    return LLMSpan(
+        prompt_file=prompt_file,
+        input_text=input_text,
+        output_text=call.raw_text,
+        stop_reason=call.stop_reason,
+        email_id=email_id,
+        gen_ai_operation_name=call.call_kind,
+        gen_ai_request_model=call.model,
+        gen_ai_usage_input_tokens=call.input_tokens,
+        gen_ai_usage_output_tokens=call.output_tokens,
+        gen_ai_usage_cache_read_tokens=call.cache_read_input_tokens,
+        latency_ms=call.latency_ms,
+        cost_usd=call.cost_usd,
+        quote_verified=quote_verified,
+        from_replay=call.from_cache,
+    )
+
+
+def _read_message(email: VendorEmail, ext: EmailExtraction, round_num: int) -> str:
+    if not ext.quote_verified:
+        return f"Read {email.email_id}, but its quote was not found in the email; held for you."
+    state = "stuck" if ext.step_blocked else "moving"
+    blocker = ""
+    if ext.step_blocked:
+        blocker = f", waiting on {_BLOCKER_TEXT[ext.blocker_owner]}"
+    reply = " (supplier's reply)" if round_num == 2 else ""
+    return (
+        f"Read the email{reply}: {_STEP_TEXT[ext.current_step]} is {state}{blocker}. "
+        "Quote found in the email."
+    )
+
+
+def _code_message(sched: ScheduleAssessment) -> str:
+    arrival = _day_label(sched.projected_arrival_date)
+    if sched.date_confidence == "vague":
+        arrival = f"at the earliest {arrival}"
+    return (
+        f"Worked out arrival {arrival}, {sched.remaining_float_days:+d} spare days: "
+        f"{_ACTION_TEXT[sched.action]}."
+    )
+
+
+def _activity_steps(stats: RoundStats, report: CleaningReport | None) -> list[PipelineStepLog]:
+    fixes = len(report.issues) if report else 0
+    return [
+        PipelineStepLog(
+            key="ingest",
+            step="Ingest",
+            actor="Code",
+            detail=f"{stats.orders} orders, {stats.new_emails} emails",
+            count=stats.orders,
+        ),
+        PipelineStepLog(
+            key="clean",
+            step="Clean and filter",
+            actor="Code",
+            detail=f"{fixes} fixes, {stats.noise_skipped} skipped",
+            count=fixes,
+        ),
+        PipelineStepLog(
+            key="read",
+            step="Read emails",
+            actor="AI",
+            detail=f"{stats.sent_to_ai} read, {stats.quotes_verified} quotes ✓",
+            count=stats.sent_to_ai,
+        ),
+        PipelineStepLog(
+            key="recompute",
+            step="Recompute dates",
+            actor="Code",
+            detail=f"{stats.orders} orders, {stats.flagged} flagged",
+            count=stats.orders,
+        ),
+        PipelineStepLog(
+            key="draft",
+            step="Draft messages",
+            actor="AI",
+            detail=f"{stats.drafts} drafts, 0 sent",
+            count=stats.drafts,
+        ),
+        PipelineStepLog(
+            key="approve",
+            step="Approve",
+            actor="You",
+            detail=f"{stats.flagged} waiting",
+            count=stats.flagged,
+        ),
+    ]
 
 
 class ReviewWorkspace:
@@ -68,7 +287,14 @@ class ReviewWorkspace:
         replay_dir: Path = DEFAULT_REPLAY_DIR,
         telemetry: TelemetrySink | None = None,
         decisions_log_path: Path | None = None,
+        provider: LLMProvider | None = None,
+        spend_cap: SpendCap | None = None,
+        llm_log_path: Path | None = None,
     ) -> None:
+        self.provider = provider
+        self.replay_only = provider is None
+        self.spend_cap = spend_cap
+        self.llm_log_path = llm_log_path
         self.config = config
         self.demo_dir = demo_dir
         self.replay_store = ReplayStore(replay_dir)
@@ -80,6 +306,9 @@ class ReviewWorkspace:
         self.orders: dict[str, OrderRecord] = {}
         self.decisions: list[HumanDecision] = []
         self.activity_steps: list[PipelineStepLog] = []
+        self.unmatched_emails: list[UnmatchedEmail] = []
+        self.round_stats: dict[int, RoundStats] = {}
+        self.llm_calls: list[LLMSpan] = []
         self._emails_by_round: dict[int, list[VendorEmail]] = {1: [], 2: []}
         self._load_initial()
 
@@ -97,6 +326,8 @@ class ReviewWorkspace:
             self._emails_by_round[em.round].append(em)
 
         self.orders = {}
+        self.llm_calls = []
+        self.round_stats = {}
         self._process_round(clean_res.cleaned, self._emails_by_round[1], round_num=1)
 
     def _process_round(
@@ -108,56 +339,38 @@ class ReviewWorkspace:
     ) -> int:
         po_map = {po.po_id: po for po in pos}
         email_by_po: dict[str, list[VendorEmail]] = {}
+        unmatched: list[UnmatchedEmail] = []
         for em in emails:
-            if em.po_id and em.po_id in po_map:
-                email_by_po.setdefault(em.po_id, []).append(em)
+            po_id = em.po_id or _match_po_id(em, pos)
+            if po_id and po_id in po_map:
+                email_by_po.setdefault(po_id, []).append(
+                    em if em.po_id else em.model_copy(update={"po_id": po_id})
+                )
+            else:
+                unmatched.append(
+                    UnmatchedEmail(email=em, candidate_po_ids=_candidate_po_ids(em, pos))
+                )
+        if round_num == 1:
+            self.unmatched_emails = unmatched
 
-        ooo_skipped = 0
+        noise_emails = [em for ems in email_by_po.values() for em in ems if is_ooo_noise(em)]
         llm_extracted = 0
+        quotes_verified = 0
         drafted_count = 0
         updated_count = 0
+        d_label = _day_label(self.current_date)
 
         for po in pos:
-            po_emails = email_by_po.get(po.po_id, [])
+            po_emails = [em for em in email_by_po.get(po.po_id, []) if not is_ooo_noise(em)]
             if round_num == 2 and not po_emails:
                 continue
+            existing = self.orders.get(po.po_id)
+            audit = list(existing.audit) if existing else []
 
-            # Prefer non-OOO email if a PO has both a real update and an OOO auto-reply.
-            chosen_email: VendorEmail | None = None
-            for candidate in po_emails:
-                ext_c, _ = extract_email(
-                    candidate,
-                    po,
-                    self.config,
-                    replay_store=self.replay_store,
-                    replay_only=True,
-                )
-                if ext_c.is_noise_skipped:
-                    ooo_skipped += 1
-                    continue
-                chosen_email = candidate
-                break
-
-            if chosen_email is None and po_emails:
-                chosen_email = po_emails[0]
-
-            if chosen_email is None:
-                # PO without email in this round
-                sched = recompute_schedule(
-                    po,
-                    EmailExtraction(
-                        po_id=po.po_id,
-                        current_step="manufacture",
-                        step_blocked=False,
-                        blocker_owner="none",
-                        date_precision="none",
-                        evidence_quote="",
-                        confidence=1.0,
-                        quote_verified=True,
-                        is_noise_skipped=True,
-                    ),
-                    self.current_date,
-                    self.config,
+            if not po_emails:
+                sched = assess_without_email(po, self.current_date, self.config)
+                audit.append(
+                    AuditEntry(date_label=d_label, actor="Code", message=sched.math_trace[0])
                 )
                 self.orders[po.po_id] = OrderRecord(
                     po=po,
@@ -165,26 +378,36 @@ class ReviewWorkspace:
                     extraction=None,
                     schedule=sched,
                     draft=None,
-                    lifecycle_state="closed_no_action",
-                    audit=[
-                        AuditEntry(
-                            date_label=self.current_date.strftime("%d %b"),
-                            actor="Code",
-                            message="No new supplier email; held ERP baseline.",
-                        )
-                    ],
+                    lifecycle_state="closed_no_action"
+                    if sched.action == "do_nothing"
+                    else "queued",
+                    audit=audit,
                 )
                 continue
 
+            chosen_email = max(po_emails, key=lambda em: em.sent_date)
+            order_calls: list[LLMSpan] = []
             ext, ext_call = extract_email(
                 chosen_email,
                 po,
                 self.config,
                 replay_store=self.replay_store,
-                replay_only=True,
+                replay_only=self.replay_only,
+                provider=self.provider,
+                spend_cap=self.spend_cap,
+                llm_log_path=self.llm_log_path,
             )
             if ext_call is not None:
                 llm_extracted += 1
+                order_calls.append(
+                    _span(
+                        ext_call,
+                        chosen_email.email_id,
+                        ext.quote_verified,
+                        prompt_file=EXTRACT_PROMPT,
+                        input_text=extract_user_prompt(chosen_email, po, self.config),
+                    )
+                )
                 self.telemetry.record_genai_span(
                     model=ext_call.model,
                     call_kind="extract",
@@ -197,8 +420,12 @@ class ReviewWorkspace:
                     quote_verified=ext.quote_verified,
                     from_cache=ext_call.from_cache,
                 )
+            if ext.quote_verified:
+                quotes_verified += 1
 
-            sched = recompute_schedule(po, ext, self.current_date, self.config)
+            sched = recompute_schedule(
+                po, ext, self.current_date, self.config, last_heard=chosen_email.sent_date
+            )
             draft, draft_call = draft_message(
                 po,
                 ext,
@@ -206,10 +433,22 @@ class ReviewWorkspace:
                 self.config,
                 email_id=chosen_email.email_id,
                 replay_store=self.replay_store,
-                replay_only=True,
+                replay_only=self.replay_only,
+                provider=self.provider,
+                spend_cap=self.spend_cap,
+                llm_log_path=self.llm_log_path,
             )
             if draft_call is not None:
                 drafted_count += 1
+                order_calls.append(
+                    _span(
+                        draft_call,
+                        chosen_email.email_id,
+                        None,
+                        prompt_file=DRAFT_PROMPT,
+                        input_text=draft_user_prompt(po, ext, sched),
+                    )
+                )
                 self.telemetry.record_genai_span(
                     model=draft_call.model,
                     call_kind="draft",
@@ -223,36 +462,24 @@ class ReviewWorkspace:
                     from_cache=draft_call.from_cache,
                 )
 
-            existing = self.orders.get(po.po_id)
-            audit = list(existing.audit) if existing else []
-            d_label = self.current_date.strftime("%d %b")
             audit.append(
                 AuditEntry(
                     date_label=d_label,
                     actor="AI",
-                    message=(
-                        f"Read {chosen_email.email_id} (round {round_num}): "
-                        f"step={ext.current_step}, blocker={ext.blocker_owner}, "
-                        f"quote_verified={ext.quote_verified}."
-                    ),
+                    message=_read_message(chosen_email, ext, round_num),
                 )
             )
-            audit.append(
-                AuditEntry(
-                    date_label=d_label,
-                    actor="Code",
-                    message=(
-                        f"Projected {sched.projected_arrival_date.isoformat()} "
-                        f"(float {sched.remaining_float_days:+d}d) -> {sched.action}."
-                    ),
-                )
-            )
+            audit.append(AuditEntry(date_label=d_label, actor="Code", message=_code_message(sched)))
             if draft is not None:
                 audit.append(
                     AuditEntry(
                         date_label=d_label,
                         actor="AI",
-                        message=f"Drafted {draft.action} message for {draft.recipient}.",
+                        message=(
+                            "Draft failed; write this one yourself."
+                            if draft.failure_reason
+                            else f"Drafted a message to {_RECIPIENT_TEXT[draft.recipient]}."
+                        ),
                     )
                 )
 
@@ -264,8 +491,6 @@ class ReviewWorkspace:
             else:
                 lifecycle = "queued"
 
-            # On Round 2, if a PO still requires an action, open a fresh review decision while
-            # preserving all prior decisions in append-only decision_history.
             current_decision = (
                 None
                 if (round_num == 2 and sched.action != "do_nothing")
@@ -281,54 +506,25 @@ class ReviewWorkspace:
                 decision=current_decision,
                 decision_history=list(existing.decision_history) if existing else [],
                 audit=audit,
+                llm_calls=[*(existing.llm_calls if existing else []), *order_calls],
             )
+            self.llm_calls.extend(order_calls)
 
-        self.activity_steps = [
-            PipelineStepLog(
-                step="1. Ingest & clean POs",
-                actor="Code",
-                detail=(
-                    f"{self.cleaning_report.accepted} accepted, "
-                    f"{self.cleaning_report.dropped} dropped, "
-                    f"{len(self.cleaning_report.issues)} fixes audited"
-                    if self.cleaning_report
-                    else ""
-                ),
-                count=len(self.orders),
-            ),
-            PipelineStepLog(
-                step="2. Cost-gate noise emails",
-                actor="Code",
-                detail="Skipped automated OOO replies and read receipts (0 tokens)",
-                count=ooo_skipped,
-            ),
-            PipelineStepLog(
-                step="3. Extract facts & verify quotes",
-                actor="AI + Code",
-                detail=(
-                    f"Structured JSON read + verbatim quote check ({self.config.llm.default_model})"
-                ),
-                count=llm_extracted,
-            ),
-            PipelineStepLog(
-                step="4. Recompute 4-step dates & float",
-                actor="Code",
-                detail="Deterministic domino math + Q1 routing policy",
-                count=len(self.orders),
-            ),
-            PipelineStepLog(
-                step="5. Draft routed messages",
-                actor="AI",
-                detail="Runs strictly after code picks action; skipped for do_nothing",
-                count=drafted_count,
-            ),
-            PipelineStepLog(
-                step="6. Queue for human approval",
-                actor="Human",
-                detail="Orders needing a decision in Needs you",
-                count=len(self.needs_you_orders()),
-            ),
-        ]
+        flagged = len(self.needs_you_orders())
+        self.round_stats[round_num] = RoundStats(
+            round_number=round_num,
+            orders=len(self.orders),
+            new_emails=len(emails),
+            matched_emails=len(emails) - len(unmatched),
+            unmatched_emails=len(unmatched),
+            noise_skipped=len(noise_emails),
+            sent_to_ai=llm_extracted,
+            quotes_verified=quotes_verified,
+            drafts=drafted_count,
+            flagged=flagged,
+            updated_orders=updated_count,
+        )
+        self.activity_steps = _activity_steps(self.round_stats[round_num], self.cleaning_report)
         return updated_count
 
     def needs_you_orders(self) -> list[OrderRecord]:
@@ -396,12 +592,12 @@ class ReviewWorkspace:
         rec.lifecycle_state = "decided"
         msg_map = {
             "approved_as_is": "Approved as written and sent.",
-            "edited": "Edited draft and sent.",
-            "rejected": f"Rejected (reason: {reject_reason}).",
+            "edited": "Edited the draft and sent it.",
+            "rejected": f"Dismissed: {REJECT_REASON_TEXT.get(reject_reason or '', 'no reason')}.",
         }
         rec.audit.append(
             AuditEntry(
-                date_label=self.current_date.strftime("%d %b"),
+                date_label=_day_label(self.current_date),
                 actor="You",
                 message=msg_map[decision],
             )
@@ -435,9 +631,9 @@ class ReviewWorkspace:
         rec.lifecycle_state = "queued" if self.round_number == 1 else "round2_updated"
         rec.audit.append(
             AuditEntry(
-                date_label=self.current_date.strftime("%d %b"),
+                date_label=_day_label(self.current_date),
                 actor="You",
-                message=f"Reopened order for review ({reviewer}).",
+                message="Reopened for another look.",
             )
         )
         self.telemetry.record_ui_event(screen="needs_you", action="reopened", po_id=po_id)

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="head-row">
+  <div>
+    <h1>Needs you</h1>
+    <p class="muted lede" id="summary">{{ vm.summary }}</p>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <form method="post" action="/actions/run-checks" class="busy-form"><button type="submit" class="btn" id="btn-run-checks" data-busy="Reading replies…">Run checks now</button></form>
+    <form method="post" action="/actions/reset" class="busy-form"><button type="submit" class="btn" id="btn-reset" data-busy="Resetting…">Reset</button></form>
+  </div>
+</div>
+<div class="split-work">
+  <section class="queue-col" aria-label="Orders">
+    <div class="queue-group">
+      <h2 class="queue-heading">Needs you ({{ vm.needs|length }})</h2>
+      {% for c in vm.needs %}{% include "_card.html" %}{% else %}<p class="muted" style="margin:4px 0;font-size:13px;">All caught up.</p>{% endfor %}
+    </div>
+    {% if vm.settled %}
+    <div class="queue-group">
+      <h2 class="queue-heading">Settled today ({{ vm.settled|length }})</h2>
+      {% for c in vm.settled %}{% include "_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+    <div class="queue-group">
+      <h2 class="queue-heading">Checked and fine ({{ vm.fine_count }})</h2>
+      {% for c in vm.fine_preview %}{% include "_card.html" %}{% endfor %}
+      <a href="/all-orders" style="font-size:13px;padding:4px 2px;">Show all {{ vm.fine_count }}</a>
+    </div>
+  </section>
+  {% set d = vm.detail %}
+  {% if d %}
+  <section class="detail-col" aria-label="Order detail">
+    <div class="head-row" style="align-items:flex-start;">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <h2 class="condensed">{{ d.title }}</h2>
+        <span class="muted">{{ d.meta }}</span>
+      </div>
+      <span class="pill pill-{{ d.pill_tone }}" id="detail-pill">{{ d.pill_text }}</span>
+    </div>
+    <div class="facts-strip">
+      {% for label, value, tone in d.facts %}
+      <div class="fact-cell {{ 'danger-bg' if tone == 'neg' }}"><span class="fact-label">{{ label }}</span><strong class="fact-val num {{ tone }}">{{ value }}</strong></div>
+      {% endfor %}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <h3>Delivery steps</h3>
+      <div class="gantt-wrap">
+        <div class="gantt-axis">{% for left, label, align in d.gantt.ticks %}<span class="tick-{{ align }}" style="left:{{ left }}%;">{{ label }}</span>{% endfor %}</div>
+        {% for r in d.gantt.rows %}
+        <div class="gantt-row">
+          <span class="gantt-label">{{ r.label }}</span>
+          <div class="gantt-track">
+            <span class="bar-plan" style="left:{{ r.plan_left }}%;width:{{ r.plan_width }}%;"></span>
+            <span class="bar-proj {{ d.gantt.tone }} {{ 'stuck' if r.stuck }}" style="left:{{ r.proj_left }}%;width:{{ r.proj_width }}%;"></span>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="gantt-markers">
+          <span class="marker-today" style="left:{{ d.gantt.today_pct }}%;"></span>
+          <span class="marker-today-lbl" style="left:{{ d.gantt.today_pct }}%;">Today</span>
+          <span class="marker-need" style="left:{{ d.gantt.need_pct }}%;"></span>
+          <span class="marker-need-lbl" style="left:{{ d.gantt.need_pct }}%;">{{ d.gantt.need_label }}</span>
+        </div>
+      </div>
+      <p class="muted" style="margin:0;font-size:13px;">Dashed: plan at order. Solid: where it is heading now. Outlined step: the one that is stuck.</p>
+    </div>
+    <div class="two-col">
+      <div class="col-half">
+        <h3>Supplier email</h3>
+        <div class="email-card">
+          <span class="muted" style="font-size:12px;">{{ d.email_from }}</span>
+          <p class="email-body">{% for text, hit in d.email_parts %}{% if hit %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}</p>
+        </div>
+      </div>
+      <div class="col-half">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <h3>What the agent read <span class="tag-ai">AI</span></h3>
+          <div class="kv-grid">
+            {% for k, v, tone in d.agent_read %}<span class="muted">{{ k }}</span><span class="{{ 'ok-text' if tone == 'good' }}{{ 'bad-text' if tone == 'bad' }}">{{ v }}</span>{% endfor %}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <h3>How the date was worked out <span class="tag-code">Code</span></h3>
+          <ol class="worked num">{% for line in d.worked_out %}<li>{{ line }}</li>{% endfor %}</ol>
+        </div>
+        <div class="chip-row">
+          <span class="chip chip-{{ d.rule_tone }}" id="chip-rule">{{ d.rule_chip }}</span>
+          <span class="chip chip-good" id="chip-agent">{{ d.agent_chip }}</span>
+        </div>
+      </div>
+    </div>
+
+    {% if d.settled %}
+    <div class="divider">
+      <div class="settled-card {{ 'neutral' if d.settled_tone == 'neutral' }}" id="settled-card">
+        <div class="head-row" style="align-items:center;">
+          <strong class="settled-head">{{ '✓ ' if d.settled_tone == 'good' }}{{ d.settled_headline }}</strong>
+          <form method="post" action="/actions/reopen" class="busy-form"><input type="hidden" name="po_id" value="{{ d.po_id }}"><button type="submit" class="btn" id="btn-reopen" data-busy="Reopening…">Reopen</button></form>
+        </div>
+        <p class="muted" style="margin:0;font-size:13.5px;">{{ d.settled_note }}</p>
+        {% if d.sent_body %}<div class="settled-sent-box"><strong>{{ d.sent_subject }}</strong>
+
+{{ d.sent_body }}</div>{% endif %}
+      </div>
+    </div>
+    {% elif d.can_decide %}
+    <form method="post" action="/actions/decide" class="divider draft-form busy-form" id="draft-form">
+      <input type="hidden" name="po_id" value="{{ d.po_id }}">
+      <label for="draft-text" style="font-size:15px;font-weight:600;">{{ d.draft_to }} <span class="tag-ai">AI draft</span></label>
+      {% if d.draft_failed %}
+      <p class="draft-failed" role="alert">The AI draft for this order failed (the model returned broken output). Nothing was guessed. Write the message yourself, then send it.</p>
+      {% elif not d.draft_body %}
+      <p class="muted" style="margin:0;font-size:13px;">{{ d.no_draft_note }} Write a short message below, then send it.</p>
+      {% else %}
+      <div class="muted" style="font-size:13px;">Subject: <strong>{{ d.draft_subject }}</strong></div>
+      {% endif %}
+      <textarea id="draft-text" name="edited_body" class="draft-area" rows="6">{{ d.draft_body }}</textarea>
+      {% if d.draft_check %}<span class="chip chip-{{ d.draft_check_tone }} draft-check" id="draft-check">{{ d.draft_check }}</span>{% endif %}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        {% if d.draft_body and not d.draft_failed %}<button type="submit" name="decision" value="approved_as_is" class="btn btn-primary" id="btn-approve" data-busy="Sending…">Approve and send</button>{% endif %}
+        <button type="submit" name="decision" value="edited" class="btn {{ 'btn-primary' if not d.draft_body or d.draft_failed }}" id="btn-edit" data-busy="Sending…">{{ 'Save edit and send' if d.draft_body and not d.draft_failed else 'Send my message' }}</button>
+        <button type="submit" name="decision" value="rejected" class="btn" id="btn-reject" data-busy="Dismissing…">Dismiss</button>
+        <label for="reject-reason" class="muted" style="margin-left:6px;">Reason</label>
+        <select id="reject-reason" name="reject_reason" class="ctrl">
+          {% for value, label in d.reject_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+        <span class="muted" style="margin-left:auto;font-size:13px;">Nothing is sent until you approve. Demo: recorded, not emailed.</span>
+      </div>
+    </form>
+    {% else %}
+    <div class="divider muted">{{ d.no_draft_note }}</div>
+    {% endif %}
+
+    <details class="trace" id="trace">
+      <summary><span class="trace-title">What the AI was asked, and what it answered</span> <span class="tag-ai">AI</span> <span class="muted trace-sum">{{ d.trace_total }}</span></summary>
+      <div class="trace-body">
+        {% for t in d.traces %}
+        <div class="trace-call">
+          <div class="trace-head">
+            <strong>{{ t.title }}</strong>
+            <span class="chip chip-{{ t.check_tone }}">{{ t.check }}</span>
+          </div>
+          <div class="trace-meta num">
+            <span><span class="muted">gen_ai.request.model</span> {{ t.model }}</span>
+            <span><span class="muted">prompt</span> {{ t.prompt_file }}</span>
+            <span><span class="muted">tokens</span> {{ t.tokens }}</span>
+            <span><span class="muted">cache</span> {{ t.cache }}</span>
+            <span><span class="muted">latency</span> {{ t.latency }}</span>
+            <span><span class="muted">cost</span> {{ t.cost }}</span>
+          </div>
+          <div class="trace-io">
+            <div><span class="trace-label">Input (system prompt is {{ t.prompt_file }})</span><pre>{{ t.input_text }}</pre></div>
+            <div><span class="trace-label">Output</span><pre>{{ t.output_text }}</pre></div>
+          </div>
+          <span class="muted trace-src">{{ t.source }}. Code then checks the quote and does all date math.</span>
+        </div>
+        {% else %}<p class="muted" style="margin:0;">{{ d.trace_total }}</p>{% endfor %}
+      </div>
+    </details>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <h3>Audit trail</h3>
+      <div class="audit-grid num" id="audit">
+        {% for when, actor, msg in d.audit %}<span class="muted">{{ when }}</span><span class="actor-{{ actor }}">{{ actor }}</span><span>{{ msg }}</span>{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

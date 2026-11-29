@@ -41,7 +41,7 @@
     "sender": "ops@brightlinesupply.com",
     "sent_date": "2026-05-12",
     "subject": "Status update - PO-4533 (Cable trays)",
-    "body": "Thanks for the check-in on PO-4533. Rolling schedule is filling up, expect shipment sometime late next month once galvanizing clears.",
+    "body": "Thanks for the check-in on PO-4533. Our galvanizing line is fully booked, so the trays will ship end of Q2 once a slot opens. We will confirm the exact week as soon as the galvanizer gives us a date.\n\nRegards,\nDana Ruiz\nBrightline Supply",
     "round": 1
   },
   {
@@ -362,7 +362,7 @@
   {
     "email_id": "EM-D041",
     "po_id": "PO-4610",
-    "sender": "noreply@vendor.com",
+    "sender": "noreply@voltaroelectric.com",
     "sent_date": "2026-05-15",
     "subject": "Automatic reply: Out of Office",
     "body": "Automatic reply: I am out of the office until 22 May with limited access to email.",
@@ -371,7 +371,7 @@
   {
     "email_id": "EM-D042",
     "po_id": "PO-4613",
-    "sender": "noreply@vendor.com",
+    "sender": "noreply@nordflopumps.com",
     "sent_date": "2026-05-15",
     "subject": "Automatic reply: Out of Office",
     "body": "Out of Office AutoReply: Away for regional holiday. Please contact support@vendor.com.",
@@ -380,19 +380,46 @@
   {
     "email_id": "EM-D043",
     "po_id": "PO-4616",
-    "sender": "noreply@vendor.com",
+    "sender": "noreply@kesslerpowersystems.com",
     "sent_date": "2026-05-15",
-    "subject": "Automatic reply: Out of Office",
-    "body": "Read receipt: Your message regarding PO-4610 was read on 15 May 2026.",
+    "subject": "Read: Status request PO-4616",
+    "body": "Your message regarding PO-4616 was read on 15 May 2026 09:12.",
     "round": 1
   },
   {
     "email_id": "EM-D044",
     "po_id": "PO-4619",
-    "sender": "noreply@vendor.com",
+    "sender": "noreply@borealthermal.com",
     "sent_date": "2026-05-15",
     "subject": "Automatic reply: Out of Office",
     "body": "Automatic reply: Out of office attending trade conference. Will respond Monday.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D045",
+    "po_id": null,
+    "sender": "service@nordflopumps.com",
+    "sent_date": "2026-05-14",
+    "subject": "Quick update on the pumps for the cooling plant",
+    "body": "Hello,\n\nQuick update on the pumps for the cooling plant: the impellers are balanced and we are on track for the agreed date. Let me know if you need the test certificates early.\n\nBest,\nMarit Holm\nNordflo Pumps",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D046",
+    "po_id": "PO-4646",
+    "sender": "postmaster@brightlinesupply.com",
+    "sent_date": "2026-05-15",
+    "subject": "Delivered: Expediting check-in PO-4646",
+    "body": "Your message has been delivered to the following recipients: logistics@brightlinesupply.com",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D047",
+    "po_id": "PO-4670",
+    "sender": "noreply@brightlinesupply.com",
+    "sent_date": "2026-05-15",
+    "subject": "Automatic reply: Expediting check-in PO-4670",
+    "body": "I am out of the office until 20 May. For urgent orders please call our dispatch desk.",
     "round": 1
   }
 ]

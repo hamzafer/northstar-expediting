@@ -273,9 +273,9 @@ def _parse_date_field(
 
     # Regional disambiguation: NA prefers MDY, EU/ME/APAC prefer DMY.
     if date_fmt == "MDY":
-        formats = ["%m/%d/%Y", "%m-%d-%Y", "%b %d %Y", "%d %b %Y", "%d/%m/%Y"]
+        formats = ["%m/%d/%Y", "%m-%d-%Y", "%b %d %Y", "%d %b %Y", "%d/%m/%Y", "%d.%m.%Y"]
     else:
-        formats = ["%d/%m/%Y", "%d-%m-%Y", "%d %b %Y", "%b %d %Y", "%m/%d/%Y"]
+        formats = ["%d/%m/%Y", "%d.%m.%Y", "%d-%m-%Y", "%d %b %Y", "%b %d %Y", "%m/%d/%Y"]
 
     for fmt in formats:
         try:

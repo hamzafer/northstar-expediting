@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block main %}
+<div>
+  <h1>Activity</h1>
+  <p class="muted lede">{{ a.subtitle }}</p>
+</div>
+<div class="pipe-strip">
+  {% for s in a.steps %}
+  <a href="/activity?step={{ s.key }}" class="pipe-btn {{ 'active' if s.key == a.selected }}" data-step="{{ s.key }}">
+    <span class="pipe-actor actor-{{ s.actor_class }}">{{ loop.index }} · {{ s.actor }}</span>
+    <strong style="font-size:14.5px;">{{ s.step }}</strong>
+    <span class="muted num" style="font-size:13px;">{{ s.detail }}</span>
+  </a>
+  {% endfor %}
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:20px;" id="step-panel" data-step="{{ a.selected }}">
+  <div class="head-row" style="align-items:baseline;">
+    <h2 class="condensed">{{ a.panel_title }}</h2>
+    <span class="muted">{{ a.panel_meta }}</span>
+  </div>
+  <p style="margin:0;font-size:16px;font-weight:600;">{{ a.panel_lead }}</p>
+
+  {% if a.selected == 'clean' %}
+  <div class="two-col">
+    <div class="col-half">
+      <h3>Fixed</h3>
+      <div class="mini-table">
+        <div class="mini-row mini-head"><span>As received</span><span>Cleaned</span><span>Order</span></div>
+        {% for raw, clean, src in a.fixes %}<div class="mini-row"><span class="mono bad-text">{{ raw }}</span><span style="font-weight:600;">{{ clean }}</span><span class="muted">{{ src }}</span></div>{% endfor %}
+      </div>
+      <p class="muted" style="margin:0;font-size:13px;">{{ a.fixes_note }}</p>
+    </div>
+    <div class="col-half">
+      <h3>Matched and filtered</h3>
+      <div class="stat-list">
+        {% for label, value, strong in a.match_stats %}<div class="stat-line"><span class="{{ 'strong' if strong }}">{{ label }}</span><strong class="num">{{ value }}</strong></div>{% endfor %}
+      </div>
+      {% for h in a.held %}
+      <div class="held-box">
+        <strong class="warn">Held for you: 1 email</strong>
+        <span>"{{ h.subject }}." No order number, and {{ h.count }} open orders could match.</span>
+        <a href="/all-orders?q={{ h.vendor_q|urlencode }}">See the {{ h.count }} orders it could be</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if a.selected in ('ingest', 'clean') %}
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <h3>Raw rows, as the four regional systems sent them</h3>
+    <pre class="raw-pre">{{ a.raw_lines }}</pre>
+  </div>
+  {% endif %}
+
+  {% if a.table %}
+  <div class="tbl-wrap">
+    <table class="grid-tbl">
+      <thead><tr>{% for h in a.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in a.table.rows %}<tr>{% for cell in row %}<td>{% if loop.first and cell.startswith('PO-') %}<a href="/needs-you?po={{ cell }}" style="font-weight:600;">{{ cell }}</a>{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+<section style="display:flex;flex-direction:column;gap:8px;">
+  <h3>Run log</h3>
+  <div class="card num runlog">
+    {% for t, name, text in a.run_log %}<span class="muted">{{ t }}</span><strong>{{ name }}</strong><span>{{ text }}</span>{% endfor %}
+  </div>
+</section>
+{% endblock %}

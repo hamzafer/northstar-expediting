@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block main %}
+<div>
+  <h1>Health</h1>
+  <p class="muted lede">Do people accept what the agent drafts, what does it cost, and who notices if it gets worse.</p>
+</div>
+<div class="two-col" style="align-items:stretch;">
+  <section class="card" style="flex:2 1 480px;display:flex;flex-direction:column;gap:14px;">
+    <div class="head-row" style="align-items:baseline;">
+      <h2>Drafts sent as written, per week</h2>
+      <span class="muted">This week: <strong class="num ink">{{ h.live_label }}</strong></span>
+    </div>
+    <div class="kill-chart">
+      <span class="kill-line"></span>
+      <span class="kill-lbl">Kill line: below 50%</span>
+      {% for b in h.bars %}<span class="chart-bar {{ 'sample' if b.sample }}" style="height:{{ b.height }}%;" title="{{ b.title }}"></span>{% endfor %}
+    </div>
+    <div class="chart-labels num">{% for b in h.bars %}<span class="{{ 'ink strong' if not b.sample }}">{{ b.label }}</span>{% endfor %}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;" class="num">
+      <span><strong>{{ h.approved }}</strong> approved as written</span>
+      <span><strong>{{ h.edited }}</strong> edited, then sent</span>
+      <span><strong>{{ h.rejected }}</strong> dismissed</span>
+    </div>
+    <p class="muted" style="margin:0;font-size:12.5px;">{{ h.sample_note }}</p>
+  </section>
+  <section class="card" style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px;">
+    <h2>Why drafts were dismissed</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;" class="num">
+      {% for label, n, pct in h.reasons %}
+      <div class="reason"><span class="reason-row"><span>{{ label }}</span><strong>{{ n }}</strong></span><span class="reason-bar"><span style="width:{{ pct }}%;"></span></span></div>
+      {% else %}<p class="muted" style="margin:0;">Nothing dismissed yet. Dismiss a draft on Needs you to see the reason counted here.</p>{% endfor %}
+    </div>
+    <p class="muted" style="margin:auto 0 0;font-size:13px;">Each dismissal is logged with its reason, so the next prompt change is checked against it.</p>
+  </section>
+</div>
+<div class="kpi-strip">
+  {% for k in h.kpis %}
+  <div class="kpi-cell"><span class="muted kpi-label">{{ k.label }}</span><span class="kpi-val">{{ k.value }}</span><span class="muted kpi-label">{{ k.sub }}</span></div>
+  {% endfor %}
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;">
+  <div class="head-row" style="align-items:baseline;">
+    <h2>Model calls, by model</h2>
+    <span class="muted">From the last benchmark run ({{ h.run_id }}): one row per model on the same {{ h.eval_total }} emails, run back to back so the system prompt stays cached. Demo traces on Needs you are single calls, so they show no cache hit.</span>
+  </div>
+  <div class="tbl-wrap">
+    <table class="grid-tbl">
+      <thead><tr><th>gen_ai.request.model</th><th style="text-align:right;">Calls</th><th style="text-align:right;">Tokens in / out (avg)</th><th style="text-align:right;">Prompt cache hit</th><th style="text-align:right;">p50 / p95 latency</th><th style="text-align:right;">Errors</th><th style="text-align:right;">Cost</th></tr></thead>
+      <tbody>
+      {% for m in h.models %}
+      <tr class="{{ 'chosen-row' if m.chosen }}"><td>{{ m.model }}</td><td class="num" style="text-align:right;">{{ m.calls }}</td><td class="num" style="text-align:right;">{{ m.tokens }}</td><td class="num" style="text-align:right;">{{ m.cache }}</td><td class="num" style="text-align:right;">{{ m.latency }}</td><td class="num" style="text-align:right;">{{ m.errors }}</td><td class="num" style="text-align:right;">{{ m.cost }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="error-kinds">
+    {% for label, n in h.error_kinds %}<span class="chip {{ 'chip-bad' if n else 'chip-good' }}">{{ label }}: {{ n }}</span>{% endfor %}
+  </div>
+</section>
+<div class="two-col" style="align-items:flex-start;">
+  <section class="card" style="flex:1.2 1 400px;display:flex;flex-direction:column;gap:10px;">
+    <h2>Who notices when it gets worse</h2>
+    <div class="notice-grid">
+      {% for when, who in h.alerts %}<span>{{ when }}</span><span class="muted">{{ who }}</span>{% endfor %}
+    </div>
+  </section>
+  <section class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:10px;">
+    <h2>Where the data goes</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% for title, text in h.data_goes %}<div><strong>{{ title }}</strong><div class="muted" style="font-size:13px;">{{ text }}</div></div>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

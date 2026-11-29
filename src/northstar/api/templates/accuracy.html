@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block main %}
+{% if not ev %}
+<div class="card">No evaluation run found. Run <span class="mono">make eval</span>.</div>
+{% else %}
+<div class="head-row">
+  <div>
+    <h1>Accuracy</h1>
+    <p class="muted lede">How we know it works: {{ ev.total }} held-out supplier emails written by a separate author who never saw our prompts or code, each with a known right answer. The best non-AI rules and the agent take the same test. Run <span class="mono">{{ ev.run_id }}</span>{% if ev.git_sha %} at commit <span class="mono">{{ ev.git_sha }}</span>{% endif %}.</p>
+  </div>
+  <span class="pill pill-{{ 'good' if ev.gate_passed else 'escalate' }}">Release gate: {{ 'Passing' if ev.gate_passed else 'Failing' }}</span>
+</div>
+<div class="kpi-strip">
+  {% for k in ev.kpis %}
+  <div class="kpi-cell"><span class="muted kpi-label">{{ k.label }}</span><span class="kpi-val {{ k.tone }}">{{ k.value }}</span><span class="muted kpi-label">{{ k.sub }}</span></div>
+  {% endfor %}
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;">
+  <h2>Right answers, by kind of email</h2>
+  <div class="tbl-wrap">
+    <table class="grid-tbl">
+      <thead><tr><th>Kind of email</th><th style="text-align:right;">Emails</th><th>Date and float rule</th><th>Agent ({{ ev.chosen }})</th><th>Where it still goes wrong</th></tr></thead>
+      <tbody>
+      {% for b in ev.buckets %}
+        <tr>
+          <td><strong>{{ b.label }}</strong></td>
+          <td class="num" style="text-align:right;">{{ b.total }}</td>
+          <td><span class="bar-bg"><span class="bar-fill {{ b.rule_bar }}" style="width:{{ b.rule_pct }}%"></span></span><span class="num {{ 'bad-text strong' if b.rule_pct < 50 }}">{{ b.rule_pct }}%</span></td>
+          <td><span class="bar-bg"><span class="bar-fill {{ b.agent_bar }}" style="width:{{ b.agent_pct }}%"></span></span><strong class="num">{{ b.agent_pct }}%</strong></td>
+          <td class="muted">{{ b.note }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="two-col" style="align-items:flex-start;">
+  <section class="card" style="flex:1.4 1 460px;display:flex;flex-direction:column;gap:12px;">
+    <h2>Same test, different models</h2>
+    <div class="tbl-wrap">
+      <table class="grid-tbl">
+        <thead><tr><th>Reader</th><th style="text-align:right;">Missed late</th><th style="text-align:right;">False alarms</th><th style="text-align:right;">Per 100 emails</th><th style="text-align:right;">Time per email</th></tr></thead>
+        <tbody>
+        {% for m in ev.models %}
+          <tr class="{{ 'chosen-row' if m.chosen }}">
+            <td>{{ m.label }}</td>
+            <td class="num" style="text-align:right;">{{ m.missed }}</td>
+            <td class="num" style="text-align:right;">{{ m.false_alarms }}</td>
+            <td class="num" style="text-align:right;">{{ m.cost }}</td>
+            <td class="num" style="text-align:right;">{{ m.latency }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin:0;font-size:13px;">{{ ev.models_note }}</p>
+  </section>
+  <section class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px;">
+    <h2>Failures we kept, on purpose</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% for f in ev.failures %}
+      <div class="fail-item">
+        <span>{{ f.quote }}</span>
+        <span class="muted" style="font-size:13px;">{{ f.note }}</span>
+      </div>
+      {% else %}<span class="muted">No failures on this run.</span>{% endfor %}
+    </div>
+    <p class="muted" style="margin:0;font-size:13px;">{{ ev.failures_note }}</p>
+  </section>
+</div>
+<section class="card" style="display:flex;flex-direction:column;gap:12px;" id="history">
+  <div class="head-row" style="align-items:baseline;">
+    <h2>When the prompt or the test changes</h2>
+    <span class="muted">Every saved run. CI re-runs the newest offline on each change and blocks a release below the gate.</span>
+  </div>
+  <div class="tbl-wrap">
+    <table class="grid-tbl">
+      <thead><tr><th>Run</th><th>Prompt</th><th>Test set</th><th>Model</th><th style="text-align:right;">Right action</th><th style="text-align:right;">Slips caught</th><th style="text-align:right;">False alarms</th><th style="text-align:right;">No-AI rule caught</th><th>What it means</th></tr></thead>
+      <tbody>
+      {% for h in history %}
+        <tr class="{{ 'chosen-row' if h.current }}">
+          <td class="num nowrap">{{ h.when }}</td><td class="mono">{{ h.prompt }}</td><td>{{ h.test_set }}</td><td>{{ h.model }}</td>
+          <td class="num" style="text-align:right;">{{ h.accuracy }}</td><td class="num" style="text-align:right;">{{ h.caught }}</td>
+          <td class="num" style="text-align:right;">{{ h.false_alarms }}</td><td class="num" style="text-align:right;">{{ h.rule_caught }}</td>
+          <td class="muted">{{ h.note }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
