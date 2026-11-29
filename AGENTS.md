@@ -9,14 +9,14 @@ Case brief: [BRIEF.md](BRIEF.md). Spec: [SPEC.md](SPEC.md).
 - [docs/testing.md](docs/testing.md) before writing or changing tests.
 - [docs/pr-style.md](docs/pr-style.md) before writing a PR description.
 - [docs/design/README.md](docs/design/README.md) before building UI (`Needs you`, `Activity`, `Accuracy` first; use real eval numbers, never sample numbers).
-- [GLOSSARY.md](GLOSSARY.md) and `docs/adr/` before changing domain logic. Flag ADR conflicts explicitly; never override silently.
+- [SPEC.md](SPEC.md) and [GLOSSARY.md](GLOSSARY.md) before changing domain logic. Flag spec conflicts explicitly; never override silently.
 
 ## Rules
 
-- **Numbers -> code, Text -> LLM, Decisions -> code.** Dates, float, routing, quote checks (`quote in email_body`), and cost-gating are deterministic Python.
-- **No illegal states.** Validate at boundaries with Pydantic discriminated unions; explicit PO state machine (`Ingested -> Cleaned -> Extracted -> Evaluated -> Queued -> Decided -> Round 2 Updated`).
+- **Numbers -> code, Text -> LLM, Decisions -> code.** Dates, float, routing, quote checks (`quote in email_body`), and cost-gating are deterministic Python. Drafting runs only after code picks the action.
+- **No illegal states.** Validate at boundaries with Pydantic discriminated unions; explicit PO state machine (`Ingested -> Cleaned -> Extracted -> Scheduled -> Drafted -> Queued -> Decided -> Round 2 Updated`, or `Scheduled -> Closed (NoAction)` for `do_nothing`).
 - **Deterministic core.** Pass `today: date` in; never read the system clock. Same inputs + replay cache (`model-output/`) = identical output with zero API key.
-- **Deep modules, tiny public surface.** Domain folders (`ingestion`, `schedule`, `extraction`, `evaluation`, `review`, `telemetry`, `api`) each expose 1–2 obvious public functions at the top (`clean_pos`, `recompute_schedule`, `extract_email`, `run_eval`, `record_decision`) and hide all internal mechanics below. No god files, no pass-through wrappers.
+- **Deep modules, tiny public surface.** Domain folders (`ingestion`, `schedule`, `extraction`, `evaluation`, `review`, `telemetry`, `api`) each expose 1–2 obvious public functions at the top (`clean_pos`, `extract_email`, `recompute_schedule`, `draft_message`, `run_eval`, `record_decision`) and hide all internal mechanics below. No god files, no pass-through wrappers.
 - **Hygiene.** Never commit `_prep/`, `.local/`, secrets, or PII. No AI attribution anywhere.
 
 ## Done means
