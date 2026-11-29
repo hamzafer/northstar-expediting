@@ -104,3 +104,15 @@ def test_compare_and_set_rejects_a_stale_append(tmp_path: Path) -> None:
     assert store.append_if_length("northstar:t", "first", 0)
     assert not store.append_if_length("northstar:t", "racer", 0)
     assert store.read("northstar:t") == ["first"]
+
+
+def test_reopen_then_approve_counts_one_decision_not_two() -> None:
+    snap = load_snapshot()
+    view = apply_events(
+        snap,
+        [
+            _decide("PO-4471", "rejected", 1),
+            DemoEvent(kind="reopen", at=T0 + timedelta(minutes=2), po_id="PO-4471"),
+        ],
+    )
+    assert view.decisions == []

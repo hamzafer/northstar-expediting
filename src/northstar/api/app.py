@@ -102,6 +102,11 @@ def _eval_lookup() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]
     return emails, oracle
 
 
+def _normalize(text: str) -> str:
+    """Browsers post textarea newlines as CRLF; compare text, not line endings."""
+    return text.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+
 class DecisionRequest(BaseModel):
     decision: DecisionKind
     edited_body: str | None = None
@@ -123,9 +128,11 @@ def create_app(store: EventStore | None = None) -> FastAPI:
     def read_events() -> tuple[list[DemoEvent], str | None]:
         try:
             raw = event_store.read(EVENTS_KEY)
+            return [DemoEvent.model_validate_json(x) for x in raw], None
         except StoreError as exc:
             return [], f"{exc}. Showing the demo without saved actions."
-        return [DemoEvent.model_validate_json(x) for x in raw], None
+        except ValueError:
+            return [], "The saved demo log is unreadable. Press Reset to start clean."
 
     def current() -> tuple[DemoView, list[DemoEvent], str | None]:
         events, err = read_events()
@@ -304,7 +311,8 @@ def create_app(store: EventStore | None = None) -> FastAPI:
             view, _, _ = current()
             rec = view.orders.get(po_id)
             original = rec.draft.body if (rec and rec.draft) else ""
-            if edited_body.strip() and edited_body.strip() != original.strip():
+            typed = _normalize(edited_body)
+            if typed and typed != _normalize(original):
                 decision = "edited"  # they changed the text, so send what they wrote
         event = DemoEvent(
             kind="decide",
@@ -375,6 +383,8 @@ def create_app(store: EventStore | None = None) -> FastAPI:
     def api_append(event: DemoEvent) -> dict[str, Any]:
         try:
             append_event(event)
+        except StoreError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except ValueError as exc:
@@ -400,13 +410,19 @@ def create_app(store: EventStore | None = None) -> FastAPI:
 
     @app.post("/api/run-checks")
     def api_run_checks() -> dict[str, Any]:
-        run_checks_once()
+        try:
+            run_checks_once()
+        except StoreError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         view, _, _ = current()
         return {"round": view.round_number, "date": view.current_date.isoformat()}
 
     @app.post("/api/reset")
     def api_reset() -> dict[str, Literal["ok"]]:
-        event_store.clear(EVENTS_KEY)
+        try:
+            event_store.clear(EVENTS_KEY)
+        except StoreError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
         return {"status": "ok"}
 
     @app.post("/api/telemetry/ui")

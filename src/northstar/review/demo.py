@@ -241,6 +241,8 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
         if event.kind == "reopen":
             if rec.decision is None:
                 continue
+            if rec.decision in decisions:
+                decisions.remove(rec.decision)  # superseded: Health counts current decisions only
             rec.decision = None
             r2 = snapshot.round2.orders.get(event.po_id)
             rec.lifecycle_state = (

@@ -264,6 +264,10 @@ def _project_arrival(
                 f"{label.capitalize()} should be done {_d(step_done)}, then {rem} days "
                 "for the remaining steps."
             )
+            claimed = extraction.claimed_delivery_date
+            if claimed is not None and extraction.date_precision == "exact" and claimed > projected:
+                trace.append(f"The supplier's own date, {_d(claimed)}, is later: using it.")
+                projected = claimed
             return projected, trace, "firm"
 
         if extraction.blocked_until_date is not None:

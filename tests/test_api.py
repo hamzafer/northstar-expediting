@@ -116,3 +116,17 @@ def test_store_down_shows_a_message_and_changes_nothing(tmp_path: Path) -> None:
         follow_redirects=False,
     )
     assert "done=store_down" in res.headers["location"]
+
+
+def test_crlf_from_a_browser_form_still_counts_as_approved(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    draft = next(
+        o for o in client.get("/api/state").json()["needs_you"] if o["po"]["po_id"] == "PO-4471"
+    )["draft"]["body"]
+    form = {
+        "po_id": "PO-4471",
+        "decision": "approved_as_is",
+        "edited_body": draft.replace("\n", "\r\n") + "\r\n",
+    }
+    res = client.post("/actions/decide", data=form)
+    assert "Approved as written and sent." in res.text
