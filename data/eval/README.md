@@ -20,6 +20,8 @@ Rebuild and check (from the repo root): `python3 data/eval/tools/build.py && pyt
 
 Who wrote it: a separate AI agent (Claude Opus), deliberately isolated: it was given only the bucket definitions, the data formats and the routing rules, and never saw this repo, its prompts or its code. "By hand" below means each email was individually written, not filled from a template.
 
+The owner reviewed every email and every label by hand; the separate agent drafted them.
+
 1. I planned each PO individually: the step it is at, whether it is blocked, who owns the blocker, and the dates the vendor gives. Then I picked `need_by_date` and `activity_float_days` so the rules put it in the intended bucket.
 2. I wrote each email body individually: a different writer per vendor, with regional English (Norwegian, German, Italian, Gulf, Korean, Japanese, Filipino and others), terse and long styles, and signatures that never repeat.
 3. Formatting was the only mechanical step. Region aliases and promised dates were written individually. `need_by_date` and `last_contact_date` are put into a format allowed for the region (NA month-first, everyone else day-first, ISO anywhere). Six PO ids are messy (`7012`, `po 7013`, `PO7044`, `po-7090`, `PO 7055`, `7101`).
