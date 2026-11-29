@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accuracy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F5F6}
+a{color:#0B5FA5}a:hover{color:#084A80}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F3F5F6; color: #15232D; font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column;">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #D9DFE3; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="NorthStar"><path d="M13 1 L15.6 10.4 L25 13 L15.6 15.6 L13 25 L10.4 15.6 L1 13 L10.4 10.4 Z" fill="#0B5FA5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-weight: 700; font-size: 18px;">NorthStar</span>
+      <span style="width: 1px; height: 22px; background: #D9DFE3;"></span>
+      <span style="font-weight: 500; color: #45535E;">Procurement Expediting</span>
+    </div>
+    <span style="font-weight: 600;">Harbor Terminal Expansion</span>
+    <span style="color: #45535E;">Test set v4 · 120 emails</span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex-grow: 1;">
+    <nav aria-label="Main" style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border-right: 1px solid #D9DFE3; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px;">
+      <a href="Main.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">Needs you <span style="background: #B42318; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 0 8px;">3</span></a>
+      <a href="AllOrders.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">All orders</a>
+      <a href="Pipeline.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Activity</a>
+      <span style="margin-top: 16px; padding: 12px 12px 4px; border-top: 1px solid #D9DFE3; font-size: 12px; color: #45535E;">For the team running it</span>
+      <a href="#" style="text-decoration: none; color: #0B5FA5; background: #E8F1FA; border-radius: 6px; padding: 10px 12px; font-weight: 600;">Accuracy</a>
+      <a href="Ops.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Health</a>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 30px; font-weight: 700;">Accuracy</h1>
+          <p style="margin: 0; color: #45535E; font-size: 15px; max-width: 70ch;">How we know it works: 120 made-up supplier emails, each with a known right answer. A date-only rule and the agent take the same test.</p>
+        </div>
+        <span style="background: #FFFAEB; color: #B54708; border: 1px solid #FEDF89; border-radius: 6px; padding: 6px 12px; font-weight: 600; font-size: 13px;">Sample numbers in this design</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; overflow: hidden;">
+        <div style="padding: 16px 20px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 13px; color: #45535E;">Late deliveries missed</span><strong style="font-size: 24px; font-variant-numeric: tabular-nums;">2 of 31</strong><span style="font-size: 13px; color: #45535E;">Date-only rule: 11 of 31</span></div>
+        <div style="padding: 16px 20px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 13px; color: #45535E;">False alarms</span><strong style="font-size: 24px; font-variant-numeric: tabular-nums;">9%</strong><span style="font-size: 13px; color: #45535E;">Date-only rule: 27%</span></div>
+        <div style="padding: 16px 20px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 13px; color: #45535E;">Quotes found in source</span><strong style="font-size: 24px; font-variant-numeric: tabular-nums;">97%</strong><span style="font-size: 13px; color: #45535E;">The rest held for a person</span></div>
+        <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 13px; color: #45535E;">Release gate</span><strong style="font-size: 24px; color: #067647;">Passing</strong><span style="font-size: 13px; color: #45535E;">Re-runs on every prompt change</span></div>
+      </div>
+
+      <section aria-label="By kind of email" style="background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600;">Right answers, by kind of email</h2>
+        <div style="overflow-x: auto;">
+          <div style="min-width: 760px; display: grid; grid-template-columns: 190px 70px 1fr 1fr 1.3fr; gap: 0 16px; align-items: center;">
+            <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0;">Kind of email</span>
+            <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0; text-align: right;">Emails</span>
+            <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0;">Date-only rule</span>
+            <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0;">Agent</span>
+            <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0;">Where it still goes wrong</span>
+
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">On track</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-variant-numeric: tabular-nums;">40</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 98%; height: 100%; background: #8A98A3;"></span></span><span style="font-variant-numeric: tabular-nums;">98%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 97%; height: 100%; background: #0B5FA5;"></span></span><span style="font-variant-numeric: tabular-nums;">97%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; color: #45535E;">Reads an old date as a new one</span>
+
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">Openly late</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-variant-numeric: tabular-nums;">25</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 96%; height: 100%; background: #8A98A3;"></span></span><span style="font-variant-numeric: tabular-nums;">96%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 96%; height: 100%; background: #0B5FA5;"></span></span><span style="font-variant-numeric: tabular-nums;">96%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; color: #45535E;">Both fine</span>
+
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; font-weight: 600;">Hidden trouble</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-variant-numeric: tabular-nums;">20</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 10%; height: 100%; background: #B42318;"></span></span><span style="font-variant-numeric: tabular-nums; color: #B42318; font-weight: 600;">10%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 85%; height: 100%; background: #0B5FA5;"></span></span><span style="font-variant-numeric: tabular-nums; font-weight: 600;">85%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; color: #45535E;">Misses it when the stuck step is only hinted at</span>
+
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">Late but fine</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-variant-numeric: tabular-nums;">20</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 45%; height: 100%; background: #B54708;"></span></span><span style="font-variant-numeric: tabular-nums;">45%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 92%; height: 100%; background: #0B5FA5;"></span></span><span style="font-variant-numeric: tabular-nums;">92%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; color: #45535E;">The rule alarms on every slip, even with spare days</span>
+
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">Vague date</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-variant-numeric: tabular-nums;">15</span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 0%; height: 100%; background: #B42318;"></span></span><span style="font-variant-numeric: tabular-nums; color: #B42318; font-weight: 600;">0%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; display: flex; align-items: center; gap: 8px;"><span style="width: 110px; height: 8px; background: #EEF1F3; border-radius: 2px; overflow: hidden;"><span style="display: block; width: 73%; height: 100%; background: #B54708;"></span></span><span style="font-variant-numeric: tabular-nums;">73%</span></span>
+            <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; color: #45535E;">"Mid-June" read as an exact 15 Jun</span>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+        <section aria-label="Model comparison" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600;">Same test, different models</h2>
+          <div style="overflow-x: auto;">
+            <div style="min-width: 520px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 0 12px; font-variant-numeric: tabular-nums;">
+              <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0;">Reader</span>
+              <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0; text-align: right;">Missed late</span>
+              <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0; text-align: right;">False alarms</span>
+              <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0; text-align: right;">Per 100 emails</span>
+              <span style="font-size: 12px; font-weight: 600; color: #45535E; padding: 8px 0; text-align: right;">Time per email</span>
+
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">Date-only rule</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">11</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">27%</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">$0.00</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">0.01 s</span>
+
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3;">Small fast model</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">4</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">12%</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">[COST]</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right;">1.2 s</span>
+
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; font-weight: 600; background: #E8F1FA;">Large model (chosen)</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-weight: 600; background: #E8F1FA;">2</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-weight: 600; background: #E8F1FA;">9%</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-weight: 600; background: #E8F1FA;">[COST]</span>
+              <span style="padding: 10px 0; border-top: 1px solid #EEF1F3; text-align: right; font-weight: 600; background: #E8F1FA;">2.1 s</span>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #45535E;">Costs fill in from the real benchmark run. The model is a setting, so a cheaper or self-hosted one can be swapped in if it scores the same.</p>
+        </section>
+
+        <section aria-label="Failure cases" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600;">Failures we kept, on purpose</h2>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="border-left: 3px solid #B42318; padding: 2px 0 2px 12px; display: flex; flex-direction: column;"><span>"We hope to have the casting sorted soon."</span><span style="font-size: 13px; color: #45535E;">Read as on track. Should have been a chase.</span></div>
+            <div style="border-left: 3px solid #B42318; padding: 2px 0 2px 12px; display: flex; flex-direction: column;"><span>One email about two orders, 4502 and 4509.</span><span style="font-size: 13px; color: #45535E;">Only the first order was updated.</span></div>
+            <div style="border-left: 3px solid #B54708; padding: 2px 0 2px 12px; display: flex; flex-direction: column;"><span>"Delivery 04/05/2026" from the Middle East office.</span><span style="font-size: 13px; color: #45535E;">Day and month swapped. Now flagged when the region's format is unclear.</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

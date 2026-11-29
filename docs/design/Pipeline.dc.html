@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#F3F5F6}
+a{color:#0B5FA5}a:hover{color:#084A80}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F3F5F6; color: #15232D; font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column;">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #D9DFE3; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="NorthStar"><path d="M13 1 L15.6 10.4 L25 13 L15.6 15.6 L13 25 L10.4 15.6 L1 13 L10.4 10.4 Z" fill="#0B5FA5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-weight: 700; font-size: 18px;">NorthStar</span>
+      <span style="width: 1px; height: 22px; background: #D9DFE3;"></span>
+      <span style="font-weight: 500; color: #45535E;">Procurement Expediting</span>
+    </div>
+    <span style="font-weight: 600;">Harbor Terminal Expansion</span>
+    <span style="color: #45535E;">Fri 15 May · last run 02:10</span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex-grow: 1;">
+    <nav aria-label="Main" style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border-right: 1px solid #D9DFE3; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px;">
+      <a href="Main.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">Needs you <span style="background: #B42318; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 0 8px;">3</span></a>
+      <a href="AllOrders.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">All orders</a>
+      <a href="#" style="text-decoration: none; color: #0B5FA5; background: #E8F1FA; border-radius: 6px; padding: 10px 12px; font-weight: 600;">Activity</a>
+      <span style="margin-top: 16px; padding: 12px 12px 4px; border-top: 1px solid #D9DFE3; font-size: 12px; color: #45535E;">For the team running it</span>
+      <a href="Eval.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Accuracy</a>
+      <a href="Ops.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Health</a>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h1 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 30px; font-weight: 700;">Activity</h1>
+        <p style="margin: 0; color: #45535E; font-size: 15px;">What the agent did overnight, 14 to 15 May. Started 02:00, finished 02:10. Every order rechecked, every new email read.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #45535E;">1 · Code</span>
+          <strong style="font-size: 15px;">Ingest</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">38 orders, 14 emails</span>
+        </button>
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #E8F1FA; border: 2px solid #0B5FA5; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #0B5FA5;">2 · Code</span>
+          <strong style="font-size: 15px;">Clean and filter</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">23 fixes, 6 skipped</span>
+        </button>
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #6941C6;">3 · AI</span>
+          <strong style="font-size: 15px;">Read emails</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">7 read, 7 quotes ✓</span>
+        </button>
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #45535E;">4 · Code</span>
+          <strong style="font-size: 15px;">Recompute dates</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">38 orders, 3 flagged</span>
+        </button>
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #6941C6;">5 · AI</span>
+          <strong style="font-size: 15px;">Draft messages</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">3 drafts, 0 sent</span>
+        </button>
+        <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 12px; color: #45535E;">6 · You</span>
+          <strong style="font-size: 15px;">Approve</strong>
+          <span style="color: #45535E; font-variant-numeric: tabular-nums;">3 waiting</span>
+        </button>
+      </div>
+
+      <section aria-label="Clean and filter" style="background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline;">
+          <h2 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 22px; font-weight: 700;">Clean and filter</h2>
+          <span style="color: #45535E;">02:03 to 02:04 · plain code, no AI</span>
+        </div>
+        <p style="margin: 0; font-size: 16px; font-weight: 600;">Fixed 23 fields, removed 2 duplicate rows, matched 13 of 14 emails, held 1 for you, and skipped 6 junk emails before any AI call.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+          <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Fixed</h3>
+            <div style="border: 1px solid #D9DFE3; border-radius: 8px; overflow: hidden;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; gap: 0; background: #F7F9FA; font-size: 12px; color: #45535E; font-weight: 600;">
+                <span style="padding: 8px 12px;">As received</span><span style="padding: 8px 12px;">Cleaned</span><span style="padding: 8px 12px;">Source</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; border-top: 1px solid #EEF1F3;">
+                <span style="padding: 8px 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; color: #B42318;">06-07-2026</span><span style="padding: 8px 12px; font-weight: 600;">7 Jun 2026</span><span style="padding: 8px 12px; color: #45535E;">NA</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; border-top: 1px solid #EEF1F3;">
+                <span style="padding: 8px 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; color: #B42318;">24/06/2026</span><span style="padding: 8px 12px; font-weight: 600;">24 Jun 2026</span><span style="padding: 8px 12px; color: #45535E;">ME</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; border-top: 1px solid #EEF1F3;">
+                <span style="padding: 8px 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; color: #B42318;">4502</span><span style="padding: 8px 12px; font-weight: 600;">PO-4502</span><span style="padding: 8px 12px; color: #45535E;">ME</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; border-top: 1px solid #EEF1F3;">
+                <span style="padding: 8px 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; color: #B42318;">MENA</span><span style="padding: 8px 12px; font-weight: 600;">Middle East</span><span style="padding: 8px 12px; color: #45535E;">ME</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 90px; border-top: 1px solid #EEF1F3;">
+                <span style="padding: 8px 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; color: #B42318;">Voltaro Elec.</span><span style="padding: 8px 12px; font-weight: 600;">Voltaro Electric</span><span style="padding: 8px 12px; color: #45535E;">NA</span>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: #45535E;">Plus 18 more. One order had no step times, so it uses the switchgear defaults and is marked as estimated.</p>
+          </div>
+
+          <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Matched and filtered</h3>
+            <div style="display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEF1F3;"><span>New emails</span><strong style="font-variant-numeric: tabular-nums;">14</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEF1F3;"><span>Matched to an order</span><strong style="font-variant-numeric: tabular-nums;">13</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEF1F3;"><span>Skipped: out-of-office replies</span><strong style="font-variant-numeric: tabular-nums;">4</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEF1F3;"><span>Skipped: delivery receipts</span><strong style="font-variant-numeric: tabular-nums;">2</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0;"><span style="font-weight: 600;">Sent to the AI</span><strong style="font-variant-numeric: tabular-nums;">7</strong></div>
+            </div>
+            <div style="background: #FFFAEB; border: 1px solid #FEDF89; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;">
+              <strong style="color: #B54708;">Held for you: 1 email</strong>
+              <span>"Quick update on the pumps for the cooling plant." No order number, and two open orders could match.</span>
+              <a href="#" style="font-weight: 600;">Match it to an order</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Raw rows, as the four regional systems sent them</h3>
+          <div style="overflow-x: auto; background: #F7F9FA; border: 1px solid #D9DFE3; border-radius: 8px;">
+            <pre style="margin: 0; padding: 14px 16px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13px; line-height: 1.6; color: #15232D;">NA    PO-NA-4471  Voltaro Elec.      promised 06-07-2026
+ME    4502        NORDFLO PUMPS      promised 24/06/2026   region MENA
+APAC  PO-4533     Brightline Supp.   ship "end of Q2"
+APAC  PO-4533     Brightline Supp.   ship "end of Q2"      (duplicate)
+EU    PO-4488     Hallmark Power     promised 2026-06-12
+sched PO-4471     need_by 2026-06-10 float 3d</pre>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Run log" style="display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600;">Run log</h2>
+        <div style="background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 8px 20px; display: grid; grid-template-columns: 70px 90px 1fr; gap: 0 16px; font-variant-numeric: tabular-nums;">
+          <span style="padding: 8px 0; color: #45535E;">02:00</span><span style="padding: 8px 0; font-weight: 600;">Ingest</span><span style="padding: 8px 0;">Pulled 4 order exports, the schedule and the mailbox (read-only).</span>
+          <span style="padding: 8px 0; color: #45535E; border-top: 1px solid #EEF1F3;">02:03</span><span style="padding: 8px 0; font-weight: 600; border-top: 1px solid #EEF1F3;">Clean</span><span style="padding: 8px 0; border-top: 1px solid #EEF1F3;">23 fixes, 2 duplicates removed, 6 junk emails skipped.</span>
+          <span style="padding: 8px 0; color: #45535E; border-top: 1px solid #EEF1F3;">02:05</span><span style="padding: 8px 0; font-weight: 600; border-top: 1px solid #EEF1F3;">Read</span><span style="padding: 8px 0; border-top: 1px solid #EEF1F3;">7 emails read, 7 quotes found in their source emails.</span>
+          <span style="padding: 8px 0; color: #45535E; border-top: 1px solid #EEF1F3;">02:07</span><span style="padding: 8px 0; font-weight: 600; border-top: 1px solid #EEF1F3;">Recompute</span><span style="padding: 8px 0; border-top: 1px solid #EEF1F3;">38 orders. 2 escalate, 1 chase, 35 fine.</span>
+          <span style="padding: 8px 0; color: #45535E; border-top: 1px solid #EEF1F3;">02:10</span><span style="padding: 8px 0; font-weight: 600; border-top: 1px solid #EEF1F3;">Draft</span><span style="padding: 8px 0; border-top: 1px solid #EEF1F3;">3 drafts waiting for approval. Nothing sent.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

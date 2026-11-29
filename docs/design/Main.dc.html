@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Needs you</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F5F6}
+a{color:#0B5FA5}a:hover{color:#084A80}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F3F5F6; color: #15232D; font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column;">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #D9DFE3; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="NorthStar"><path d="M13 1 L15.6 10.4 L25 13 L15.6 15.6 L13 25 L10.4 15.6 L1 13 L10.4 10.4 Z" fill="#0B5FA5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.01em;">NorthStar</span>
+      <span style="width: 1px; height: 22px; background: #D9DFE3;"></span>
+      <span style="font-weight: 500; color: #45535E;">Procurement Expediting</span>
+    </div>
+    <button type="button" style="font: inherit; font-weight: 600; color: #15232D; background: #F3F5F6; border: 1px solid #D9DFE3; border-radius: 6px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+      Harbor Terminal Expansion
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4 L6 8 L10 4" fill="none" stroke="#45535E" stroke-width="1.6"></path></svg>
+    </button>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span style="color: #45535E;">Fri 15 May · last run 02:10</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #DCE9F5; color: #0B5FA5; font-weight: 600; display: flex; align-items: center; justify-content: center;">MK</span>
+        <span style="font-weight: 500;">Mara K., expediter</span>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex-grow: 1;">
+    <nav aria-label="Main" style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border-right: 1px solid #D9DFE3; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px;">
+      <a href="#" style="text-decoration: none; color: #0B5FA5; background: #E8F1FA; border-radius: 6px; padding: 10px 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">Needs you <span style="background: #B42318; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 0 8px;">3</span></a>
+      <a href="AllOrders.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">All orders</a>
+      <a href="Pipeline.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Activity</a>
+      <span style="margin-top: 16px; padding: 12px 12px 4px; border-top: 1px solid #D9DFE3; font-size: 12px; color: #45535E;">For the team running it</span>
+      <a href="Eval.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Accuracy</a>
+      <a href="Ops.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Health</a>
+      <div style="margin-top: 24px; padding: 12px; border-top: 1px solid #D9DFE3; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #45535E;">
+        <span style="font-weight: 600; color: #15232D;">This project</span>
+        <span>38 open orders</span>
+        <span>4 regional systems</span>
+        <span>Mailbox: read-only</span>
+      </div>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 30px; font-weight: 700;">Needs you</h1>
+          <p style="margin: 0; color: #45535E; font-size: 15px;">3 orders need a decision. 35 were checked overnight and are fine.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" style="font: inherit; font-weight: 600; background: #FFFFFF; color: #15232D; border: 1px solid #C5CED4; border-radius: 6px; padding: 9px 16px; cursor: pointer;">Run checks now</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+        <section aria-label="Orders" style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #45535E;">Needs you (3)</h2>
+            <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1.5px solid #0B5FA5; border-radius: 8px; padding: 0; display: flex; overflow: hidden;">
+              <span style="width: 5px; background: #B42318;"></span>
+              <span style="flex-grow: 1; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px;">
+                <span style="display: flex; flex-direction: column;"><strong style="font-weight: 600;">PO-4471 · Switchgear panels</strong><span style="color: #45535E; font-size: 13px;">Voltaro Electric · Escalate</span></span>
+                <span style="color: #B42318; font-weight: 600; font-variant-numeric: tabular-nums; align-self: center;">−11 days</span>
+              </span>
+            </button>
+            <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 0; display: flex; overflow: hidden;">
+              <span style="width: 5px; background: #B42318;"></span>
+              <span style="flex-grow: 1; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px;">
+                <span style="display: flex; flex-direction: column;"><strong style="font-weight: 600;">PO-4502 · Chilled water pumps</strong><span style="color: #45535E; font-size: 13px;">Nordflo Pumps · Escalate</span></span>
+                <span style="color: #B42318; font-weight: 600; font-variant-numeric: tabular-nums; align-self: center;">−4 days</span>
+              </span>
+            </button>
+            <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 0; display: flex; overflow: hidden;">
+              <span style="width: 5px; background: #B54708;"></span>
+              <span style="flex-grow: 1; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px;">
+                <span style="display: flex; flex-direction: column;"><strong style="font-weight: 600;">PO-4533 · Cable trays</strong><span style="color: #45535E; font-size: 13px;">Brightline Supply · Ask for exact date</span></span>
+                <span style="color: #B54708; font-weight: 600; align-self: center;">Unclear</span>
+              </span>
+            </button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #45535E;">Checked and fine (35)</h2>
+            <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 0; display: flex; overflow: hidden;">
+              <span style="width: 5px; background: #067647;"></span>
+              <span style="flex-grow: 1; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px;">
+                <span style="display: flex; flex-direction: column;"><strong style="font-weight: 600;">PO-4519 · Structural steel, lot 2</strong><span style="color: #45535E; font-size: 13px;">Kessler Steel · 2-day slip, no action</span></span>
+                <span style="color: #067647; font-weight: 600; font-variant-numeric: tabular-nums; align-self: center;">+16 days</span>
+              </span>
+            </button>
+            <button type="button" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 8px; padding: 0; display: flex; overflow: hidden;">
+              <span style="width: 5px; background: #067647;"></span>
+              <span style="flex-grow: 1; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px;">
+                <span style="display: flex; flex-direction: column;"><strong style="font-weight: 600;">PO-4488 · Transformers</strong><span style="color: #45535E; font-size: 13px;">Hallmark Power · On track</span></span>
+                <span style="color: #067647; font-weight: 600; font-variant-numeric: tabular-nums; align-self: center;">+12 days</span>
+              </span>
+            </button>
+            <a href="#" style="font-size: 13px; padding: 4px 2px;">Show all 35</a>
+          </div>
+        </section>
+
+        <section aria-label="Order detail" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 22px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <h2 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 24px; font-weight: 700;">PO-4471 · Switchgear panels</h2>
+              <span style="color: #45535E;">Voltaro Electric · Substation energization · Drawing Rev B</span>
+            </div>
+            <span style="background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: 13px;">Escalate to project manager</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid #D9DFE3; border-radius: 8px; overflow: hidden;">
+            <div style="padding: 12px 16px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #45535E;">Needed on site</span><strong style="font-size: 18px; font-variant-numeric: tabular-nums;">10 Jun</strong></div>
+            <div style="padding: 12px 16px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #45535E;">Projected arrival</span><strong style="font-size: 18px; font-variant-numeric: tabular-nums;">21 Jun</strong></div>
+            <div style="padding: 12px 16px; border-right: 1px solid #D9DFE3; display: flex; flex-direction: column; background: #FEF3F2;"><span style="font-size: 12px; color: #45535E;">Spare days (float)</span><strong style="font-size: 18px; color: #B42318; font-variant-numeric: tabular-nums;">−11 days</strong></div>
+            <div style="padding: 12px 16px; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #45535E;">Blocked by</span><strong style="font-size: 18px;">Us: drawing review</strong></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Delivery steps</h3>
+            <div style="position: relative; padding: 22px 0 26px;">
+              <div style="position: absolute; top: 0; left: 150px; right: 0; height: 18px; font-size: 12px; color: #45535E;">
+                <span style="position: absolute; left: 0%;">1 May</span>
+                <span style="position: absolute; left: 22.58%; transform: translateX(-50%);">15 May</span>
+                <span style="position: absolute; left: 50%; transform: translateX(-50%);">1 Jun</span>
+                <span style="position: absolute; left: 72.58%; transform: translateX(-50%);">15 Jun</span>
+                <span style="position: absolute; left: 98.39%; transform: translateX(-100%);">1 Jul</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 150px 1fr; height: 32px; align-items: center;">
+                <span style="color: #45535E;">Drawing approval</span>
+                <div style="position: relative; height: 100%;">
+                  <span style="position: absolute; top: 8px; height: 16px; left: 0%; width: 19.35%; border: 1.5px dashed #8A98A3; border-radius: 3px;"></span>
+                  <span style="position: absolute; top: 8px; height: 16px; left: 0%; width: 41.94%; background: #B42318; border-radius: 3px; outline: 2px solid #F5B83D; outline-offset: 1px;"></span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 150px 1fr; height: 32px; align-items: center;">
+                <span style="color: #45535E;">Manufacture</span>
+                <div style="position: relative; height: 100%;">
+                  <span style="position: absolute; top: 8px; height: 16px; left: 19.35%; width: 29.03%; border: 1.5px dashed #8A98A3; border-radius: 3px;"></span>
+                  <span style="position: absolute; top: 8px; height: 16px; left: 41.94%; width: 29.03%; background: #B42318; border-radius: 3px;"></span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 150px 1fr; height: 32px; align-items: center;">
+                <span style="color: #45535E;">Inspection</span>
+                <div style="position: relative; height: 100%;">
+                  <span style="position: absolute; top: 8px; height: 16px; left: 48.39%; width: 4.84%; border: 1.5px dashed #8A98A3; border-radius: 3px;"></span>
+                  <span style="position: absolute; top: 8px; height: 16px; left: 70.97%; width: 4.84%; background: #B42318; border-radius: 3px;"></span>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 150px 1fr; height: 32px; align-items: center;">
+                <span style="color: #45535E;">Shipping</span>
+                <div style="position: relative; height: 100%;">
+                  <span style="position: absolute; top: 8px; height: 16px; left: 53.23%; width: 6.45%; border: 1.5px dashed #8A98A3; border-radius: 3px;"></span>
+                  <span style="position: absolute; top: 8px; height: 16px; left: 75.81%; width: 6.45%; background: #B42318; border-radius: 3px;"></span>
+                </div>
+              </div>
+              <div style="position: absolute; top: 18px; bottom: 0; left: 150px; right: 0; pointer-events: none;">
+                <span style="position: absolute; top: 0; bottom: 22px; left: 22.58%; border-left: 1.5px dotted #45535E;"></span>
+                <span style="position: absolute; bottom: 0; left: 22.58%; transform: translateX(-50%); font-size: 12px; color: #45535E; white-space: nowrap;">Today</span>
+                <span style="position: absolute; top: 0; bottom: 22px; left: 64.52%; border-left: 2px solid #0B5FA5;"></span>
+                <span style="position: absolute; bottom: 0; left: 64.52%; transform: translateX(-50%); font-size: 12px; color: #0B5FA5; font-weight: 600; white-space: nowrap;">Needed 10 Jun</span>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: #45535E;">Dashed: plan at order. Solid: where it is heading now. Outlined step: the one that is stuck.</p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Supplier email</h3>
+              <div style="background: #F7F9FA; border: 1px solid #D9DFE3; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 12px; color: #45535E;">From Voltaro Electric · 13 May, 16:42</span>
+                <p style="margin: 0;">Hi team, all on track for delivery 7 Jun. <mark style="background: #FDE9B8; color: #15232D; padding: 0 2px;">Drawings are still waiting on your comments</mark>, we start fabrication once approved.</p>
+              </div>
+            </div>
+            <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 600;">What the agent read <span style="font-weight: 500; font-size: 12px; color: #6941C6; background: #F4F3FF; border-radius: 4px; padding: 1px 6px; margin-left: 4px;">AI</span></h3>
+                <div style="display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px;">
+                  <span style="color: #45535E;">Step</span><span>Drawing approval</span>
+                  <span style="color: #45535E;">Status</span><span>Open, waiting on our engineers</span>
+                  <span style="color: #45535E;">Date given</span><span>7 Jun (claimed)</span>
+                  <span style="color: #45535E;">Quote check</span><span style="color: #067647; font-weight: 600;">Found in email ✓</span>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 600;">How the date was worked out <span style="font-weight: 500; font-size: 12px; color: #067647; background: #ECFDF3; border-radius: 4px; padding: 1px 6px; margin-left: 4px;">Code</span></h3>
+                <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums;">
+                  <li>Plan: drawings approved by 13 May</li>
+                  <li>Still open on 15 May</li>
+                  <li>Our review ≈ 10 days, supplier fix ≈ 2: approval ≈ 27 May</li>
+                  <li>Then build 18, inspect 3, ship 4 days</li>
+                  <li>Arrives 21 Jun, 11 days after it is needed</li>
+                </ol>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 13px; border: 1px solid #FECDCA; background: #FEF3F2; color: #B42318; border-radius: 6px; padding: 3px 10px;">Date-only rule: on track</span>
+                <span style="font-size: 13px; border: 1px solid #ABEFC6; background: #ECFDF3; color: #067647; border-radius: 6px; padding: 3px 10px;">Agent: escalate</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #D9DFE3; padding-top: 20px;">
+            <label for="draft" style="font-size: 15px; font-weight: 600;">Draft to project manager <span style="font-weight: 500; font-size: 12px; color: #6941C6; background: #F4F3FF; border-radius: 4px; padding: 1px 6px; margin-left: 4px;">AI draft</span></label>
+            <textarea id="draft" rows="5" style="font: inherit; color: #15232D; background: #FFFFFF; border: 1px solid #C5CED4; border-radius: 8px; padding: 12px 14px; resize: vertical;">PO-4471 switchgear (Voltaro). The supplier says on track, but the delay is on our side: Voltaro is waiting for our engineers' comments on the Rev B drawings, which were due 13 May. At typical review times the earliest arrival is 21 Jun, 11 days after the 10 Jun need-by.
+
+Suggested: get our electrical engineer to return drawing comments this week, and ask Voltaro to quote expedited shipping.</textarea>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+              <button type="button" style="font: inherit; font-weight: 600; background: #0B5FA5; color: #FFFFFF; border: 1px solid #0B5FA5; border-radius: 6px; padding: 10px 18px; cursor: pointer;">Approve and send</button>
+              <button type="button" style="font: inherit; font-weight: 600; background: #FFFFFF; color: #15232D; border: 1px solid #C5CED4; border-radius: 6px; padding: 10px 18px; cursor: pointer;">Reject</button>
+              <label for="reason" style="color: #45535E; margin-left: 8px;">Reason</label>
+              <select id="reason" style="font: inherit; color: #15232D; background: #FFFFFF; border: 1px solid #C5CED4; border-radius: 6px; padding: 9px 10px;">
+                <option>Wrong order matched</option>
+                <option>Wrong date read</option>
+                <option>Not urgent</option>
+                <option>Tone or wording</option>
+              </select>
+              <span style="margin-left: auto; font-size: 13px; color: #45535E;">Nothing is sent until you approve.</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Audit trail</h3>
+            <div style="display: grid; grid-template-columns: 90px 70px 1fr; gap: 6px 12px; font-size: 13px; font-variant-numeric: tabular-nums;">
+              <span style="color: #45535E;">15 May 02:06</span><span style="color: #6941C6; font-weight: 600;">AI</span><span>Read Voltaro email of 13 May. Open drawing approval found. Quote matched the source.</span>
+              <span style="color: #45535E;">15 May 02:07</span><span style="color: #067647; font-weight: 600;">Code</span><span>Arrival 7 Jun → 21 Jun. Float +3 → −11. Rule: float below zero → escalate.</span>
+              <span style="color: #45535E;">15 May 02:07</span><span style="color: #6941C6; font-weight: 600;">AI</span><span>Drafted escalation to project manager (prompt v3).</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

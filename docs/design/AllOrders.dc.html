@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F5F6}
+a{color:#0B5FA5}a:hover{color:#084A80}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F3F5F6; color: #15232D; font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column;">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #D9DFE3; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="NorthStar"><path d="M13 1 L15.6 10.4 L25 13 L15.6 15.6 L13 25 L10.4 15.6 L1 13 L10.4 10.4 Z" fill="#0B5FA5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-weight: 700; font-size: 18px;">NorthStar</span>
+      <span style="width: 1px; height: 22px; background: #D9DFE3;"></span>
+      <span style="font-weight: 500; color: #45535E;">Procurement Expediting</span>
+    </div>
+    <span style="font-weight: 600;">Harbor Terminal Expansion</span>
+    <span style="color: #45535E;">Fri 15 May · last run 02:10</span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex-grow: 1;">
+    <nav aria-label="Main" style="flex: 1 1 200px; max-width: 220px; background: #FFFFFF; border-right: 1px solid #D9DFE3; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px;">
+      <a href="Main.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">Needs you <span style="background: #B42318; color: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 0 8px;">3</span></a>
+      <a href="#" style="text-decoration: none; color: #0B5FA5; background: #E8F1FA; border-radius: 6px; padding: 10px 12px; font-weight: 600;">All orders</a>
+      <a href="Pipeline.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Activity</a>
+      <span style="margin-top: 16px; padding: 12px 12px 4px; border-top: 1px solid #D9DFE3; font-size: 12px; color: #45535E;">For the team running it</span>
+      <a href="Eval.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Accuracy</a>
+      <a href="Ops.dc.html" style="text-decoration: none; color: #15232D; border-radius: 6px; padding: 10px 12px;">Health</a>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h1 style="margin: 0; font-family: 'IBM Plex Sans Condensed', Arial, sans-serif; font-size: 30px; font-weight: 700;">All orders</h1>
+        <p style="margin: 0; color: #45535E; font-size: 15px;">Every open order on this project, rechecked last night. Sorted by spare days, least first.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; max-width: 340px;">
+          <label for="search" style="font-size: 13px; color: #45535E;">Search</label>
+          <input id="search" type="search" placeholder="PO, item or supplier" style="font: inherit; color: #15232D; background: #FFFFFF; border: 1px solid #C5CED4; border-radius: 6px; padding: 9px 12px;">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="region" style="font-size: 13px; color: #45535E;">Region</label>
+          <select id="region" style="font: inherit; color: #15232D; background: #FFFFFF; border: 1px solid #C5CED4; border-radius: 6px; padding: 9px 10px;"><option>All regions</option><option>North America</option><option>Europe</option><option>Middle East</option><option>Asia-Pacific</option></select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="step" style="font-size: 13px; color: #45535E;">Current step</label>
+          <select id="step" style="font: inherit; color: #15232D; background: #FFFFFF; border: 1px solid #C5CED4; border-radius: 6px; padding: 9px 10px;"><option>All steps</option><option>Drawing approval</option><option>Manufacture</option><option>Inspection</option><option>Shipping</option></select>
+        </div>
+        <div role="group" aria-label="Status" style="display: flex; gap: 6px; margin-left: auto;">
+          <button type="button" style="font: inherit; font-weight: 600; background: #15232D; color: #FFFFFF; border: 1px solid #15232D; border-radius: 999px; padding: 7px 14px; cursor: pointer;">All 38</button>
+          <button type="button" style="font: inherit; background: #FFFFFF; color: #15232D; border: 1px solid #C5CED4; border-radius: 999px; padding: 7px 14px; cursor: pointer;">Needs you 3</button>
+          <button type="button" style="font: inherit; background: #FFFFFF; color: #15232D; border: 1px solid #C5CED4; border-radius: 999px; padding: 7px 14px; cursor: pointer;">Quiet suppliers 1</button>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 10px; overflow-x: auto;">
+        <table style="width: 100%; min-width: 1060px; border-collapse: collapse; font-variant-numeric: tabular-nums;">
+          <thead>
+            <tr style="background: #F7F9FA; text-align: left; font-size: 12px; color: #45535E;">
+              <th style="padding: 10px 14px; font-weight: 600;">Order</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Supplier</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Region</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Current step</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Needed on site</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Projected</th>
+              <th style="padding: 10px 14px; font-weight: 600; text-align: right;">Spare days</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Status</th>
+              <th style="padding: 10px 14px; font-weight: 600;">Last heard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="Main.dc.html" style="font-weight: 600;">PO-4471</a> Switchgear panels</td><td style="padding: 11px 14px;">Voltaro Electric</td><td style="padding: 11px 14px;">NA</td><td style="padding: 11px 14px;">Drawing approval</td><td style="padding: 11px 14px;">10 Jun</td><td style="padding: 11px 14px;">21 Jun</td><td style="padding: 11px 14px; text-align: right; color: #B42318; font-weight: 600;">−11</td><td style="padding: 11px 14px;"><span style="background: #FEF3F2; color: #B42318; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Escalate</span></td><td style="padding: 11px 14px; color: #45535E;">13 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="Main.dc.html" style="font-weight: 600;">PO-4502</a> Chilled water pumps</td><td style="padding: 11px 14px;">Nordflo Pumps</td><td style="padding: 11px 14px;">ME</td><td style="padding: 11px 14px;">Manufacture</td><td style="padding: 11px 14px;">20 Jun</td><td style="padding: 11px 14px;">24 Jun</td><td style="padding: 11px 14px; text-align: right; color: #B42318; font-weight: 600;">−4</td><td style="padding: 11px 14px;"><span style="background: #FEF3F2; color: #B42318; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Escalate</span></td><td style="padding: 11px 14px; color: #45535E;">14 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="Main.dc.html" style="font-weight: 600;">PO-4533</a> Cable trays</td><td style="padding: 11px 14px;">Brightline Supply</td><td style="padding: 11px 14px;">APAC</td><td style="padding: 11px 14px;">Shipping</td><td style="padding: 11px 14px;">15 Jun</td><td style="padding: 11px 14px; color: #B54708;">"End of Q2"</td><td style="padding: 11px 14px; text-align: right; color: #B54708; font-weight: 600;">?</td><td style="padding: 11px 14px;"><span style="background: #FFFAEB; color: #B54708; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Ask for date</span></td><td style="padding: 11px 14px; color: #45535E;">12 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4544</a> Generator sets</td><td style="padding: 11px 14px;">Dynamo Works</td><td style="padding: 11px 14px;">ME</td><td style="padding: 11px 14px;">Manufacture</td><td style="padding: 11px 14px;">28 Jun</td><td style="padding: 11px 14px;">25 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+3</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">14 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4551</a> Perimeter fencing</td><td style="padding: 11px 14px;">Fenwell</td><td style="padding: 11px 14px;">APAC</td><td style="padding: 11px 14px;">Shipping</td><td style="padding: 11px 14px;">3 Jun</td><td style="padding: 11px 14px;">30 May</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+4</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">14 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4461</a> Precast barrier units</td><td style="padding: 11px 14px;">Granit Precast</td><td style="padding: 11px 14px;">ME</td><td style="padding: 11px 14px;">Inspection</td><td style="padding: 11px 14px;">5 Jun</td><td style="padding: 11px 14px;">31 May</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+5</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">10 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4510</a> Cable drums</td><td style="padding: 11px 14px;">Corda Cable</td><td style="padding: 11px 14px;">APAC</td><td style="padding: 11px 14px;">Manufacture</td><td style="padding: 11px 14px;">22 Jun</td><td style="padding: 11px 14px;">16 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+6</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">13 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4495</a> Lighting masts</td><td style="padding: 11px 14px;">Lumen Masts</td><td style="padding: 11px 14px;">NA</td><td style="padding: 11px 14px;">Shipping</td><td style="padding: 11px 14px;">12 Jun</td><td style="padding: 11px 14px;">4 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+8</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">14 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4527</a> HVAC units</td><td style="padding: 11px 14px;">Arctis Air</td><td style="padding: 11px 14px;">NA</td><td style="padding: 11px 14px;">Drawing approval</td><td style="padding: 11px 14px;">1 Jul</td><td style="padding: 11px 14px;">20 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+11</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">12 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4488</a> Transformers</td><td style="padding: 11px 14px;">Hallmark Power</td><td style="padding: 11px 14px;">EU</td><td style="padding: 11px 14px;">Manufacture</td><td style="padding: 11px 14px;">25 Jun</td><td style="padding: 11px 14px;">13 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+12</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">11 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4519</a> Structural steel, lot 2</td><td style="padding: 11px 14px;">Kessler Steel</td><td style="padding: 11px 14px;">EU</td><td style="padding: 11px 14px;">Manufacture</td><td style="padding: 11px 14px;">30 Jun</td><td style="padding: 11px 14px;">14 Jun</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+16</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #45535E;">15 May</td></tr>
+            <tr style="border-top: 1px solid #EEF1F3;"><td style="padding: 11px 14px;"><a href="#" style="font-weight: 600;">PO-4540</a> Fire pumps</td><td style="padding: 11px 14px;">Aqualine</td><td style="padding: 11px 14px;">EU</td><td style="padding: 11px 14px;">Inspection</td><td style="padding: 11px 14px;">18 Jun</td><td style="padding: 11px 14px;">28 May</td><td style="padding: 11px 14px; text-align: right; font-weight: 600;">+21</td><td style="padding: 11px 14px;"><span style="background: #ECFDF3; color: #067647; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600;">Fine</span></td><td style="padding: 11px 14px; color: #B54708; font-weight: 600;">4 May · quiet 11 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #45535E;">
+        <span>Showing 12 of 38</span>
+        <span>Spare days = needed on site minus projected arrival. Worked out by code, not the AI.</span>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

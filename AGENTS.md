@@ -8,6 +8,7 @@ Case brief: [BRIEF.md](BRIEF.md).
 - [docs/workflow.md](docs/workflow.md) before starting work (Neon is CTO; `.claude/agents/` and multi-model reviews run via T3 `delegate_task`).
 - [docs/testing.md](docs/testing.md) before writing or changing tests.
 - [docs/pr-style.md](docs/pr-style.md) before writing a PR description.
+- [docs/design/README.md](docs/design/README.md) before building UI (`Needs you`, `Activity`, `Accuracy` first; use real eval numbers, never sample numbers).
 - [GLOSSARY.md](GLOSSARY.md) and `docs/adr/` before changing domain logic. Flag ADR conflicts explicitly; never override silently.
 
 ## Rules
