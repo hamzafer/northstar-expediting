@@ -337,7 +337,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <header class="hero">
   <h1>The ERP says on time. The supplier's email says <span class="late">11 days late.</span></h1>
-  <p class="lede">On big construction projects, delays hide in supplier emails and in systems that do not talk to each other. I built an assistant that brings orders, schedules and supplier updates together, works out the real delivery date, and shows only the orders that will land late, each with a message ready to approve.</p>
+  <p class="lede">On big construction projects, delays hide in supplier emails and in systems that do not talk to each other. I built an assistant that brings orders, schedules and supplier updates together, works out the real delivery date, and shows only the orders that will land late, each with a message ready to approve. In the mock project, that is <strong>7 of 33 orders, holding $4.4M of equipment</strong>, 4 of them already set to delay the project.</p>
   <div class="links">
     <a href="https://northstar-expediting.vercel.app/needs-you">Open the working app</a>
     <span>Demo video: link coming</span>
@@ -489,9 +489,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <div class="col">
     <p>Every flag shows the supplier's sentence and the calculation in plain words, and the expediter can open exactly what the AI was asked and answered.</p>
   </div>
-  <div class="col"><p class="lead-in">The result in the mock data, below: the expediter looks at 7 orders instead of 33.</p></div>
+  <div class="col"><p class="lead-in">The result in the mock data, below: the expediter looks at 7 orders instead of 33, worth $4.4M of equipment. The app shows the same line on its first screen.</p></div>
   <div class="triage" role="img" aria-label="33 orders, 7 highlighted as needing the expediter.">
-    <div class="tri-num"><span class="big">7<span class="of"> of 33</span></span><span class="lbl">orders need the expediter today</span></div>
+    <div class="tri-num"><span class="big">7<span class="of"> of 33</span></span><span class="lbl">orders need the expediter today, holding $4.4M of equipment</span></div>
     <div class="tri-grid" id="tri-grid"></div>
     <p class="tri-note">From the mock data: 39 emails for 33 orders. Auto-replies and noise skipped at no cost, one unmatched email held for a person, and the other 26 orders still visible in the All orders view.</p>
   </div>
