@@ -3,12 +3,18 @@
 <div class="head-row">
   <div>
     <h1>Needs you</h1>
+    <p class="money-line" id="money-line">{{ vm.money }}</p>
     <p class="muted lede" id="summary">{{ vm.summary }}</p>
   </div>
   <div style="display:flex;gap:8px;">
     <form method="post" action="/actions/run-checks" class="busy-form"><button type="submit" class="btn" id="btn-run-checks" data-busy="Reading replies…">Run checks now</button></form>
     <form method="post" action="/actions/reset" class="busy-form"><button type="submit" class="btn" id="btn-reset" data-busy="Resetting…">Reset</button></form>
   </div>
+</div>
+<div class="kpi-strip" id="needs-tiles">
+  {% for label, value in vm.tiles %}
+  <div class="kpi-cell"><span class="muted kpi-label">{{ label }}</span><span class="kpi-val">{{ value }}</span></div>
+  {% endfor %}
 </div>
 <div class="split-work">
   <section class="queue-col" aria-label="Orders">

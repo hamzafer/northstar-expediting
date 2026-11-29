@@ -151,6 +151,17 @@ def test_needs_you_shows_the_hero_order_like_the_design(page: Page) -> None:
     expect(page.locator(".fact-val").nth(2)).to_have_text("−11 days")
 
 
+def test_needs_you_leads_with_money_at_risk_and_four_tiles(page: Page) -> None:
+    page.goto("/needs-you")
+    expect(page.locator("#money-line")).to_have_text(
+        "7 orders need you, $4.4M of equipment, 4 will delay the project (no buffer left)."
+    )
+    tiles = page.locator("#needs-tiles .kpi-cell")
+    expect(tiles).to_have_count(4)
+    expect(tiles.nth(0)).to_contain_text("Open orders")
+    expect(tiles.nth(0).locator(".kpi-val")).to_have_text("33")
+
+
 def test_approve_settles_and_reopen_restores(page: Page, base_url: str) -> None:
     page.goto("/needs-you")
     before = int(page.locator("#nav-badge").inner_text())

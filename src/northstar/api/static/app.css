@@ -336,6 +336,7 @@ a.q-item { text-decoration: none; color: inherit; }
 .q-title.struck { text-decoration: line-through; color: #45535E; }
 .stripe-dismissed { background: #98A2AA; }
 .lede { margin: 4px 0 0; font-size: 15px; }
+.money-line { margin: 4px 0 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pill-good { background: #ECFDF3; color: #067647; border-color: #ABEFC6; }
 .pill-neutral { background: #F3F5F6; color: #45535E; border-color: #D9DFE3; }
 .chip-good { background: #ECFDF3; color: #067647; border-color: #ABEFC6; }

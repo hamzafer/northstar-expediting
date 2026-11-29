@@ -45,7 +45,7 @@ from northstar.schemas import DecisionKind, RejectReason
 
 API_DIR = Path(__file__).resolve().parent
 TEMPLATES = Jinja2Templates(directory=str(API_DIR / "templates"))
-ASSET_VERSION = "5"
+ASSET_VERSION = "6"
 EVAL_DIR = REPO_ROOT / "data" / "eval"
 RUNS_LATEST = REPO_ROOT / "runs" / "latest.json"
 
@@ -124,6 +124,7 @@ def create_app(store: EventStore | None = None) -> FastAPI:
     app.mount("/static", StaticFiles(directory=str(API_DIR / "static")), name="static")
     event_store = store or open_store()
     cfg = load_project_config()
+    quiet_days = {r: c.chase_quiet_days for r, c in cfg.regions.items()}
 
     def read_events() -> tuple[list[DemoEvent], str | None]:
         try:
@@ -209,9 +210,8 @@ def create_app(store: EventStore | None = None) -> FastAPI:
     ) -> HTMLResponse:
         view, _, err = current()
         background.add_task(log_ui, "needs_you", "view", po)
-        return render(
-            request, "needs_you.html", "needs_you", view, err, vm=needs_you_view.needs_you(view, po)
-        )
+        vm = needs_you_view.needs_you(view, po, quiet_days)
+        return render(request, "needs_you.html", "needs_you", view, err, vm=vm)
 
     @app.get("/all-orders", response_class=HTMLResponse)
     def screen_all_orders(
@@ -224,7 +224,6 @@ def create_app(store: EventStore | None = None) -> FastAPI:
         view, _, err = current()
         vf = request.query_params.get("view", "all")
         vf = vf if vf in ("all", "needs", "quiet") else "all"
-        quiet_days = {r: c.chase_quiet_days for r, c in cfg.regions.items()}
         rows = orders_view.order_rows(view, quiet_days)
         needle = q.strip().lower()
         filtered = [
