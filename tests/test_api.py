@@ -88,7 +88,7 @@ def test_form_actions_redirect_back_with_a_toast(tmp_path: Path) -> None:
     assert res.headers["location"] == "/needs-you?po=PO-4471&done=approved_as_is"
     page = client.get(res.headers["location"]).text
     assert "Settled today (1)" in page
-    assert "Sent. The order moved to Settled today." in page
+    assert "Recorded as sent (demo: not emailed). The order moved to Settled today." in page
 
 
 def test_a_stale_double_click_redirects_with_a_message_not_an_error(tmp_path: Path) -> None:
@@ -155,3 +155,13 @@ def test_crlf_from_a_browser_form_still_counts_as_approved(tmp_path: Path) -> No
     }
     res = client.post("/actions/decide", data=form)
     assert "Approved as written and sent." in res.text
+
+
+def test_read_step_counts_only_the_replies_in_the_reply_round(tmp_path: Path) -> None:
+    """After Run checks the Read step card and its panel must agree (8 replies, not 32)."""
+    client = _client(tmp_path)
+    assert "Read 32 emails. 32 of 32" in client.get("/activity?step=read").text
+    assert client.post("/api/run-checks").json()["round"] == 2
+    page = client.get("/activity?step=read").text
+    assert "8 read" in page
+    assert "Read 8 emails. 8 of 8 quotes were found word for word." in page
