@@ -59,6 +59,15 @@ def create_app(
             return None
         return json.loads(eval_latest_path.read_text(encoding="utf-8"))
 
+    def _load_raw_pos_sample(demo_dir: Path) -> list[dict[str, Any]]:
+        raw_path = demo_dir / "raw_pos.json"
+        if not raw_path.exists():
+            return []
+        rows: list[dict[str, Any]] = json.loads(raw_path.read_text(encoding="utf-8"))
+        # Pick 6 representative messy rows (heroes + regional aliases + duplicate)
+        sample_idx = [0, 1, 2, 6, 8, len(rows) - 1]
+        return [rows[i] for i in sample_idx if i < len(rows)]
+
     @app.get("/", include_in_schema=False)
     def root() -> RedirectResponse:
         return RedirectResponse(url="/needs-you")
@@ -118,6 +127,7 @@ def create_app(
                 if workspace.cleaning_report
                 else None
             ),
+            "raw_pos_sample": _load_raw_pos_sample(workspace.demo_dir),
             "eval_summary": _load_eval_summary(),
             "health": sink.health_snapshot(),
         }
