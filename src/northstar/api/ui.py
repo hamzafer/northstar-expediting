@@ -274,7 +274,15 @@ def render_shell(*, active_screen: str, project_name: str, current_date_label: s
   }}
   .actor-AI {{ color: #6941C6; font-weight: 600; }}
   .actor-Code {{ color: #067647; font-weight: 600; }}
-  .actor-Human {{ color: #0B5FA5; font-weight: 600; }}
+  .actor-Human, .actor-You {{ color: #0B5FA5; font-weight: 600; }}
+  .settled-card {{
+    background: #ECFDF3; border: 1px solid #ABEFC6; border-radius: 8px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  }}
+  .settled-sent-box {{
+    background: #FFFFFF; border: 1px solid #D9DFE3; border-radius: 6px;
+    padding: 10px 12px; font-size: 13.5px; white-space: pre-wrap; color: #15232D;
+  }}
 
   /* KPI Strip (Accuracy + Health) */
   .kpi-strip {{
@@ -584,35 +592,59 @@ function renderGantt(sel) {{
     </div>`;
 }}
 
+function fmtTime(isoTs) {{
+  if (!isoTs) return "09:12";
+  const d = new Date(isoTs);
+  if (Number.isNaN(d.getTime())) return "09:12";
+  return d.toTimeString().slice(0, 5);
+}}
 function renderNeedsYou() {{
-  const urgentList = STATE.needs_you;
-  const fineList = STATE.all_orders.filter(o => o.schedule.action === "do_nothing" && o.lifecycle_state !== "round2_updated");
-  const allSelectable = [...urgentList, ...fineList];
+  const pendingList = STATE.needs_you.filter(o => !o.decision && o.schedule.action !== "do_nothing");
+  const settledList = STATE.needs_you.filter(o => !!o.decision);
+  const round2Recovered = STATE.needs_you.filter(o => !o.decision && o.schedule.action === "do_nothing");
+  const fineList = [
+    ...round2Recovered,
+    ...STATE.all_orders.filter(o => o.schedule.action === "do_nothing" && o.lifecycle_state !== "round2_updated"),
+  ];
+  const allSelectable = [...pendingList, ...settledList, ...fineList];
   if (!SELECTED_PO || !allSelectable.find(o => o.po.po_id === SELECTED_PO)) {{
-    SELECTED_PO = urgentList.length ? urgentList[0].po.po_id : (allSelectable[0]?.po.po_id || null);
+    SELECTED_PO = pendingList.length ? pendingList[0].po.po_id : (allSelectable[0]?.po.po_id || null);
   }}
-  const pendingCount = urgentList.filter(o => !o.decision && o.schedule.action !== "do_nothing").length;
+  const pendingCount = pendingList.length;
+  const settledCount = settledList.length;
   const sel = allSelectable.find(o => o.po.po_id === SELECTED_PO);
 
   const renderQueueBtn = (o) => {{
     const fl = o.schedule.remaining_float_days;
-    const isVague = o.schedule.action === "chase_vendor" && o.extraction?.date_precision === "vague";
-    const rightTxt = isVague ? "Unclear" : fmtFloat(fl);
-    const rightCls = isVague ? "warn" : (fl < 0 ? "neg" : "pos");
-    const subAct = o.decision ? `${{ACTION_SHORT[o.schedule.action]}} · ${{o.decision.decision.replaceAll("_", " ")}}` : (o.lifecycle_state === "round2_updated" ? "Updated in Round 2" : ACTION_SHORT[o.schedule.action]);
+    const isSettled = !!o.decision;
+    const isVague = !isSettled && o.schedule.action === "chase_vendor" && o.extraction?.date_precision === "vague";
+    const sentTime = isSettled ? fmtTime(o.decision.decided_at) : "";
+    const recLbl = RECIPIENT_LABELS[o.schedule.recipient] || o.schedule.recipient;
+    const stripeCls = isSettled ? "do_nothing" : o.schedule.action;
+    const rightTxt = isSettled ? "✓" : (isVague ? "Unclear" : fmtFloat(fl));
+    const rightCls = isSettled ? "pos" : (isVague ? "warn" : (fl < 0 ? "neg" : "pos"));
+    const subAct = isSettled
+      ? (o.decision.decision === "rejected" ? `Dismissed · ${{sentTime}}` : `Sent to ${{recLbl}} · ${{sentTime}}`)
+      : (o.lifecycle_state === "round2_updated" && o.schedule.action === "do_nothing" ? "Recovered in Round 2" : ACTION_SHORT[o.schedule.action]);
+    const titleStyle = isSettled ? "text-decoration:line-through;color:#45535E;" : "";
     return `
       <button type="button" class="q-item ${{o.po.po_id === SELECTED_PO ? "selected" : ""}}" data-action="select-po" data-po-id="${{esc(o.po.po_id)}}">
-        <span class="q-stripe stripe-${{esc(o.schedule.action)}}"></span>
+        <span class="q-stripe stripe-${{esc(stripeCls)}}"></span>
         <span class="q-body">
           <span class="q-left">
-            <span class="q-title">${{esc(o.po.po_id)}} · ${{esc(o.po.item)}}</span>
-            <span class="q-sub">${{esc(o.po.vendor)}} · ${{esc(subAct)}}</span>
+            <span class="q-title" style="${{titleStyle}}">${{esc(o.po.po_id)}} · ${{esc(o.po.item)}}</span>
+            <span class="q-sub">${{isSettled ? esc(subAct) : `${{esc(o.po.vendor)}} · ${{esc(subAct)}}`}}</span>
           </span>
           <span class="q-right num ${{rightCls}}">${{rightTxt}}</span>
         </span>
       </button>`;
   }};
 
+  const settledGroupHtml = settledCount ? `
+    <div class="queue-group">
+      <h2 class="queue-heading">Settled today (${{settledCount}})</h2>
+      ${{settledList.map(renderQueueBtn).join("")}}
+    </div>` : "";
   const finePreview = fineList.slice(0, 3).map(renderQueueBtn).join("");
 
   let detailHtml = '<div class="detail-col"><p class="muted">Select an order to inspect.</p></div>';
@@ -621,33 +653,58 @@ function renderNeedsYou() {{
     const ext = sel.extraction;
     const sched = sel.schedule;
     const fl = sched.remaining_float_days;
-    const canDecide = !sel.decision && sched.action !== "do_nothing";
+    const isSettled = !!sel.decision;
+    const sentTime = isSettled ? fmtTime(sel.decision.decided_at) : "";
+    const recLbl = RECIPIENT_LABELS[sched.recipient] || sched.recipient;
+    const canDecide = !isSettled && sched.action !== "do_nothing";
     const ruleRight = sched.rules_baseline_action === sched.action;
+    const headerPillCls = isSettled ? "pill-do_nothing" : `pill-${{esc(sched.action)}}`;
+    const headerPillTxt = isSettled
+      ? (sel.decision.decision === "rejected" ? `Dismissed · ${{sentTime}}` : `Settled · sent ${{sentTime}}`)
+      : (ACTION_PILL[sched.action] || sched.action);
 
-    const draftBlock = sel.draft ? `
-      <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #D9DFE3;padding-top:20px;">
-        <label for="draft-text" style="font-size:15px;font-weight:600;">
-          Draft to ${{esc(RECIPIENT_LABELS[sched.recipient] || sched.recipient)}}
-          <span class="tag-ai">AI draft</span>
-        </label>
-        <div class="muted" style="font-size:13px;">Subject: <strong>${{esc(sel.draft.subject)}}</strong></div>
-        <textarea id="draft-text" class="draft-area" rows="5" ${{canDecide ? "" : "disabled"}}>${{esc(sel.draft.body)}}</textarea>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-primary" id="btn-approve" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="approved_as_is" ${{canDecide ? "" : "disabled"}}>Approve and send</button>
-          <button type="button" class="btn" id="btn-edit" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="edited" ${{canDecide ? "" : "disabled"}}>Save edit</button>
-          <button type="button" class="btn" id="btn-reject" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="rejected" ${{canDecide ? "" : "disabled"}}>Reject</button>
-          <label for="reject-reason" class="muted" style="margin-left:6px;">Reason</label>
-          <select id="reject-reason" class="ctrl" ${{canDecide ? "" : "disabled"}}>
-            <option value="false_alarm">Not urgent</option>
-            <option value="wrong_step_or_date">Wrong date read</option>
-            <option value="wrong_recipient">Wrong recipient</option>
-            <option value="already_handled_offline">Already handled offline</option>
-            <option value="quote_misread">Quote misread</option>
-          </select>
-          <span class="muted" style="margin-left:auto;font-size:13px;">Nothing is sent until you approve.</span>
-        </div>
-        ${{sel.decision ? `<div class="muted" style="font-size:13px;">Decision recorded: <strong>${{esc(sel.decision.decision.replaceAll("_", " "))}}</strong> by ${{esc(sel.decision.reviewer)}}.</div>` : ""}}
-      </div>` : `<div style="border-top:1px solid #D9DFE3;padding-top:16px;" class="muted">No outgoing draft needed — this order is tracked quietly.</div>`;
+    let draftBlock = `<div style="border-top:1px solid #D9DFE3;padding-top:16px;" class="muted">No outgoing draft needed — this order is tracked quietly.</div>`;
+    if (isSettled) {{
+      const isRej = sel.decision.decision === "rejected";
+      const headline = isRej
+        ? `Dismissed at ${{sentTime}} (${{esc((sel.decision.reject_reason || "").replaceAll("_", " "))}})`
+        : `Settled. Sent to the ${{esc(recLbl)}} at ${{sentTime}}.`;
+      draftBlock = `
+        <div style="border-top:1px solid #D9DFE3;padding-top:20px;">
+          <div class="settled-card">
+            <div class="head-row" style="align-items:center;">
+              <strong style="color:#067647;font-size:15px;">✓ ${{headline}}</strong>
+              <button type="button" class="btn" id="btn-reopen" data-action="reopen" data-po-id="${{esc(po.po_id)}}">Reopen</button>
+            </div>
+            <p class="muted" style="margin:0;font-size:13.5px;">The agent rechecks this order tonight and flags it again if the issue stays open.</p>
+            ${{sel.draft && !isRej ? `<div class="settled-sent-box"><strong>${{esc(sel.draft.subject)}}</strong>\n\n${{esc(sel.draft.body)}}</div>` : ""}}
+          </div>
+        </div>`;
+    }} else if (sel.draft) {{
+      draftBlock = `
+        <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #D9DFE3;padding-top:20px;">
+          <label for="draft-text" style="font-size:15px;font-weight:600;">
+            Draft to ${{esc(recLbl)}}
+            <span class="tag-ai">AI draft</span>
+          </label>
+          <div class="muted" style="font-size:13px;">Subject: <strong>${{esc(sel.draft.subject)}}</strong></div>
+          <textarea id="draft-text" class="draft-area" rows="5" ${{canDecide ? "" : "disabled"}}>${{esc(sel.draft.body)}}</textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-primary" id="btn-approve" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="approved_as_is" ${{canDecide ? "" : "disabled"}}>Approve and send</button>
+            <button type="button" class="btn" id="btn-edit" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="edited" ${{canDecide ? "" : "disabled"}}>Save edit</button>
+            <button type="button" class="btn" id="btn-reject" data-action="decide" data-po-id="${{esc(po.po_id)}}" data-decision="rejected" ${{canDecide ? "" : "disabled"}}>Reject</button>
+            <label for="reject-reason" class="muted" style="margin-left:6px;">Reason</label>
+            <select id="reject-reason" class="ctrl" ${{canDecide ? "" : "disabled"}}>
+              <option value="false_alarm">Not urgent</option>
+              <option value="wrong_step_or_date">Wrong date read</option>
+              <option value="wrong_recipient">Wrong recipient</option>
+              <option value="already_handled_offline">Already handled offline</option>
+              <option value="quote_misread">Quote misread</option>
+            </select>
+            <span class="muted" style="margin-left:auto;font-size:13px;">Nothing is sent until you approve.</span>
+          </div>
+        </div>`;
+    }}
 
     detailHtml = `
       <section class="detail-col" aria-label="Order detail">
@@ -656,7 +713,7 @@ function renderNeedsYou() {{
             <h2 class="condensed">${{esc(po.po_id)}} · ${{esc(po.item)}}</h2>
             <span class="muted">${{esc(po.vendor)}} · Region ${{esc(po.region)}} · Lead times: ${{po.lead_time_source === "estimated_fallback" ? "regional fallback (estimated)" : "from PO schedule"}}</span>
           </div>
-          <span class="pill pill-${{esc(sched.action)}}">${{esc(ACTION_PILL[sched.action] || sched.action)}}</span>
+          <span class="pill ${{headerPillCls}}">${{esc(headerPillTxt)}}</span>
         </div>
 
         <div class="facts-strip">
@@ -714,7 +771,7 @@ function renderNeedsYou() {{
     <div class="head-row">
       <div>
         <h1>Needs you</h1>
-        <p class="muted" style="margin:4px 0 0;font-size:15px;">${{pendingCount}} orders need a decision. ${{fineList.length}} were checked overnight and are fine.</p>
+        <p class="muted" style="margin:4px 0 0;font-size:15px;">${{pendingCount}} orders need a decision.${{settledCount ? ` ${{settledCount}} settled today.` : ""}} ${{fineList.length}} were checked overnight and are fine.</p>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn" id="btn-run-checks" onclick="runChecks()">Run checks now</button>
@@ -724,9 +781,10 @@ function renderNeedsYou() {{
     <div class="split-work">
       <section class="queue-col" aria-label="Orders">
         <div class="queue-group">
-          <h2 class="queue-heading">Needs you (${{urgentList.length}})</h2>
-          ${{urgentList.map(renderQueueBtn).join("")}}
+          <h2 class="queue-heading">Needs you (${{pendingCount}})</h2>
+          ${{pendingList.length ? pendingList.map(renderQueueBtn).join("") : '<p class="muted" style="margin:4px 0;font-size:13px;">All caught up.</p>'}}
         </div>
+        ${{settledGroupHtml}}
         <div class="queue-group">
           <h2 class="queue-heading">Checked and fine (${{fineList.length}})</h2>
           ${{finePreview}}
@@ -1131,12 +1189,24 @@ window.resetDemo = async function() {{
   await refresh();
 }};
 
+window.reopenOrder = async function(poId) {{
+  const res = await fetch(`/api/orders/${{encodeURIComponent(poId)}}/reopen`, {{ method: "POST" }});
+  if (!res.ok) {{
+    const err = await res.json();
+    toast("Error: " + (err.detail || res.status));
+    return;
+  }}
+  toast(`Reopened ${{poId}}`);
+  await refresh();
+}};
+
 document.getElementById("app-main").addEventListener("click", (ev) => {{
   const btn = ev.target.closest("[data-action]");
   if (!btn) return;
   const act = btn.dataset.action;
   if (act === "select-po") window.selectPO(btn.dataset.poId);
   else if (act === "decide") window.decide(btn.dataset.poId, btn.dataset.decision);
+  else if (act === "reopen") window.reopenOrder(btn.dataset.poId);
   else if (act === "select-pipe") {{ SELECTED_PIPE = Number(btn.dataset.pipeIdx); render(); }}
   else if (act === "order-filter") {{ ORDER_FILTER = btn.dataset.filter; render(); }}
 }});

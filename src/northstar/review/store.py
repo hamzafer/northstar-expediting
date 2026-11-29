@@ -394,15 +394,16 @@ class ReviewWorkspace:
         rec.decision = entry
         rec.decision_history.append(entry)
         rec.lifecycle_state = "decided"
+        msg_map = {
+            "approved_as_is": "Approved as written and sent.",
+            "edited": "Edited draft and sent.",
+            "rejected": f"Rejected (reason: {reject_reason}).",
+        }
         rec.audit.append(
             AuditEntry(
                 date_label=self.current_date.strftime("%d %b"),
-                actor="Human",
-                message=(
-                    f"{reviewer} marked {decision}"
-                    + (f" (reason: {reject_reason})" if reject_reason else "")
-                    + "."
-                ),
+                actor="You",
+                message=msg_map[decision],
             )
         )
 
@@ -421,6 +422,26 @@ class ReviewWorkspace:
             metadata={"reject_reason": reject_reason, "action_kind": rec.schedule.action},
         )
         return entry
+
+    def reopen_decision(self, po_id: str, *, reviewer: str = "Mara K.") -> OrderRecord:
+        """Reopen a settled PO so the expediter (or demo presenter) can review it again."""
+        rec = self.orders.get(po_id)
+        if rec is None:
+            raise KeyError(f"Unknown PO: {po_id}")
+        if rec.decision is None:
+            raise ValueError(f"PO {po_id} has no settled decision to reopen")
+
+        rec.decision = None
+        rec.lifecycle_state = "queued" if self.round_number == 1 else "round2_updated"
+        rec.audit.append(
+            AuditEntry(
+                date_label=self.current_date.strftime("%d %b"),
+                actor="You",
+                message=f"Reopened order for review ({reviewer}).",
+            )
+        )
+        self.telemetry.record_ui_event(screen="needs_you", action="reopened", po_id=po_id)
+        return rec
 
     def run_next_day(self) -> dict[str, Any]:
         """Advance one day and ingest Round 2 vendor replies to close the loop."""

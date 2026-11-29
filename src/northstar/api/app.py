@@ -148,6 +148,16 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    @app.post("/api/orders/{po_id}/reopen")
+    def api_reopen(po_id: str) -> dict[str, Any]:
+        try:
+            rec = workspace.reopen_decision(po_id)
+            return rec.model_dump(mode="json")
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
     @app.post("/api/run-checks")
     def api_run_checks() -> dict[str, Any]:
         return workspace.run_next_day()

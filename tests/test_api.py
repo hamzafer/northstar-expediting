@@ -42,9 +42,15 @@ def test_api_state_decision_round2_and_telemetry_flow(tmp_path: Path) -> None:
     assert state["eval_summary"]["gate_passed"] is True
     assert any(o["po"]["po_id"] == "PO-4471" for o in state["needs_you"])
 
-    # 2. Approve PO-4471 -> updates health acceptance rate
+    # 2. Approve PO-4471 -> then Reopen -> then Approve again (demo undo flow)
     dec = client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"})
     assert dec.status_code == 200
+    reopen = client.post("/api/orders/PO-4471/reopen")
+    assert reopen.status_code == 200
+    assert reopen.json()["decision"] is None
+    assert reopen.json()["lifecycle_state"] == "queued"
+    dec2 = client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"})
+    assert dec2.status_code == 200
 
     # 3. Log UI page view -> persisted to telemetry JSONL
     ui = client.post("/api/telemetry/ui", json={"screen": "needs_you", "action": "page_view"})
