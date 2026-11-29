@@ -10,7 +10,7 @@
   - `48c4fdf` — `schedule: Add 4-step domino float engine, routing policy, and rules baseline`
   - `cb5ac75` — `evaluation: Add LLM harness, realistic eval set, 4-model Claude benchmark, and strict verify gate`
   - `76b483b` — `review: Add append-only decision store, Round 2 loop, and session-scoped telemetry`
-  - *(Slice 5 commit appended right after this summary)*
+  - `c9b836c` — `api: Add FastAPI app, 5 design screens, smoke tests, and Vercel deploy`
 - **Total Live LLM Spend:** **~$3.80** total across initial debugging + clean 4-model Claude benchmark (`$2.33` for the 224 held-out eval calls across all 4 Claude models + ~$0.18 for demo extraction/draft cache), well under the **$50.00** `SpendCap`.
 - **Held-Out Eval Table (`runs/20261129-102226`, 60 multi-paragraph emails, 4 OOO skipped, 98.2% prompt-cache hit rate, 0 truncations, 0 parse errors):**
 

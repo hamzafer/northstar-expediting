@@ -59,6 +59,6 @@ def test_api_state_decision_round2_and_telemetry_flow(tmp_path: Path) -> None:
     po4471 = next(o for o in state_r2["all_orders"] if o["po"]["po_id"] == "PO-4471")
     assert po4471["schedule"]["action"] == "do_nothing"
 
-    # Regression (Opus M1 / hiring-cto M1): round2_updated PO still needing escalation can be decided
+    # Regression (Opus/hiring-cto M1): round2_updated PO still needing action can be decided
     r2_dec = client.post("/api/orders/PO-4502/decide", json={"decision": "approved_as_is"})
     assert r2_dec.status_code == 200
