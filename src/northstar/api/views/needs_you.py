@@ -506,7 +506,7 @@ def needs_you(view: DemoView, selected: str | None, quiet_days: dict[str, int]) 
             selected = needs[0].po.po_id
         else:
             selected = hero if hero in pool else next(iter(pool), None)
-    parts = [f"{plural(len(needs), 'order needs', 'orders need')} a decision."]
+    parts: list[str] = []
     if settled:
         parts.append(f"{len(settled)} settled today.")
     parts.append(
