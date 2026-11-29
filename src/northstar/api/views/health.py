@@ -175,8 +175,9 @@ def health(
             (
                 "Traces (OpenTelemetry-ready)",
                 "Every model call is recorded with OpenTelemetry GenAI names "
-                "(gen_ai.request.model, gen_ai.usage.input_tokens). Set "
-                "OTEL_EXPORTER_OTLP_ENDPOINT to send them to Grafana or Honeycomb.",
+                "(gen_ai.request.model, gen_ai.usage.input_tokens) and shown on this page. "
+                "Nothing is exported yet: production adds an OTLP exporter to send the same "
+                "spans to Grafana or Honeycomb.",
             ),
         ],
     )
