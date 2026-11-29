@@ -58,11 +58,22 @@ class LLMConfig(BaseModel):
     replay_mode: bool = True
     pricing_per_1m_tokens: dict[str, ModelPricing]
 
-    def estimate_cost_usd(self, model: str, input_tokens: int, output_tokens: int) -> float:
+    def estimate_cost_usd(
+        self,
+        model: str,
+        input_tokens: int,
+        output_tokens: int,
+        *,
+        cache_read_input_tokens: int = 0,
+        cache_creation_input_tokens: int = 0,
+    ) -> float:
         pricing = self.pricing_per_1m_tokens.get(model)
         if pricing is None:
             raise ValueError(f"Unknown model pricing: {model!r}; add it to config/project.json")
-        return (input_tokens * pricing.input + output_tokens * pricing.output) / 1_000_000.0
+        effective_input = (
+            input_tokens + 0.1 * cache_read_input_tokens + 1.25 * cache_creation_input_tokens
+        )
+        return (effective_input * pricing.input + output_tokens * pricing.output) / 1_000_000.0
 
 
 class EvalGates(BaseModel):

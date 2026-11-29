@@ -9,9 +9,17 @@ from northstar.schemas import (
     EmailExtraction,
     PurchaseOrder,
     ScheduleAssessment,
+    VendorEmail,
 )
 
 RecipientKind = Literal["none", "vendor", "internal_engineer", "project_manager", "expediter"]
+
+_REGEX_ESCALATE_RE = (
+    r"\b(delay(?:ed)?|slip(?:ped|s)?|push(?:ed)?|backlog|defect|rework|"
+    r"porosity|customs|rescheduled|waiting on|sitting with)\b"
+)
+_REGEX_VAGUE_RE = r"\b(late next month|end of q2|few weeks|sometime|hoping to)\b"
+_REGEX_OOO_RE = r"\b(automatic reply|out of office|out of the office|read receipt)\b"
 
 
 def recompute_schedule(
@@ -93,6 +101,25 @@ def rules_baseline(po: PurchaseOrder, today: date, config: ProjectConfig) -> Act
     if quiet_days > config.regions[po.region].chase_quiet_days:
         return "chase_vendor"
     return "do_nothing"
+
+
+def rules_baseline_regex(
+    po: PurchaseOrder,
+    email: VendorEmail,
+    today: date,
+    config: ProjectConfig,
+) -> ActionKind:
+    """Stronger non-LLM baseline: ERP dates + keyword/date regex over the email body."""
+    import re
+
+    text = f"{email.subject}\n{email.body}".lower()
+    if re.search(_REGEX_OOO_RE, text):
+        return "do_nothing"
+    if re.search(_REGEX_VAGUE_RE, text):
+        return "chase_vendor"
+    if re.search(_REGEX_ESCALATE_RE, text):
+        return "escalate"
+    return rules_baseline(po, today, config)
 
 
 def _project_arrival(

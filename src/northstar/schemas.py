@@ -80,6 +80,9 @@ class EmailExtraction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     quote_verified: bool = False
     is_noise_skipped: bool = False
+    failure_reason: (
+        Literal["truncated_max_tokens", "parse_error", "provider_error", "quote_unverified"] | None
+    ) = None
 
 
 class ScheduleAssessment(BaseModel):

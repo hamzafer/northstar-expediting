@@ -23,12 +23,7 @@ check: format-check lint typecheck test
 eval:
 	uv run python -m northstar.evaluation.runner --replay --gate
 
-verify: check
-	@if [ -f src/northstar/evaluation/runner.py ]; then \
-		uv run python -m northstar.evaluation.runner --replay --gate; \
-	else \
-		echo "[NOTE] Eval gate skipped: src/northstar/evaluation/runner.py not built yet (foundation stage)."; \
-	fi
+verify: check eval
 
 dev:
 	uv run uvicorn northstar.api.app:app --reload --port 8000
