@@ -1,0 +1,398 @@
+[
+  {
+    "email_id": "EM-D001",
+    "po_id": "PO-4471",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Status update - PO-4471 (Switchgear panels)",
+    "body": "Hi team, all on track for delivery 7 Jun. Drawings are still waiting on your comments, we start fabrication once approved.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D002",
+    "po_id": "PO-4471",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Action needed - PO-4471",
+    "body": "Thanks for sending the electrical comments today. We locked an expedited fabrication slot and air-freight option; revised arrival is 9 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D003",
+    "po_id": "PO-4502",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-14",
+    "subject": "Status update - PO-4502 (Chilled water pumps)",
+    "body": "Due to a casting defect we must re-pour two housings. Delivery moves to 24 Jun.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D004",
+    "po_id": "PO-4502",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Action needed - PO-4502",
+    "body": "Confirmed we can split the order: two completed pumps ship 18 Jun for commissioning, balance follows 25 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D005",
+    "po_id": "PO-4533",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-12",
+    "subject": "Status update - PO-4533 (Cable trays)",
+    "body": "Thanks for the check-in on PO-4533. Rolling schedule is filling up, expect shipment sometime late next month once galvanizing clears.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D006",
+    "po_id": "PO-4533",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Action needed - PO-4533",
+    "body": "Galvanizing slot confirmed for 5 Jun. Final inspection 7 Jun, delivery on site 13 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D007",
+    "po_id": "PO-4560",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-14",
+    "subject": "Status update - PO-4560 (Backup diesel generator)",
+    "body": "Quick update on 4560: overall schedule still shows 18 Jun, though our sub-supplier's alternator coils are held in customs until 25 May before we can begin assembly.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D008",
+    "po_id": "PO-4560",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Action needed - PO-4560",
+    "body": "Customs released the coils early; assembly starts 19 May and we booked dedicated road freight for 19 Jun arrival.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D009",
+    "po_id": "PO-4588",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Status update - PO-4588 (Step-down transformer 20MVA)",
+    "body": "Production on PO-4588 is nearly done and our tracker still says 14 Jun, but the third-party witness inspector pushed the FAT slot out to 10 Jun.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D010",
+    "po_id": "PO-4588",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Action needed - PO-4588",
+    "body": "Alternate certified FAT inspector secured for 2 Jun; shipping 7 Jun, site arrival 15 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D011",
+    "po_id": "PO-4605",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-13",
+    "subject": "Status update - PO-4605 (Air handling units)",
+    "body": "Heads up on PO-4605: fan motor delivery slipped 5 days so we now expect delivery on 19 Jun instead of 12 Jun.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D012",
+    "po_id": "PO-4610",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4610",
+    "body": "Hi team, PO-4610 (Switchgear panels) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 27 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D013",
+    "po_id": "PO-4610",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Weekly update PO-4610",
+    "body": "FAT passed with zero punch items on PO-4610; truck dispatched for 27 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D014",
+    "po_id": "PO-4613",
+    "sender": "expedite@nordflopumps.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4613",
+    "body": "Hi team, PO-4613 (Chilled water pumps) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 13 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D015",
+    "po_id": "PO-4616",
+    "sender": "expedite@kesslerpowersystems.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4616",
+    "body": "Hi team, PO-4616 (Backup diesel generator) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D016",
+    "po_id": "PO-4619",
+    "sender": "expedite@borealthermal.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4619",
+    "body": "Hi team, PO-4619 (Air handling units) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 08 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D017",
+    "po_id": "PO-4622",
+    "sender": "expedite@brightlinesupply.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4622",
+    "body": "Hi team, PO-4622 (Galvanized cable trays) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 10 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D018",
+    "po_id": "PO-4625",
+    "sender": "expedite@valvexcontrols.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4625",
+    "body": "Update on PO-4625: drawings were submitted 4 May and are still awaiting NorthStar civil review, though we have plenty of buffer before 26 Jun.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D019",
+    "po_id": "PO-4625",
+    "sender": "expedite@valvexcontrols.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Weekly update PO-4625",
+    "body": "Civil review comments received on PO-4625; fabrication starts tomorrow.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D020",
+    "po_id": "PO-4628",
+    "sender": "expedite@heliosgrid.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4628",
+    "body": "Hi team, PO-4628 (Step-down transformer 20MVA) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 11 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D021",
+    "po_id": "PO-4631",
+    "sender": "expedite@meridiansiteworks.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4631",
+    "body": "Hi team, PO-4631 (Security perimeter fencing) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 02 Jul 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D022",
+    "po_id": "PO-4634",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4634",
+    "body": "Hi team, PO-4634 (Switchgear panels) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 15 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D023",
+    "po_id": "PO-4634",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-16",
+    "subject": "Re: Weekly update PO-4634",
+    "body": "FAT passed with zero punch items on PO-4634; truck dispatched for 15 Jun.",
+    "round": 2
+  },
+  {
+    "email_id": "EM-D024",
+    "po_id": "PO-4637",
+    "sender": "expedite@nordflopumps.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4637",
+    "body": "Hi team, PO-4637 (Chilled water pumps) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 05 Jul 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D025",
+    "po_id": "PO-4640",
+    "sender": "expedite@kesslerpowersystems.com",
+    "sent_date": "2026-05-12",
+    "subject": "Weekly update PO-4640",
+    "body": "Hi team, PO-4640 (Backup diesel generator) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 19 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D026",
+    "po_id": "PO-4643",
+    "sender": "expedite@borealthermal.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4643",
+    "body": "Hi team, minor paint shop backlog on PO-4643. Revised delivery is 01 Jul 2026, about 3 days past your target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D027",
+    "po_id": "PO-4646",
+    "sender": "expedite@brightlinesupply.com",
+    "sent_date": "2026-05-11",
+    "subject": "Weekly update PO-4646",
+    "body": "Hi team, PO-4646 (Galvanized cable trays) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D028",
+    "po_id": "PO-4649",
+    "sender": "expedite@valvexcontrols.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4649",
+    "body": "Hi team, PO-4649 (High-pressure isolation valves) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 22 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D029",
+    "po_id": "PO-4652",
+    "sender": "expedite@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4652",
+    "body": "Hi team, PO-4652 (Step-down transformer 20MVA) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D030",
+    "po_id": "PO-4655",
+    "sender": "expedite@meridiansiteworks.com",
+    "sent_date": "2026-05-12",
+    "subject": "Weekly update PO-4655",
+    "body": "Hi team, PO-4655 (Security perimeter fencing) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 27 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D031",
+    "po_id": "PO-4658",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4658",
+    "body": "Hi team, PO-4658 (Switchgear panels) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 03 Jul 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D032",
+    "po_id": "PO-4661",
+    "sender": "expedite@nordflopumps.com",
+    "sent_date": "2026-05-12",
+    "subject": "Weekly update PO-4661",
+    "body": "Hi team, PO-4661 (Chilled water pumps) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 12 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D033",
+    "po_id": "PO-4664",
+    "sender": "expedite@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4664",
+    "body": "Hi team, PO-4664 (Backup diesel generator) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 16 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D034",
+    "po_id": "PO-4667",
+    "sender": "expedite@borealthermal.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4667",
+    "body": "Hi team, minor paint shop backlog on PO-4667. Revised delivery is 04 Jul 2026, about 3 days past your target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D035",
+    "po_id": "PO-4670",
+    "sender": "expedite@brightlinesupply.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4670",
+    "body": "Hi team, PO-4670 (Galvanized cable trays) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 23 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D036",
+    "po_id": "PO-4673",
+    "sender": "expedite@valvexcontrols.com",
+    "sent_date": "2026-05-10",
+    "subject": "Weekly update PO-4673",
+    "body": "Hi team, PO-4673 (High-pressure isolation valves) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 17 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D037",
+    "po_id": "PO-4676",
+    "sender": "expedite@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Weekly update PO-4676",
+    "body": "Hi team, PO-4676 (Step-down transformer 20MVA) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 26 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D038",
+    "po_id": "PO-4679",
+    "sender": "expedite@meridiansiteworks.com",
+    "sent_date": "2026-05-12",
+    "subject": "Weekly update PO-4679",
+    "body": "Hi team, PO-4679 (Security perimeter fencing) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 03 Jul 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D039",
+    "po_id": "PO-4682",
+    "sender": "expedite@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Weekly update PO-4682",
+    "body": "Hi team, PO-4682 (Switchgear panels) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 15 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D040",
+    "po_id": "PO-4685",
+    "sender": "expedite@nordflopumps.com",
+    "sent_date": "2026-05-11",
+    "subject": "Weekly update PO-4685",
+    "body": "Hi team, PO-4685 (Chilled water pumps) is progressing on schedule. Drawings approved, manufacturing complete, FAT booked and delivery confirmed for 10 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D041",
+    "po_id": "PO-4610",
+    "sender": "noreply@vendor.com",
+    "sent_date": "2026-05-15",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Automatic reply: I am out of the office until 22 May with limited access to email.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D042",
+    "po_id": "PO-4613",
+    "sender": "noreply@vendor.com",
+    "sent_date": "2026-05-15",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Out of Office AutoReply: Away for regional holiday. Please contact support@vendor.com.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D043",
+    "po_id": "PO-4616",
+    "sender": "noreply@vendor.com",
+    "sent_date": "2026-05-15",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Read receipt: Your message regarding PO-4610 was read on 15 May 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-D044",
+    "po_id": "PO-4619",
+    "sender": "noreply@vendor.com",
+    "sent_date": "2026-05-15",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Automatic reply: Out of office attending trade conference. Will respond Monday.",
+    "round": 1
+  }
+]

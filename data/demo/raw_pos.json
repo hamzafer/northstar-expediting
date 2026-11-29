@@ -1,0 +1,567 @@
+[
+  {
+    "po_id": "PO-4471",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "EU",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-07",
+    "need_by_date": "2026-06-10",
+    "activity_float_days": 0,
+    "last_contact_date": "2026-05-13",
+    "plan_start_date": "2026-05-01",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4502",
+    "item": "Chilled water pumps",
+    "vendor": "Nordflo Pumps",
+    "region": "EU",
+    "equipment_type": "pumps",
+    "promised_date": "2026-06-16",
+    "need_by_date": "2026-06-20",
+    "activity_float_days": 0,
+    "last_contact_date": "2026-05-14",
+    "plan_start_date": "2026-05-01",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 28,
+      "inspection": 4,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4533",
+    "item": "Cable trays",
+    "vendor": "Brightline Supply",
+    "region": "NA",
+    "equipment_type": "cable_trays",
+    "promised_date": "2026-06-12",
+    "need_by_date": "2026-06-15",
+    "activity_float_days": 2,
+    "last_contact_date": "2026-05-12",
+    "plan_start_date": "2026-05-09",
+    "step_durations": {
+      "drawing_approval": 6,
+      "manufacture": 20,
+      "inspection": 2,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4560",
+    "item": "Backup diesel generator",
+    "vendor": "Kessler Power Systems",
+    "region": "ME",
+    "equipment_type": "generator",
+    "promised_date": "2026-06-18",
+    "need_by_date": "2026-06-20",
+    "activity_float_days": 1,
+    "last_contact_date": "2026-05-14",
+    "plan_start_date": "2026-05-04",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 20,
+      "inspection": 5,
+      "shipping": 10
+    }
+  },
+  {
+    "po_id": "PO-4588",
+    "item": "Step-down transformer 20MVA",
+    "vendor": "Helios Grid",
+    "region": "APAC",
+    "equipment_type": "transformer",
+    "promised_date": "2026-06-14",
+    "need_by_date": "2026-06-16",
+    "activity_float_days": 0,
+    "last_contact_date": "2026-05-14",
+    "plan_start_date": "2026-04-26",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 24,
+      "inspection": 5,
+      "shipping": 8
+    }
+  },
+  {
+    "po_id": "PO-4605",
+    "item": "Air handling units",
+    "vendor": "Boreal Thermal",
+    "region": "NA",
+    "equipment_type": "hvac",
+    "promised_date": "2026-06-12",
+    "need_by_date": "2026-06-14",
+    "activity_float_days": 14,
+    "last_contact_date": "2026-05-13",
+    "plan_start_date": "2026-05-01",
+    "step_durations": {
+      "drawing_approval": 7,
+      "manufacture": 16,
+      "inspection": 3,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "4610",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "NA",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-27",
+    "need_by_date": "06/29/2026",
+    "activity_float_days": 11,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4613",
+    "item": "Chilled water pumps",
+    "vendor": "Nordflo Pumps",
+    "region": "Europe",
+    "equipment_type": "pumps",
+    "promised_date": "13/06/2026",
+    "need_by_date": "16 Jun 2026",
+    "activity_float_days": 6,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 28,
+      "inspection": 4,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4616",
+    "item": "Backup diesel generator",
+    "vendor": "Kessler Power Systems",
+    "region": "GCC",
+    "equipment_type": "generator",
+    "promised_date": "24 Jun 2026",
+    "need_by_date": "30-06-2026",
+    "activity_float_days": 16,
+    "last_contact_date": "2026-05-14",
+    "step_durations": null
+  },
+  {
+    "po_id": "PO-4619",
+    "item": "Air handling units",
+    "vendor": "Boreal Thermal",
+    "region": "APAC",
+    "equipment_type": "hvac",
+    "promised_date": "08-06-2026",
+    "need_by_date": "2026-06-10",
+    "activity_float_days": 9,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 7,
+      "manufacture": 16,
+      "inspection": 3,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4622",
+    "item": "Galvanized cable trays",
+    "vendor": "Brightline Supply",
+    "region": "NA",
+    "equipment_type": "cable_trays",
+    "promised_date": "2026-06-10",
+    "need_by_date": "06/16/2026",
+    "activity_float_days": 3,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 6,
+      "manufacture": 20,
+      "inspection": 2,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4625",
+    "item": "High-pressure isolation valves",
+    "vendor": "Valvex Controls",
+    "region": "Europe",
+    "equipment_type": "valves",
+    "promised_date": "23/06/2026",
+    "need_by_date": "26 Jun 2026",
+    "activity_float_days": 16,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 18,
+      "inspection": 4,
+      "shipping": 5
+    }
+  },
+  {
+    "po_id": "4628",
+    "item": "Step-down transformer 20MVA",
+    "vendor": "Helios Grid",
+    "region": "GCC",
+    "equipment_type": "transformer",
+    "promised_date": "11 Jun 2026",
+    "need_by_date": "16-06-2026",
+    "activity_float_days": 11,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 24,
+      "inspection": 5,
+      "shipping": 8
+    }
+  },
+  {
+    "po_id": "PO-4631",
+    "item": "Security perimeter fencing",
+    "vendor": "Meridian SiteWorks",
+    "region": "AP",
+    "equipment_type": "fencing",
+    "promised_date": "02-07-2026",
+    "need_by_date": "2026-07-04",
+    "activity_float_days": 16,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 4,
+      "manufacture": 10,
+      "inspection": 2,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4634",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "NA",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-15",
+    "need_by_date": "06/19/2026",
+    "activity_float_days": 9,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4637",
+    "item": "Chilled water pumps",
+    "vendor": "Nordflo Pumps",
+    "region": "Europe",
+    "equipment_type": "pumps",
+    "promised_date": "05/07/2026",
+    "need_by_date": "09 Jul 2026",
+    "activity_float_days": 5,
+    "last_contact_date": "2026-05-14",
+    "step_durations": null
+  },
+  {
+    "po_id": "PO-4640",
+    "item": "Backup diesel generator",
+    "vendor": "Kessler Power Systems",
+    "region": "GCC",
+    "equipment_type": "generator",
+    "promised_date": "19 Jun 2026",
+    "need_by_date": "21-06-2026",
+    "activity_float_days": 14,
+    "last_contact_date": "2026-05-12",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 20,
+      "inspection": 5,
+      "shipping": 10
+    }
+  },
+  {
+    "po_id": "PO-4643",
+    "item": "Air handling units",
+    "vendor": "Boreal Thermal",
+    "region": "Asia-Pacific",
+    "equipment_type": "hvac",
+    "promised_date": "24-06-2026",
+    "need_by_date": "2026-06-28",
+    "activity_float_days": 17,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 7,
+      "manufacture": 16,
+      "inspection": 3,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "4646",
+    "item": "Galvanized cable trays",
+    "vendor": "Brightline Supply",
+    "region": "NA",
+    "equipment_type": "cable_trays",
+    "promised_date": "2026-06-24",
+    "need_by_date": "06/26/2026",
+    "activity_float_days": 5,
+    "last_contact_date": "2026-05-11",
+    "step_durations": {
+      "drawing_approval": 6,
+      "manufacture": 20,
+      "inspection": 2,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4649",
+    "item": "High-pressure isolation valves",
+    "vendor": "Valvex Controls",
+    "region": "Europe",
+    "equipment_type": "valves",
+    "promised_date": "22/06/2026",
+    "need_by_date": "26 Jun 2026",
+    "activity_float_days": 14,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 18,
+      "inspection": 4,
+      "shipping": 5
+    }
+  },
+  {
+    "po_id": "PO-4652",
+    "item": "Step-down transformer 20MVA",
+    "vendor": "Helios Grid",
+    "region": "GCC",
+    "equipment_type": "transformer",
+    "promised_date": "24 Jun 2026",
+    "need_by_date": "27-06-2026",
+    "activity_float_days": 4,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 24,
+      "inspection": 5,
+      "shipping": 8
+    }
+  },
+  {
+    "po_id": "PO-4655",
+    "item": "Security perimeter fencing",
+    "vendor": "Meridian SiteWorks",
+    "region": "APAC",
+    "equipment_type": "fencing",
+    "promised_date": "27-06-2026",
+    "need_by_date": "2026-06-30",
+    "activity_float_days": 5,
+    "last_contact_date": "2026-05-12",
+    "step_durations": {
+      "drawing_approval": 4,
+      "manufacture": 10,
+      "inspection": 2,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4658",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "NA",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-07-03",
+    "need_by_date": "07/06/2026",
+    "activity_float_days": 15,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4661",
+    "item": "Chilled water pumps",
+    "vendor": "Nordflo Pumps",
+    "region": "Europe",
+    "equipment_type": "pumps",
+    "promised_date": "12/06/2026",
+    "need_by_date": "17 Jun 2026",
+    "activity_float_days": 8,
+    "last_contact_date": "2026-05-12",
+    "step_durations": null
+  },
+  {
+    "po_id": "4664",
+    "item": "Backup diesel generator",
+    "vendor": "Kessler Power Systems",
+    "region": "GCC",
+    "equipment_type": "generator",
+    "promised_date": "16 Jun 2026",
+    "need_by_date": "20-06-2026",
+    "activity_float_days": 11,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 20,
+      "inspection": 5,
+      "shipping": 10
+    }
+  },
+  {
+    "po_id": "PO-4667",
+    "item": "Air handling units",
+    "vendor": "Boreal Thermal",
+    "region": "AP",
+    "equipment_type": "hvac",
+    "promised_date": "29-06-2026",
+    "need_by_date": "2026-07-01",
+    "activity_float_days": 8,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 7,
+      "manufacture": 16,
+      "inspection": 3,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4670",
+    "item": "Galvanized cable trays",
+    "vendor": "Brightline Supply",
+    "region": "NA",
+    "equipment_type": "cable_trays",
+    "promised_date": "2026-06-23",
+    "need_by_date": "06/26/2026",
+    "activity_float_days": 17,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 6,
+      "manufacture": 20,
+      "inspection": 2,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4673",
+    "item": "High-pressure isolation valves",
+    "vendor": "Valvex Controls",
+    "region": "Europe",
+    "equipment_type": "valves",
+    "promised_date": "17/06/2026",
+    "need_by_date": "21 Jun 2026",
+    "activity_float_days": 10,
+    "last_contact_date": "2026-05-10",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 18,
+      "inspection": 4,
+      "shipping": 5
+    }
+  },
+  {
+    "po_id": "PO-4676",
+    "item": "Step-down transformer 20MVA",
+    "vendor": "Helios Grid",
+    "region": "GCC",
+    "equipment_type": "transformer",
+    "promised_date": "26 Jun 2026",
+    "need_by_date": "30-06-2026",
+    "activity_float_days": 10,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 24,
+      "inspection": 5,
+      "shipping": 8
+    }
+  },
+  {
+    "po_id": "PO-4679",
+    "item": "Security perimeter fencing",
+    "vendor": "Meridian SiteWorks",
+    "region": "Asia-Pacific",
+    "equipment_type": "fencing",
+    "promised_date": "03-07-2026",
+    "need_by_date": "2026-07-05",
+    "activity_float_days": 15,
+    "last_contact_date": "2026-05-12",
+    "step_durations": null
+  },
+  {
+    "po_id": "4682",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "NA",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-15",
+    "need_by_date": "06/17/2026",
+    "activity_float_days": 13,
+    "last_contact_date": "2026-05-13",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4685",
+    "item": "Chilled water pumps",
+    "vendor": "Nordflo Pumps",
+    "region": "Europe",
+    "equipment_type": "pumps",
+    "promised_date": "10/06/2026",
+    "need_by_date": "15 Jun 2026",
+    "activity_float_days": 17,
+    "last_contact_date": "2026-05-11",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 28,
+      "inspection": 4,
+      "shipping": 6
+    }
+  },
+  {
+    "po_id": "PO-4471",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "EU",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-07",
+    "need_by_date": "2026-06-10",
+    "activity_float_days": 0,
+    "last_contact_date": "2026-05-13",
+    "plan_start_date": "2026-05-01",
+    "step_durations": {
+      "drawing_approval": 12,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  },
+  {
+    "po_id": "4610",
+    "item": "Switchgear panels",
+    "vendor": "Voltaro Electric",
+    "region": "NA",
+    "equipment_type": "switchgear",
+    "promised_date": "2026-06-27",
+    "need_by_date": "06/29/2026",
+    "activity_float_days": 11,
+    "last_contact_date": "2026-05-14",
+    "step_durations": {
+      "drawing_approval": 10,
+      "manufacture": 18,
+      "inspection": 3,
+      "shipping": 4
+    }
+  }
+]

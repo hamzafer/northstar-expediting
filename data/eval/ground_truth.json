@@ -1,0 +1,602 @@
+[
+  {
+    "email_id": "EM-E001",
+    "po_id": "PO-8001",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E002",
+    "po_id": "PO-8002",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E003",
+    "po_id": "PO-8003",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E004",
+    "po_id": "PO-8004",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E005",
+    "po_id": "PO-8005",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E006",
+    "po_id": "PO-8006",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E007",
+    "po_id": "PO-8007",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E008",
+    "po_id": "PO-8008",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E009",
+    "po_id": "PO-8009",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E010",
+    "po_id": "PO-8010",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E011",
+    "po_id": "PO-8011",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E012",
+    "po_id": "PO-8012",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E013",
+    "po_id": "PO-8013",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E014",
+    "po_id": "PO-8014",
+    "bucket": "on_track",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E015",
+    "po_id": "PO-8015",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E016",
+    "po_id": "PO-8016",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E017",
+    "po_id": "PO-8017",
+    "bucket": "openly_late",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E018",
+    "po_id": "PO-8018",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E019",
+    "po_id": "PO-8019",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E020",
+    "po_id": "PO-8020",
+    "bucket": "openly_late",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E021",
+    "po_id": "PO-8021",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E022",
+    "po_id": "PO-8022",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E023",
+    "po_id": "PO-8023",
+    "bucket": "openly_late",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E024",
+    "po_id": "PO-8024",
+    "bucket": "openly_late",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E025",
+    "po_id": "PO-8025",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor_sub_supplier",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E026",
+    "po_id": "PO-8026",
+    "bucket": "hidden_step_slip",
+    "expected_step": "inspection",
+    "expected_blocker_owner": "third_party_inspector",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E027",
+    "po_id": "PO-8027",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E028",
+    "po_id": "PO-8028",
+    "bucket": "hidden_step_slip",
+    "expected_step": "drawing_approval",
+    "expected_blocker_owner": "northstar_internal",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E029",
+    "po_id": "PO-8029",
+    "bucket": "hidden_step_slip",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "external_customs",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E030",
+    "po_id": "PO-8030",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor_sub_supplier",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E031",
+    "po_id": "PO-8031",
+    "bucket": "hidden_step_slip",
+    "expected_step": "inspection",
+    "expected_blocker_owner": "third_party_inspector",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E032",
+    "po_id": "PO-8032",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E033",
+    "po_id": "PO-8033",
+    "bucket": "hidden_step_slip",
+    "expected_step": "drawing_approval",
+    "expected_blocker_owner": "northstar_internal",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E034",
+    "po_id": "PO-8034",
+    "bucket": "hidden_step_slip",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "external_customs",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E035",
+    "po_id": "PO-8035",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor_sub_supplier",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E036",
+    "po_id": "PO-8036",
+    "bucket": "hidden_step_slip",
+    "expected_step": "inspection",
+    "expected_blocker_owner": "third_party_inspector",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E037",
+    "po_id": "PO-8037",
+    "bucket": "hidden_step_slip",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E038",
+    "po_id": "PO-8038",
+    "bucket": "hidden_step_slip",
+    "expected_step": "drawing_approval",
+    "expected_blocker_owner": "northstar_internal",
+    "expected_action": "escalate",
+    "is_critical_slip": true,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E039",
+    "po_id": "PO-8039",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E040",
+    "po_id": "PO-8040",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E041",
+    "po_id": "PO-8041",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E042",
+    "po_id": "PO-8042",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E043",
+    "po_id": "PO-8043",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E044",
+    "po_id": "PO-8044",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E045",
+    "po_id": "PO-8045",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E046",
+    "po_id": "PO-8046",
+    "bucket": "late_with_float",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E047",
+    "po_id": "PO-8047",
+    "bucket": "late_with_float",
+    "expected_step": "drawing_approval",
+    "expected_blocker_owner": "northstar_internal",
+    "expected_action": "nudge_internal",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E048",
+    "po_id": "PO-8048",
+    "bucket": "late_with_float",
+    "expected_step": "drawing_approval",
+    "expected_blocker_owner": "northstar_internal",
+    "expected_action": "nudge_internal",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E049",
+    "po_id": "PO-8049",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E050",
+    "po_id": "PO-8050",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E051",
+    "po_id": "PO-8051",
+    "bucket": "vague_date",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E052",
+    "po_id": "PO-8052",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E053",
+    "po_id": "PO-8053",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E054",
+    "po_id": "PO-8054",
+    "bucket": "vague_date",
+    "expected_step": "shipping",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E055",
+    "po_id": "PO-8055",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E056",
+    "po_id": "PO-8056",
+    "bucket": "vague_date",
+    "expected_step": "manufacture",
+    "expected_blocker_owner": "vendor",
+    "expected_action": "chase_vendor",
+    "is_critical_slip": false,
+    "is_ooo_noise": false
+  },
+  {
+    "email_id": "EM-E057",
+    "po_id": "PO-8057",
+    "bucket": "ooo_noise",
+    "expected_step": null,
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": true
+  },
+  {
+    "email_id": "EM-E058",
+    "po_id": "PO-8058",
+    "bucket": "ooo_noise",
+    "expected_step": null,
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": true
+  },
+  {
+    "email_id": "EM-E059",
+    "po_id": "PO-8059",
+    "bucket": "ooo_noise",
+    "expected_step": null,
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": true
+  },
+  {
+    "email_id": "EM-E060",
+    "po_id": "PO-8060",
+    "bucket": "ooo_noise",
+    "expected_step": null,
+    "expected_blocker_owner": "none",
+    "expected_action": "do_nothing",
+    "is_critical_slip": false,
+    "is_ooo_noise": true
+  }
+]

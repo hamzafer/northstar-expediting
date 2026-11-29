@@ -1,0 +1,542 @@
+[
+  {
+    "email_id": "EM-E001",
+    "po_id": "PO-8001",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8001 - Chilled water pumps",
+    "body": "Quick note on PO-8001: factory inspection wrapped cleanly and freight is booked for 15 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E002",
+    "po_id": "PO-8002",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8002 - Backup diesel generator",
+    "body": "All milestones green on PO-8002. Fabrication done, FAT signed off, truck arrives 16 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E003",
+    "po_id": "PO-8003",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8003 - Air handling units",
+    "body": "Confirming PO-8003 left our facility this morning; on schedule for 17 Jun 2026 site delivery.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E004",
+    "po_id": "PO-8004",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8004 - Galvanized cable trays",
+    "body": "Quick note on PO-8004: factory inspection wrapped cleanly and freight is booked for 18 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E005",
+    "po_id": "PO-8005",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8005 - High-pressure isolation valves",
+    "body": "All milestones green on PO-8005. Fabrication done, FAT signed off, truck arrives 19 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E006",
+    "po_id": "PO-8006",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8006 - Step-down transformer 20MVA",
+    "body": "Confirming PO-8006 left our facility this morning; on schedule for 20 Jun 2026 site delivery.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E007",
+    "po_id": "PO-8007",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8007 - Security perimeter fencing",
+    "body": "Quick note on PO-8007: factory inspection wrapped cleanly and freight is booked for 21 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E008",
+    "po_id": "PO-8008",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8008 - Switchgear panels",
+    "body": "All milestones green on PO-8008. Fabrication done, FAT signed off, truck arrives 22 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E009",
+    "po_id": "PO-8009",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8009 - Chilled water pumps",
+    "body": "Confirming PO-8009 left our facility this morning; on schedule for 23 Jun 2026 site delivery.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E010",
+    "po_id": "PO-8010",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8010 - Backup diesel generator",
+    "body": "Quick note on PO-8010: factory inspection wrapped cleanly and freight is booked for 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E011",
+    "po_id": "PO-8011",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8011 - Air handling units",
+    "body": "All milestones green on PO-8011. Fabrication done, FAT signed off, truck arrives 25 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E012",
+    "po_id": "PO-8012",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8012 - Galvanized cable trays",
+    "body": "Confirming PO-8012 left our facility this morning; on schedule for 26 Jun 2026 site delivery.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E013",
+    "po_id": "PO-8013",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8013 - High-pressure isolation valves",
+    "body": "Quick note on PO-8013: factory inspection wrapped cleanly and freight is booked for 15 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E014",
+    "po_id": "PO-8014",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8014 - Step-down transformer 20MVA",
+    "body": "All milestones green on PO-8014. Fabrication done, FAT signed off, truck arrives 16 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E015",
+    "po_id": "PO-8015",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8015 - Security perimeter fencing",
+    "body": "Bad news on PO-8015: press breakdown delayed fabrication. Revised delivery is now 18 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E016",
+    "po_id": "PO-8016",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8016 - Switchgear panels",
+    "body": "We have to push PO-8016 out due to foundry backlog. New firm arrival date is 19 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E017",
+    "po_id": "PO-8017",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8017 - Chilled water pumps",
+    "body": "Updated schedule for PO-8017: shipping will slip and site delivery moves to 20 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E018",
+    "po_id": "PO-8018",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8018 - Backup diesel generator",
+    "body": "Bad news on PO-8018: press breakdown delayed fabrication. Revised delivery is now 21 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E019",
+    "po_id": "PO-8019",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8019 - Air handling units",
+    "body": "We have to push PO-8019 out due to foundry backlog. New firm arrival date is 22 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E020",
+    "po_id": "PO-8020",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8020 - Galvanized cable trays",
+    "body": "Updated schedule for PO-8020: shipping will slip and site delivery moves to 23 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E021",
+    "po_id": "PO-8021",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8021 - High-pressure isolation valves",
+    "body": "Bad news on PO-8021: press breakdown delayed fabrication. Revised delivery is now 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E022",
+    "po_id": "PO-8022",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8022 - Step-down transformer 20MVA",
+    "body": "We have to push PO-8022 out due to foundry backlog. New firm arrival date is 25 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E023",
+    "po_id": "PO-8023",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8023 - Security perimeter fencing",
+    "body": "Updated schedule for PO-8023: shipping will slip and site delivery moves to 26 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E024",
+    "po_id": "PO-8024",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8024 - Switchgear panels",
+    "body": "Bad news on PO-8024: press breakdown delayed fabrication. Revised delivery is now 27 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E025",
+    "po_id": "PO-8025",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8025 - Chilled water pumps",
+    "body": "Update on PO-8025: Schedule still shows 11 Jun 2026, though our sub-supplier's copper windings are stuck in port until 11 Jun 2026 before assembly can start.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E026",
+    "po_id": "PO-8026",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8026 - Backup diesel generator",
+    "body": "Update on PO-8026: Unit looks good for 12 Jun 2026, however the third-party witness inspector rescheduled our FAT slot to 13 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E027",
+    "po_id": "PO-8027",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8027 - Air handling units",
+    "body": "Update on PO-8027: Holding 13 Jun 2026 on paper, but weld ultrasonic testing found porosity on the casing; re-machining finishes 16 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E028",
+    "po_id": "PO-8028",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8028 - Galvanized cable trays",
+    "body": "Update on PO-8028: Still targeting 14 Jun 2026 once cleared, but Rev-C shop drawings are sitting with NorthStar engineering for sign-off; hoping for approval by 30 May 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E029",
+    "po_id": "PO-8029",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8029 - High-pressure isolation valves",
+    "body": "Update on PO-8029: Factory packed on time for 15 Jun 2026, but export customs clearance at Rotterdam is now projected for 25 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E030",
+    "po_id": "PO-8030",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8030 - Step-down transformer 20MVA",
+    "body": "Update on PO-8030: Schedule still shows 16 Jun 2026, though our sub-supplier's copper windings are stuck in port until 14 Jun 2026 before assembly can start.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E031",
+    "po_id": "PO-8031",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8031 - Security perimeter fencing",
+    "body": "Update on PO-8031: Unit looks good for 17 Jun 2026, however the third-party witness inspector rescheduled our FAT slot to 25 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E032",
+    "po_id": "PO-8032",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8032 - Switchgear panels",
+    "body": "Update on PO-8032: Holding 18 Jun 2026 on paper, but weld ultrasonic testing found porosity on the casing; re-machining finishes 24 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E033",
+    "po_id": "PO-8033",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8033 - Chilled water pumps",
+    "body": "Update on PO-8033: Still targeting 11 Jun 2026 once cleared, but Rev-C shop drawings are sitting with NorthStar engineering for sign-off; hoping for approval by 20 May 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E034",
+    "po_id": "PO-8034",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8034 - Backup diesel generator",
+    "body": "Update on PO-8034: Factory packed on time for 12 Jun 2026, but export customs clearance at Rotterdam is now projected for 23 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E035",
+    "po_id": "PO-8035",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8035 - Air handling units",
+    "body": "Update on PO-8035: Schedule still shows 13 Jun 2026, though our sub-supplier's copper windings are stuck in port until 16 Jun 2026 before assembly can start.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E036",
+    "po_id": "PO-8036",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8036 - Galvanized cable trays",
+    "body": "Update on PO-8036: Unit looks good for 14 Jun 2026, however the third-party witness inspector rescheduled our FAT slot to 21 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E037",
+    "po_id": "PO-8037",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8037 - High-pressure isolation valves",
+    "body": "Update on PO-8037: Holding 15 Jun 2026 on paper, but weld ultrasonic testing found porosity on the casing; re-machining finishes 16 Jun 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E038",
+    "po_id": "PO-8038",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8038 - Step-down transformer 20MVA",
+    "body": "Update on PO-8038: Still targeting 16 Jun 2026 once cleared, but Rev-C shop drawings are sitting with NorthStar engineering for sign-off; hoping for approval by 21 May 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E039",
+    "po_id": "PO-8039",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8039 - Security perimeter fencing",
+    "body": "Heads up on PO-8039: carrier delay pushed delivery to 13 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E040",
+    "po_id": "PO-8040",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8040 - Switchgear panels",
+    "body": "Heads up on PO-8040: carrier delay pushed delivery to 14 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E041",
+    "po_id": "PO-8041",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8041 - Chilled water pumps",
+    "body": "Heads up on PO-8041: carrier delay pushed delivery to 15 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E042",
+    "po_id": "PO-8042",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8042 - Backup diesel generator",
+    "body": "Heads up on PO-8042: carrier delay pushed delivery to 16 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E043",
+    "po_id": "PO-8043",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8043 - Air handling units",
+    "body": "Heads up on PO-8043: carrier delay pushed delivery to 17 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E044",
+    "po_id": "PO-8044",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8044 - Galvanized cable trays",
+    "body": "Heads up on PO-8044: carrier delay pushed delivery to 18 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E045",
+    "po_id": "PO-8045",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8045 - High-pressure isolation valves",
+    "body": "Heads up on PO-8045: carrier delay pushed delivery to 19 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E046",
+    "po_id": "PO-8046",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-14",
+    "subject": "Update on PO-8046 - Step-down transformer 20MVA",
+    "body": "Heads up on PO-8046: carrier delay pushed delivery to 20 Jun 2026, 4 days after target.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E047",
+    "po_id": "PO-8047",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8047 - Security perimeter fencing",
+    "body": "Status on PO-8047: still waiting on NorthStar engineering to approve Rev-B drawings (expected 05 Jun 2026).",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E048",
+    "po_id": "PO-8048",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8048 - Switchgear panels",
+    "body": "Status on PO-8048: still waiting on NorthStar engineering to approve Rev-B drawings (expected 28 May 2026).",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E049",
+    "po_id": "PO-8049",
+    "sender": "ops@nordflopumps.com",
+    "sent_date": "2026-05-12",
+    "subject": "Update on PO-8049 - Chilled water pumps",
+    "body": "Production on PO-8049 is moving along; we expect to ship sometime late next month.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E050",
+    "po_id": "PO-8050",
+    "sender": "ops@kesslerpowersystems.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8050 - Backup diesel generator",
+    "body": "Thanks for following up on PO-8050. Hoping to get this out toward the end of Q2 once paint cures.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E051",
+    "po_id": "PO-8051",
+    "sender": "ops@borealthermal.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8051 - Air handling units",
+    "body": "Still lining up carrier space for PO-8051; should be with you in a few weeks or so.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E052",
+    "po_id": "PO-8052",
+    "sender": "ops@brightlinesupply.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8052 - Galvanized cable trays",
+    "body": "Production on PO-8052 is moving along; we expect to ship sometime late next month.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E053",
+    "po_id": "PO-8053",
+    "sender": "ops@valvexcontrols.com",
+    "sent_date": "2026-05-11",
+    "subject": "Update on PO-8053 - High-pressure isolation valves",
+    "body": "Thanks for following up on PO-8053. Hoping to get this out toward the end of Q2 once paint cures.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E054",
+    "po_id": "PO-8054",
+    "sender": "ops@heliosgrid.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8054 - Step-down transformer 20MVA",
+    "body": "Still lining up carrier space for PO-8054; should be with you in a few weeks or so.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E055",
+    "po_id": "PO-8055",
+    "sender": "ops@meridiansiteworks.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8055 - Security perimeter fencing",
+    "body": "Production on PO-8055 is moving along; we expect to ship sometime late next month.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E056",
+    "po_id": "PO-8056",
+    "sender": "ops@voltaroelectric.com",
+    "sent_date": "2026-05-13",
+    "subject": "Update on PO-8056 - Switchgear panels",
+    "body": "Thanks for following up on PO-8056. Hoping to get this out toward the end of Q2 once paint cures.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E057",
+    "po_id": "PO-8057",
+    "sender": "noreply@supplier.com",
+    "sent_date": "2026-05-14",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Automatic reply: I am out of the office until 25 May with no email access.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E058",
+    "po_id": "PO-8058",
+    "sender": "noreply@supplier.com",
+    "sent_date": "2026-05-11",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Out of Office: Away on annual leave. Please contact desk@supplier.com for urgent matters.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E059",
+    "po_id": "PO-8059",
+    "sender": "noreply@supplier.com",
+    "sent_date": "2026-05-13",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Read receipt: Your message for PO-8059 was displayed on 15 May 2026.",
+    "round": 1
+  },
+  {
+    "email_id": "EM-E060",
+    "po_id": "PO-8060",
+    "sender": "noreply@supplier.com",
+    "sent_date": "2026-05-13",
+    "subject": "Automatic reply: Out of Office",
+    "body": "Automatic reply: Public holiday today, office reopens Monday morning.",
+    "round": 1
+  }
+]
