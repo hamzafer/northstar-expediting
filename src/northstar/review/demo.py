@@ -61,6 +61,14 @@ class DemoEvent(BaseModel):
     reject_reason: RejectReason | None = None
 
 
+class SentMessage(BaseModel):
+    """What went out when the decision was made; the reply round may no longer need a message."""
+
+    recipient: str
+    subject: str
+    body: str
+
+
 class DemoView(BaseModel):
     """What every screen renders: the snapshot with the event log applied."""
 
@@ -71,7 +79,7 @@ class DemoView(BaseModel):
     activity: list[PipelineStepLog]
     stats: RoundStats
     settled_at: dict[str, datetime] = Field(default_factory=dict)
-    sent_to: dict[str, str] = Field(default_factory=dict)  # recipient when the decision was made
+    sent: dict[str, SentMessage] = Field(default_factory=dict)
     decisions: list[HumanDecision] = Field(default_factory=list)
 
     def needs_you(self) -> list[OrderRecord]:
@@ -206,7 +214,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
 
     orders = {k: v.model_copy(deep=True) for k, v in snapshot.round1.orders.items()}
     settled_at: dict[str, datetime] = {}
-    sent_to: dict[str, str] = {}
+    sent: dict[str, SentMessage] = {}
     decisions: list[HumanDecision] = []
     r1_extra: dict[str, list[AuditEntry]] = {}
 
@@ -234,6 +242,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
                     rec.lifecycle_state = "decided"
                 else:
                     settled_at.pop(po_id, None)
+                    sent.pop(po_id, None)
             orders = new_orders
             continue
 
@@ -253,6 +262,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
                 else "queued"
             )
             settled_at.pop(event.po_id, None)
+            sent.pop(event.po_id, None)
             entry = AuditEntry(date_label=label, actor="You", message="Reopened for another look.")
             rec.audit.append(entry)
             if not in_round2:
@@ -276,7 +286,12 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
         rec.decision_history.append(decision)
         rec.lifecycle_state = "decided"
         settled_at[event.po_id] = event.at
-        sent_to[event.po_id] = rec.schedule.recipient
+        if event.decision != "rejected":
+            sent[event.po_id] = SentMessage(
+                recipient=rec.schedule.recipient,
+                subject=rec.draft.subject if rec.draft else f"{rec.po.po_id} ({rec.po.item})",
+                body=body or (rec.draft.body if rec.draft else ""),
+            )
         decisions.append(decision)
         entry = _decision_audit(event, label)
         rec.audit.append(entry)
@@ -296,7 +311,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
         activity=current.activity,
         stats=stats,
         settled_at=settled_at,
-        sent_to=sent_to,
+        sent=sent,
         decisions=decisions,
     )
 
