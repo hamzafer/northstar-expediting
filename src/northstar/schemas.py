@@ -52,6 +52,9 @@ class PurchaseOrder(BaseModel):
     plan_start_date: date
     step_durations: StepDurations
     lead_time_source: LeadTimeSource = "po_schedule"
+    # Display only (the Needs you money line). Never put this in an LLM prompt: prompts are
+    # replay-cache keys, see extraction/service.py.
+    order_value_usd: int | None = Field(default=None, ge=0)
 
 
 class VendorEmail(BaseModel):

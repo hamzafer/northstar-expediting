@@ -17,6 +17,7 @@ from northstar.api.views.common import (
     plural,
     signed_days,
 )
+from northstar.api.views.orders import order_rows
 from northstar.review.demo import DemoView, local_time
 from northstar.review.store import OrderRecord
 
@@ -447,9 +448,44 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
     )
 
 
+def _money(usd: int) -> str:
+    if usd >= 1_000_000:
+        return f"${usd / 1_000_000:.1f}M"
+    return f"${round(usd / 1000)}k"
+
+
+def money_line(needs: list[OrderRecord]) -> str:
+    """One sentence an exec can read in five seconds: how much equipment is waiting on us."""
+    if not needs:
+        return "No orders need you right now."
+    value = sum(r.po.order_value_usd or 0 for r in needs)
+    late = sum(1 for r in needs if r.schedule.remaining_float_days < 0)
+    return (
+        f"{plural(len(needs), 'order needs', 'orders need')} you, "
+        f"{_money(value)} of equipment, {late} projected past the need-by date."
+    )
+
+
+def tiles(
+    view: DemoView, needs: list[OrderRecord], quiet_days: dict[str, int]
+) -> list[tuple[str, int]]:
+    quiet = sum(1 for row in order_rows(view, quiet_days) if row.quiet)
+    return [
+        ("Open orders", len(view.orders)),
+        (
+            "Will land late",
+            sum(1 for r in view.orders.values() if r.schedule.remaining_float_days < 0),
+        ),
+        ("Needs escalation", sum(1 for r in needs if r.schedule.action == "escalate")),
+        ("Unmatched or stale", view.stats.unmatched_emails + quiet),
+    ]
+
+
 @dataclass
 class NeedsYouVM:
     summary: str
+    money: str
+    tiles: list[tuple[str, int]]
     needs: list[CardVM]
     settled: list[CardVM]
     fine_preview: list[CardVM]
@@ -457,7 +493,7 @@ class NeedsYouVM:
     detail: DetailVM | None
 
 
-def needs_you(view: DemoView, selected: str | None) -> NeedsYouVM:
+def needs_you(view: DemoView, selected: str | None, quiet_days: dict[str, int]) -> NeedsYouVM:
     needs = view.needs_you()
     settled = view.settled()
     fine = view.fine()
@@ -484,6 +520,8 @@ def needs_you(view: DemoView, selected: str | None) -> NeedsYouVM:
             preview = [sel_rec, *[r for r in fine[:3] if r is not sel_rec]][:3]
     return NeedsYouVM(
         summary=" ".join(parts),
+        money=money_line(needs),
+        tiles=tiles(view, needs, quiet_days),
         needs=[_card(view, r, selected) for r in needs],
         settled=[_card(view, r, selected) for r in settled],
         fine_preview=[_card(view, r, selected) for r in preview],

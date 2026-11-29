@@ -204,6 +204,7 @@ def clean_pos(raw_pos: list[dict[str, Any]], config: ProjectConfig) -> CleanResu
             plan_start_date=plan_start,
             step_durations=step_durations,
             lead_time_source=lead_time_source,
+            order_value_usd=_parse_non_negative_int(raw.get("order_value_usd")),
         )
         cleaned.append(po)
 
