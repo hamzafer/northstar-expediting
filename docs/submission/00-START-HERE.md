@@ -6,7 +6,7 @@ A procurement expediting assistant for NorthStar. It brings orders, schedules an
 
 | # | File | What it is | Time |
 |---|---|---|---|
-| 1 | `01-executive-summary.pdf` | Executive summary: the problem, one real example, value and cost, risks, the production plan | 5 min |
+| 1 | `01-executive-summary.pdf` | Executive summary: the problem, one real example, value and cost, risks, the production plan (4 pages) | 5 min |
 | 2 | `02-stop-rules-and-assumptions.pdf` | The three numbers that would make us stop, and the three assumptions it rests on | 2 min |
 | 3 | `03-design-review.pdf` | Technical design: decisions, pipeline, evaluation, results, failure cases, path to production | 8 min |
 | 4 | `04-story-page.html` | The same three parts as one interactive page (open in a browser) | |
