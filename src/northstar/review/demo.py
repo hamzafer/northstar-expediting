@@ -71,6 +71,7 @@ class DemoView(BaseModel):
     activity: list[PipelineStepLog]
     stats: RoundStats
     settled_at: dict[str, datetime] = Field(default_factory=dict)
+    sent_to: dict[str, str] = Field(default_factory=dict)  # recipient when the decision was made
     decisions: list[HumanDecision] = Field(default_factory=list)
 
     def needs_you(self) -> list[OrderRecord]:
@@ -205,6 +206,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
 
     orders = {k: v.model_copy(deep=True) for k, v in snapshot.round1.orders.items()}
     settled_at: dict[str, datetime] = {}
+    sent_to: dict[str, str] = {}
     decisions: list[HumanDecision] = []
     r1_extra: dict[str, list[AuditEntry]] = {}
 
@@ -274,6 +276,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
         rec.decision_history.append(decision)
         rec.lifecycle_state = "decided"
         settled_at[event.po_id] = event.at
+        sent_to[event.po_id] = rec.schedule.recipient
         decisions.append(decision)
         entry = _decision_audit(event, label)
         rec.audit.append(entry)
@@ -293,6 +296,7 @@ def apply_events(snapshot: Snapshot, events: list[DemoEvent]) -> DemoView:
         activity=current.activity,
         stats=stats,
         settled_at=settled_at,
+        sent_to=sent_to,
         decisions=decisions,
     )
 

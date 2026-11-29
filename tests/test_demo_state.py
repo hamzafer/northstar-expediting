@@ -116,3 +116,19 @@ def test_reopen_then_approve_counts_one_decision_not_two() -> None:
         ],
     )
     assert view.decisions == []
+
+
+def test_settled_order_keeps_its_recipient_after_the_reply_round() -> None:
+    """Round 2 may need no action any more; the settled row must still say who got the message."""
+    from northstar.api.views.needs_you import _card
+
+    events = [
+        _decide("PO-4471", "approved_as_is", 1),
+        DemoEvent(kind="run_checks", at=T0 + timedelta(minutes=5)),
+    ]
+    view = apply_events(load_snapshot(), events)
+    rec = view.orders["PO-4471"]
+    assert view.sent_to["PO-4471"] == "project_manager"
+    card = _card(view, rec, None)
+    assert "project manager" in str(card)
+    assert "no one" not in str(card)

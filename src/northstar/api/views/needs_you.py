@@ -116,7 +116,7 @@ def _card(view: DemoView, rec: OrderRecord, selected_id: str | None) -> CardVM:
             sub = f"Dismissed · {at}"
             right, tone, stripe = "–", "muted", "dismissed"
         else:
-            sub = f"Sent to {RECIPIENT[sched.recipient]} · {at}"
+            sub = f"Sent to {RECIPIENT[view.sent_to.get(po.po_id, sched.recipient)]} · {at}"
             right, tone, stripe = "✓", "pos", "do_nothing"
         return CardVM(
             po.po_id,
@@ -390,7 +390,8 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
                 "The reason is logged and added to the test set for the next prompt change."
             )
         else:
-            settled_headline = f"Settled. Sent to the {RECIPIENT[sched.recipient]} at {at}."
+            sent_to = RECIPIENT[view.sent_to.get(rec.po.po_id, sched.recipient)]
+            settled_headline = f"Settled. Sent to the {sent_to} at {at}."
             settled_note = (
                 "The agent rechecks this order tonight and flags it again if the issue stays "
                 "open. (Demo: the message is recorded here, not emailed.)"
