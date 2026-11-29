@@ -462,7 +462,7 @@ def money_line(needs: list[OrderRecord]) -> str:
     late = sum(1 for r in needs if r.schedule.remaining_float_days < 0)
     return (
         f"{plural(len(needs), 'order needs', 'orders need')} you, "
-        f"{_money(value)} of equipment, {late} projected past the need-by date."
+        f"{_money(value)} of equipment, {late} will delay the project (no buffer left)."
     )
 
 
@@ -473,7 +473,7 @@ def tiles(
     return [
         ("Open orders", len(view.orders)),
         (
-            "Will land late",
+            "Will delay the project",
             sum(1 for r in view.orders.values() if r.schedule.remaining_float_days < 0),
         ),
         ("Needs escalation", sum(1 for r in needs if r.schedule.action == "escalate")),

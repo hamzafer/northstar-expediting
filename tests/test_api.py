@@ -30,10 +30,12 @@ def test_all_five_screens_render_server_side(tmp_path: Path) -> None:
 def test_needs_you_shows_money_at_risk_and_summary_tiles(tmp_path: Path) -> None:
     client = _client(tmp_path)
     page = client.get("/needs-you").text
-    assert "7 orders need you, $4.4M of equipment, 4 projected past the need-by date." in page
+    assert (
+        "7 orders need you, $4.4M of equipment, 4 will delay the project (no buffer left)." in page
+    )
     for label, value in [
         ("Open orders", 33),
-        ("Will land late", 4),
+        ("Will delay the project", 4),
         ("Needs escalation", 4),
         ("Unmatched or stale", 2),
     ]:
@@ -43,7 +45,9 @@ def test_needs_you_shows_money_at_risk_and_summary_tiles(tmp_path: Path) -> None
         )
     assert client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"}).is_success
     after = client.get("/needs-you").text
-    assert "6 orders need you, $3.6M of equipment, 3 projected past the need-by date." in after
+    assert (
+        "6 orders need you, $3.6M of equipment, 3 will delay the project (no buffer left)." in after
+    )
 
 
 def test_decide_reopen_round2_and_reset_flow(tmp_path: Path) -> None:
