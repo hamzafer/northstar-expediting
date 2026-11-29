@@ -23,4 +23,4 @@ Case brief: [BRIEF.md](BRIEF.md). Spec: [SPEC.md](SPEC.md).
 
 - `make verify` passes (`ruff`, `pyright`, `pytest`, offline eval gate, UI smoke).
 - Evals run against the held-out answer key (Rules Baseline vs. LLM) and offline replay works end-to-end.
-- One Codex (`gpt-6.2-sol`) correctness review per slice; `hiring-cto` once before submission.
+- Claude Opus 5.5 + Codex (`gpt-6-luna`) correctness review per slice; `hiring-cto` once before submission.

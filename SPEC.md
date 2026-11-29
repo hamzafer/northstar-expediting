@@ -1,29 +1,35 @@
-# Spec: NorthStar Procurement Expediting Agent
+# SPEC: NorthStar Procurement Expediting Agent (`PRO`)
 
-## Problem
+## Problem & Solution
 
-On major NorthStar infrastructure projects, Purchase Orders (POs), schedule float, and vendor email threads live in separate silos. The ERP only shows an outdated promised date, so a PO looks "on time" while an upstream step (sub-supplier hold, moved FAT inspection, rework, or open drawing approval) has already slipped. The human expediter is the glue; when busy or rotating off a project, critical slips go silent until they hit the opening date.
+On major NorthStar infrastructure projects, Purchase Order (PO) status is split across siloed ERPs, project schedules, and supplier email threads. An ERP often shows a PO as "on time" while an email reveals an upstream step is stuck (sub-supplier delay, moved FAT inspection slot, rework, or pending drawing approval). The human expediter is the glue, and slips go silent during overload or handovers.
 
-## Solution
+This agent ingests POs and supplier emails, cleans regional messiness, uses an LLM only to read messy emails (with verbatim quotes) and draft messages, uses deterministic Python to recompute 4-step delivery dates and schedule float, and queues exceptions for human approval with Round 2 state updates.
 
-An expediting agent that ingests messy regional PO exports and vendor emails, extracts step status and blocker owner with verbatim quotes via LLM, recomputes 4-step delivery dates and schedule float in deterministic Python, drafts the right action for human approval, and updates PO state when the vendor replies.
+## Deep-Module Seams (The 5 Public Entrypoints)
 
-## Core Deep-Module Seams (5 Public Entrypoints)
+1. **`ingestion.clean_pos(raw_pos)`** — normalizes 4-region messy POs (NA, EU, ME, APAC: mixed dates, region aliases, duplicates, missing step durations with `estimated_fallback` flag) and emits a per-field audit report.
+2. **`extraction.extract_email(email, po)`** — cost-gates OOO/noise emails (0 tokens), extracts structured Pydantic facts (`current_step`, `blocker_owner`, `revised_date`, `date_precision`, `evidence_quote`), verifies `quote in email_body` deterministically, and drafts the tailored follow-up. Uses committed `model-output/` offline replay by default (`(email_id, model_name, prompt_hash)`).
+3. **`schedule.recompute_schedule(po, extraction, today)`** — pure Python 4-step domino calculator (`drawing_approval -> manufacture -> inspection -> shipping`), remaining `float_days`, and deterministic action router (`do_nothing | chase_vendor | nudge_internal | escalate`) + `rules_baseline(po, today)`.
+4. **`evaluation.run_eval(dataset, models)`** — evaluates Rules Baseline vs. frontier LLMs (OpenAI `gpt-5.4` / `gpt-5.4-mini` + Claude via personal Anthropic key, hard `$10` spend cap) on a **separate held-out `data/eval/` ground-truth set** across 5 buckets (`on_track`, `openly_late`, `hidden_step_slip`, `late_with_float`, `vague_date`), outputting per-bucket accuracy, critical-slip recall, false-alarm rate, quote-match rate, latency, and cost/PO.
+5. **`review.record_decision(po_id, decision)`** — append-only human decision store (`approved_as_is`, `edited`, `rejected` with reason code + field diff), Round 2 reply ingestion ("Run checks now / next day"), and live telemetry (`telemetry/`: OTel GenAI spans, Mixpanel-style anonymized events, Sentry safe error hook; local JSONL by default, env-gated live forwarding).
 
-1. **`ingestion.clean_pos(raw_pos)`** — normalizes mixed dates, region aliases (NA/EU/ME/APAC), duplicates, and missing step durations (`estimated_fallback` flag), returning clean `PO` records + per-field `CleaningReport`.
-2. **`extraction.extract_email(email, po, provider)`** — deterministic cost gate (skips OOO/receipts -> 0 tokens), then LLM structured extraction (`current_step`, `blocker_owner`, `revised_date`, `date_precision`, `evidence_quote`) + deterministic quote check (`quote in email.body`).
-3. **`schedule.recompute_schedule(po, extraction, today)`** — pure Python 4-step domino math (`drawing_approval -> manufacture -> inspection -> shipping`), remaining `float_days`, and deterministic action (`do_nothing | chase_vendor | nudge_internal | escalate`). Includes `rules_baseline(po, today)` for side-by-side evals.
-4. **`evaluation.run_eval(eval_dir, models, today)`** — runs Rules Baseline vs. frontier LLMs (OpenAI `gpt-5.4` / `gpt-5.4-mini` + Claude frontier) on a **held-out synthetic dataset** (`data/eval/`, strictly separate from `data/demo/`), enforcing a `$10` hard spend cap and writing committed replay caches (`model-output/`).
-5. **`review.record_decision(po_id, decision)`** — append-only human decision store (`approved_as_is | edited | rejected` + reason code) with Round 2 reply ingestion and live telemetry (`telemetry/`: OTel GenAI spans, Mixpanel-style adoption events, Sentry-safe error capture).
+## UI Screens (Matching `docs/design/` Build Order)
 
-## Acceptance Criteria
+Served by FastAPI with zero frontend build step, wired to real backend + eval numbers:
+1. **`Needs you`** (`Main.dc.html`) — exception queue, selected PO detail, 4-step timeline, highlighted quote, domino math, editable draft, Approve/Edit/Reject, Run checks.
+2. **`Activity`** (`Pipeline.dc.html`) — step-by-step overnight run trace & cleaning audit.
+3. **`Accuracy`** (`Eval.dc.html`) — real Rules Baseline vs. frontier LLM metrics by bucket + observed failure cases.
+4. **`All orders`** (`AllOrders.dc.html`) — every open order sorted by spare days (`float_days`).
+5. **`Health`** (`Ops.dc.html`) — live draft acceptance rate, reject reasons, cost/PO, p50/p95 latency, kill line.
 
-- **Separate datasets:** `data/demo/` (~32 POs, ~50 emails with Round 1 + Round 2) and `data/eval/` (~60 held-out labeled emails across 5 buckets + OOO noise, including supplier-side slips that live only in email).
-- **Zero-key offline replay:** Default mode replays committed `model-output/` caches keyed by `(email_id, model_name, prompt_hash)`.
-- **UI matches `docs/design/`:** FastAPI serves the 5 screens in build order (`Needs you`, `Activity`, `Accuracy`, `All orders`, `Health`), populated with real eval and live ops numbers (no sample numbers).
-- **Single verification gate (`make verify`):** Runs `ruff format --check`, `ruff check`, `pyright`, `pytest` (cleaner, domino math, quote-fabrication rejection, routing, threshold sensitivity, API/UI smoke), and the offline CI eval gate.
-- **Hosted access:** Deployed live to Vercel in offline replay mode.
+## Acceptance Criteria (`make verify`)
+
+- `ruff format --check`, `ruff check`, `pyright`, and `pytest` all pass with zero API key.
+- Contract tests prove: cleaner fixes every injected defect; 4-step domino math & float are exact for passed-in `today`; fabricated quotes are rejected and held; routing handles all 5 buckets; threshold sensitivity test passes.
+- Offline replay eval gate passes (`critical_slip_recall >= 0.85`, `quote_match_rate >= 0.95`, `false_alarm_rate <= 0.15`).
+- FastAPI app + all 5 UI screens boot cleanly and pass smoke checks; live Vercel deployment verified.
 
 ## Out of Scope (Phase 2)
 
-Live SAP/Oracle/Primavera connectors, external shipping-news triggers, PDF packing-list OCR, vendor history scoring, Slack webhooks, and production DB hosting (Supabase/Postgres).
+Live SAP/Oracle write-back, PDF packing-list OCR, external shipping-news triggers, pre-PO vendor history scoring, and external Slack bot wiring.
