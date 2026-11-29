@@ -97,3 +97,10 @@ def test_file_store_round_trip(tmp_path: Path) -> None:
     assert store.read("northstar:test") == ["b"]
     store.clear("northstar:test")
     assert store.read("northstar:test") == []
+
+
+def test_compare_and_set_rejects_a_stale_append(tmp_path: Path) -> None:
+    store = FileStore(tmp_path)
+    assert store.append_if_length("northstar:t", "first", 0)
+    assert not store.append_if_length("northstar:t", "racer", 0)
+    assert store.read("northstar:t") == ["first"]

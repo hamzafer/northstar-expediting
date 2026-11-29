@@ -147,11 +147,19 @@ def create_app(store: EventStore | None = None) -> FastAPI:
             return 0
 
     def append_event(event: DemoEvent) -> None:
-        view, _, err = current()
-        if err is not None:
-            raise StoreError("Shared store unreachable")
-        validate_event(view, event)
-        event_store.append(EVENTS_KEY, event.model_dump_json())
+        """Validate against the log and append only if nobody appended in between.
+
+        Two clicks (or two server instances) racing on the same order cannot both commit: the
+        loser re-reads the log, re-validates and, if the action is no longer valid, fails.
+        """
+        for _ in range(3):
+            view, events, err = current()
+            if err is not None:
+                raise StoreError("Shared store unreachable")
+            validate_event(view, event)
+            if event_store.append_if_length(EVENTS_KEY, event.model_dump_json(), len(events)):
+                return
+        raise ValueError("The log kept changing; try again")
 
     def render(
         request: Request,
@@ -273,13 +281,16 @@ def create_app(store: EventStore | None = None) -> FastAPI:
         return RedirectResponse(f"{path}?{query}" if query else path, status_code=303)
 
     def run_checks_once() -> bool:
-        _, events, err = current()
-        if err is not None:
-            raise StoreError("Shared store unreachable")
-        if any(e.kind == "run_checks" for e in events):
-            return False
-        event_store.append(EVENTS_KEY, DemoEvent(kind="run_checks", at=now()).model_dump_json())
-        return True
+        for _ in range(3):
+            _, events, err = current()
+            if err is not None:
+                raise StoreError("Shared store unreachable")
+            if any(e.kind == "run_checks" for e in events):
+                return False
+            event = DemoEvent(kind="run_checks", at=now()).model_dump_json()
+            if event_store.append_if_length(EVENTS_KEY, event, len(events)):
+                return True
+        return False
 
     @app.post("/actions/decide")
     def action_decide(

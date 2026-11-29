@@ -30,6 +30,10 @@ class EventStore(Protocol):
 
     def append(self, key: str, value: str, *, cap: int | None = None) -> None: ...
 
+    def append_if_length(self, key: str, value: str, expected: int) -> bool:
+        """Append only if the list still has ``expected`` items (compare-and-set)."""
+        ...
+
     def clear(self, key: str) -> None: ...
 
 
@@ -79,6 +83,15 @@ class UpstashStore:
 
     def count(self, key: str) -> int:
         return int(self._call(["LLEN", key]) or 0)
+
+    _CAS_SCRIPT = (
+        "if redis.call('LLEN', KEYS[1]) == tonumber(ARGV[1]) then "
+        "return redis.call('RPUSH', KEYS[1], ARGV[2]) else return -1 end"
+    )
+
+    def append_if_length(self, key: str, value: str, expected: int) -> bool:
+        result = self._call(["EVAL", self._CAS_SCRIPT, 1, key, expected, value])
+        return int(result) != -1
 
     def append(self, key: str, value: str, *, cap: int | None = None) -> None:
         commands: list[list[Any]] = [["RPUSH", key, value]]
@@ -143,6 +156,15 @@ class FileStore:
             if cap is not None:
                 items = items[-cap:]
             self._write_unlocked(key, items)
+
+    def append_if_length(self, key: str, value: str, expected: int) -> bool:
+        with self._locked():
+            items = self._read_unlocked(key)
+            if len(items) != expected:
+                return False
+            items.append(value)
+            self._write_unlocked(key, items)
+            return True
 
     def clear(self, key: str) -> None:
         with self._locked():
