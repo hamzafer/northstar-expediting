@@ -50,8 +50,8 @@ EVAL_DIR = REPO_ROOT / "data" / "eval"
 RUNS_LATEST = REPO_ROOT / "runs" / "latest.json"
 
 DONE_TOAST = {
-    "approved_as_is": "Sent. The order moved to Settled today.",
-    "edited": "Your edited message was sent.",
+    "approved_as_is": "Recorded as sent (demo: not emailed). The order moved to Settled today.",
+    "edited": "Your edited message was recorded as sent (demo: not emailed).",
     "rejected": "Dismissed. Nothing was sent; the reason is logged.",
     "reopen": "Reopened. The order is back in Needs you.",
     "run_checks": "Checks done: supplier replies read and every order rechecked.",

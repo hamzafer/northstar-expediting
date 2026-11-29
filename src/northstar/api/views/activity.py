@@ -176,6 +176,13 @@ def activity(view: DemoView, snapshot: Snapshot, selected: str | None) -> Activi
     elif sel == "read":
         title, meta = "Read emails", "02:05 · AI reads, code checks every quote"
         read = [r for r in orders if r.extraction is not None and r.latest_email is not None]
+        if view.round_number == 2:  # the reply round reads only the new replies
+            replied = snapshot.round2.orders
+            read = [
+                r
+                for r in read
+                if r.po.po_id in replied and replied[r.po.po_id].lifecycle_state == "round2_updated"
+            ]
         ok = sum(1 for r in read if r.extraction and r.extraction.quote_verified)
         lead = f"Read {len(read)} emails. {ok} of {len(read)} quotes were found word for word."
         table = TableVM(
