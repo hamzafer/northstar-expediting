@@ -10,5 +10,9 @@ Shared terms across code, prompts, tests, and docs.
 - **Evidence Quote:** Verbatim substring from the raw email supporting an extraction. Code checks `quote in email_body`; fabricated quotes are rejected and held for review.
 - **Hidden Step Slip:** ERP `promised_date` still looks on time, but an email reveals an upstream step is stuck so recomputed arrival makes `remaining_float_days < 0`.
 - **Action Policy:** Code-only decision: `do_nothing`, `chase_vendor`, `nudge_internal`, or `escalate`.
-- **Rules Baseline:** Deterministic benchmark using only structured ERP dates (`promised_date` vs. `need_by_date`) and `today - last_contact_date` (no LLM).
+- **Rules Baseline (date and float rule):** The best non-AI rule from structured data alone: escalate if `(need_by_date - promised_date) + activity_float_days < 0`, chase if `today - last_contact_date` exceeds the region's quiet days, else nothing. It never reads emails.
+- **Keyword Baseline:** The date and float rule plus generic delay, vague-date and auto-reply keywords over the email text. Its word lists are general expediting vocabulary and are checked not to quote the eval set.
+- **Vague Window:** For vague timing ("end of Q2"), the LLM reads the earliest and latest day the phrase can mean. Code treats the earliest day as the best case: if even that misses need-by plus float, it escalates; otherwise it asks the supplier for a firm date and shows spare days as "?".
+- **Blocked Until:** The date a blocker clears (parts released, approval due). Code adds the full current step and the steps after it from that date.
+- **Demo Snapshot / Event Log:** The pipeline output for both rounds is built once (`make snapshot`, `data/snapshot/demo.json`). People's actions are append-only events (Redis on Vercel, a local file otherwise). Every page is `apply_events(snapshot, events)`.
 - **Offline Replay:** Committed `model-output/` cache keyed by `(email_id, call_kind, model_name, prompt_hash)` where `call_kind` is `extract | draft` and Round 2 replies have their own `email_id`s.

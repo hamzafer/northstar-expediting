@@ -5,7 +5,7 @@
   "launch": {"view": "canvas"},
   "pages": [],
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1180, "title": "Needs you", "expand": "fill"},
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1180, "title": "Needs you (press Approve and send)", "expand": "fill", "is_interactive": true},
     "Pipeline.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1180, "title": "Activity", "expand": "fill"},
     "AllOrders.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1180, "title": "All orders", "expand": "fill"},
     "Eval.dc.html": {"x": 0, "y": 1300, "w": 1440, "h": 1180, "title": "Accuracy (for the team running it)", "expand": "fill"},

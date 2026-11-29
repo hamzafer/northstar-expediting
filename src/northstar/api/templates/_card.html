@@ -1,0 +1,10 @@
+<a href="/needs-you?po={{ c.po_id }}" class="q-item {{ 'selected' if c.selected }}" data-po-id="{{ c.po_id }}">
+  <span class="q-stripe stripe-{{ c.stripe }}"></span>
+  <span class="q-body">
+    <span class="q-left">
+      <span class="q-title {{ 'struck' if c.settled }}">{{ c.title }}</span>
+      <span class="q-sub">{{ c.subtitle }}</span>
+    </span>
+    <span class="q-right num {{ c.right_tone }}">{{ c.right }}</span>
+  </span>
+</a>

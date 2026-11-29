@@ -1,70 +1,118 @@
-"""FastAPI TestClient smoke tests covering all 5 docs/design/ screens and interactive APIs."""
+"""App contract: every screen renders filled, and actions go through the shared event log."""
 
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 from northstar.api import create_app
+from northstar.review.event_store import FileStore
 
 
-def test_all_five_ui_screens_render_200(tmp_path: Path) -> None:
-    app = create_app(
-        telemetry_log_path=tmp_path / "telemetry.jsonl",
-        decisions_log_path=tmp_path / "decisions.jsonl",
-    )
-    client = TestClient(app)
+def _client(tmp_path: Path) -> TestClient:
+    return TestClient(create_app(store=FileStore(tmp_path)))
 
-    screens = [
+
+def test_all_five_screens_render_server_side(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    for path, title in [
         ("/needs-you", "Needs you"),
         ("/activity", "Activity"),
         ("/accuracy", "Accuracy"),
         ("/all-orders", "All orders"),
         ("/health", "Health"),
-    ]
-    for path, title in screens:
+    ]:
         res = client.get(path)
-        assert res.status_code == 200, f"{path} returned {res.status_code}"
+        assert res.status_code == 200, path
         assert title in res.text
-        assert "NorthStar" in res.text
+        assert "Loading" not in res.text
 
 
-def test_api_state_decision_round2_and_telemetry_flow(tmp_path: Path) -> None:
-    tel_log = tmp_path / "telemetry.jsonl"
-    app = create_app(
-        telemetry_log_path=tel_log,
-        decisions_log_path=tmp_path / "decisions.jsonl",
-    )
-    client = TestClient(app)
-
-    # 1. Initial state has real eval summary and queued hero PO-4471
+def test_decide_reopen_round2_and_reset_flow(tmp_path: Path) -> None:
+    client = _client(tmp_path)
     state = client.get("/api/state").json()
-    assert len(state["all_orders"]) == 32
-    assert state["eval_summary"]["gate_passed"] is True
     assert any(o["po"]["po_id"] == "PO-4471" for o in state["needs_you"])
 
-    # 2. Approve PO-4471 -> then Reopen -> then Approve again (demo undo flow)
-    dec = client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"})
-    assert dec.status_code == 200
-    reopen = client.post("/api/orders/PO-4471/reopen")
-    assert reopen.status_code == 200
-    assert reopen.json()["decision"] is None
-    assert reopen.json()["lifecycle_state"] == "queued"
-    dec2 = client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"})
-    assert dec2.status_code == 200
+    assert client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"}).is_success
+    assert (
+        client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"}).status_code
+        == 400
+    )
+    assert client.post("/api/orders/PO-4471/reopen").is_success
+    assert client.post("/api/orders/PO-9999/reopen").status_code == 404
+    rejected = client.post("/api/orders/PO-4502/decide", json={"decision": "rejected"})
+    assert rejected.status_code == 400  # a dismissal needs a reason
 
-    # 3. Log UI page view -> persisted to telemetry JSONL
-    ui = client.post("/api/telemetry/ui", json={"screen": "needs_you", "action": "page_view"})
-    assert ui.status_code == 200
-    assert tel_log.exists()
-
-    # 4. Run Round 2 checks -> PO-4471 recovers to do_nothing, and PO-4502 remains actionable
-    r2 = client.post("/api/run-checks")
-    assert r2.status_code == 200
-    assert r2.json()["round"] == 2
-    state_r2 = client.get("/api/state").json()
-    po4471 = next(o for o in state_r2["all_orders"] if o["po"]["po_id"] == "PO-4471")
+    assert client.post("/api/run-checks").json()["round"] == 2
+    r2 = client.get("/api/state").json()
+    po4471 = next(o for o in r2["all_orders"] if o["po"]["po_id"] == "PO-4471")
     assert po4471["schedule"]["action"] == "do_nothing"
+    assert client.post("/api/orders/PO-4502/decide", json={"decision": "approved_as_is"}).is_success
 
-    # Regression (Opus/hiring-cto M1): round2_updated PO still needing action can be decided
-    r2_dec = client.post("/api/orders/PO-4502/decide", json={"decision": "approved_as_is"})
-    assert r2_dec.status_code == 200
+    assert client.post("/api/reset").is_success
+    assert client.get("/api/state").json()["round_number"] == 1
+
+
+def test_form_actions_redirect_back_with_a_toast(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    res = client.post(
+        "/actions/decide",
+        data={"po_id": "PO-4471", "decision": "approved_as_is"},
+        follow_redirects=False,
+    )
+    assert res.status_code == 303
+    assert res.headers["location"] == "/needs-you?po=PO-4471&done=approved_as_is"
+    page = client.get(res.headers["location"]).text
+    assert "Settled today (1)" in page
+    assert "Sent. The order moved to Settled today." in page
+
+
+def test_a_stale_double_click_redirects_with_a_message_not_an_error(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    form = {"po_id": "PO-4471", "decision": "approved_as_is"}
+    assert client.post("/actions/decide", data=form, follow_redirects=False).status_code == 303
+    again = client.post("/actions/decide", data=form, follow_redirects=False)
+    assert again.status_code == 303
+    assert "done=stale" in again.headers["location"]
+    empty = client.post(
+        "/actions/decide",
+        data={"po_id": "PO-4502", "decision": "edited", "edited_body": "  "},
+        follow_redirects=False,
+    )
+    assert "done=need_text" in empty.headers["location"]
+
+
+def test_quiet_supplier_send_my_message_shows_what_was_sent(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    form = {"po_id": "PO-4540", "decision": "edited", "edited_body": "Any news on the fire pumps?"}
+    res = client.post("/actions/decide", data=form)
+    assert "Any news on the fire pumps?" in res.text
+
+
+def test_approve_with_changed_text_sends_the_changed_text(tmp_path: Path) -> None:
+    client = _client(tmp_path)
+    form = {
+        "po_id": "PO-4471",
+        "decision": "approved_as_is",
+        "edited_body": "Changed before approve.",
+    }
+    res = client.post("/actions/decide", data=form)
+    assert "Changed before approve." in res.text
+    assert "Edited the draft and sent it." in res.text
+
+
+def test_store_down_shows_a_message_and_changes_nothing(tmp_path: Path) -> None:
+    from northstar.review.event_store import StoreError
+
+    class DownStore(FileStore):
+        def read(self, key: str) -> list[str]:
+            raise StoreError("Shared store unreachable: test")
+
+    client = TestClient(create_app(store=DownStore(tmp_path)))
+    page = client.get("/needs-you")
+    assert page.status_code == 200 and "Shared store unreachable" in page.text
+    res = client.post(
+        "/actions/decide",
+        data={"po_id": "PO-4471", "decision": "approved_as_is"},
+        follow_redirects=False,
+    )
+    assert "done=store_down" in res.headers["location"]

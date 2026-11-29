@@ -42,7 +42,7 @@
     "region": "NA",
     "equipment_type": "cable_trays",
     "promised_date": "2026-06-12",
-    "need_by_date": "2026-06-15",
+    "need_by_date": "2026-06-30",
     "activity_float_days": 2,
     "last_contact_date": "2026-05-12",
     "plan_start_date": "2026-05-09",
@@ -562,6 +562,23 @@
       "manufacture": 18,
       "inspection": 3,
       "shipping": 4
+    }
+  },
+  {
+    "po_id": "PO-4540",
+    "item": "Fire pumps",
+    "vendor": "Aqualine",
+    "region": "EU",
+    "equipment_type": "pumps",
+    "promised_date": "28/05/2026",
+    "need_by_date": "18 Jun 2026",
+    "activity_float_days": 3,
+    "last_contact_date": "2026-05-04",
+    "step_durations": {
+      "drawing_approval": 8,
+      "manufacture": 28,
+      "inspection": 4,
+      "shipping": 6
     }
   }
 ]
