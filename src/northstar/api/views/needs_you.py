@@ -117,7 +117,8 @@ def _card(view: DemoView, rec: OrderRecord, selected_id: str | None) -> CardVM:
             sub = f"Dismissed · {at}"
             right, tone, stripe = "–", "muted", "dismissed"
         else:
-            sub = f"Sent to {RECIPIENT[sched.recipient]} · {at}"
+            sent = view.sent.get(po.po_id)
+            sub = f"Sent to {RECIPIENT[sent.recipient if sent else sched.recipient]} · {at}"
             right, tone, stripe = "✓", "pos", "do_nothing"
         return CardVM(
             po.po_id,
@@ -309,6 +310,7 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
     settled = rec.decision is not None and po.po_id in view.settled_at
     rejected = settled and rec.decision is not None and rec.decision.decision == "rejected"
     at = local_time(view.settled_at[po.po_id]) if settled else ""
+    sent = view.sent.get(po.po_id) if settled else None
     if settled:
         pill_text = f"Dismissed · {at}" if rejected else f"Settled · sent {at}"
         pill_tone = "neutral" if rejected else "good"
@@ -391,7 +393,8 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
                 "The reason is logged and added to the test set for the next prompt change."
             )
         else:
-            settled_headline = f"Settled. Sent to the {RECIPIENT[sched.recipient]} at {at}."
+            to = RECIPIENT[sent.recipient if sent else sched.recipient]
+            settled_headline = f"Settled. Sent to the {to} at {at}."
             settled_note = (
                 "The agent rechecks this order tonight and flags it again if the issue stays "
                 "open. (Demo: the message is recorded here, not emailed.)"
@@ -435,10 +438,12 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
         settled_headline=settled_headline,
         settled_tone="neutral" if rejected else "good",
         settled_note=settled_note,
-        sent_subject=(draft.subject if draft else f"{po.po_id} ({po.item})")
+        sent_subject=(
+            sent.subject if sent else (draft.subject if draft else f"{po.po_id} ({po.item})")
+        )
         if (settled and not rejected)
         else "",
-        sent_body=_sent_body(rec) if (settled and not rejected) else "",
+        sent_body=(sent.body if sent else _sent_body(rec)) if (settled and not rejected) else "",
         no_draft_note=no_draft,
         audit=[(a.date_label, a.actor, a.message) for a in rec.audit],
         traces=traces,
