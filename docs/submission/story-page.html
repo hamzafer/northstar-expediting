@@ -1,0 +1,856 @@
+<title>NorthStar Expediting Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+<style>
+/* Memo column (~66ch) with figures that break out wider.
+   Color roles: red = late, and nothing else. Blue = AI. Slate = code and plans. Green = the person. */
+:root {
+  --paper: #F4F6F9;
+  --sheet: #FFFFFF;
+  --ink: #101A28;
+  --ink-2: #566275;
+  --ink-3: #7A8596;
+  --line: #DDE2E9;
+  --line-strong: #B4BDCA;
+  --plan: #5D7493;
+  --plan-soft: #E4EAF2;
+  --red: #C42D28;
+  --red-soft: #FCE3DF;
+  --ai: #2556D0;
+  --ai-soft: #E7EEFC;
+  --ai-mid: #93ADEE;
+  --code: #475569;
+  --code-soft: #EEF1F5;
+  --person: #0A7552;
+  --person-soft: #DFF2E8;
+  --panel: #0F1C30;
+  --panel-2: #172840;
+  --panel-ink: #EEF2F8;
+  --panel-ink-2: #A9B6C9;
+  --panel-line: #2A3B55;
+  --panel-bar: #7189AB;
+  --panel-accent: #86AAFF;
+  --panel-person: #4CC596;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0C1118; --sheet: #131A24; --ink: #E7EBF1; --ink-2: #9EA9B9; --ink-3: #7C8798;
+    --line: #232D3B; --line-strong: #3A4659;
+    --plan: #93A8C4; --plan-soft: #1D2735; --red: #FF7B6E; --red-soft: #3A1D1B;
+    --ai: #85A9FF; --ai-soft: #17233D; --ai-mid: #3F5C9E;
+    --code: #AEB9C9; --code-soft: #1A222E; --person: #52CC9C; --person-soft: #122C24;
+    --panel: #111C2D; --panel-2: #18263B; --panel-ink: #E7EBF1; --panel-ink-2: #A0ADBF;
+    --panel-line: #2A3A52; --panel-bar: #6E86A8; --panel-accent: #85A9FF; --panel-person: #52CC9C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0C1118; --sheet: #131A24; --ink: #E7EBF1; --ink-2: #9EA9B9; --ink-3: #7C8798;
+  --line: #232D3B; --line-strong: #3A4659;
+  --plan: #93A8C4; --plan-soft: #1D2735; --red: #FF7B6E; --red-soft: #3A1D1B;
+  --ai: #85A9FF; --ai-soft: #17233D; --ai-mid: #3F5C9E;
+  --code: #AEB9C9; --code-soft: #1A222E; --person: #52CC9C; --person-soft: #122C24;
+  --panel: #111C2D; --panel-2: #18263B; --panel-ink: #E7EBF1; --panel-ink-2: #A0ADBF;
+  --panel-line: #2A3A52; --panel-bar: #6E86A8; --panel-accent: #85A9FF; --panel-person: #52CC9C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 19px; line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 1040px; margin: 0 auto; padding-block: clamp(40px, 7vw, 88px) 120px; display: flex; flex-direction: column; gap: clamp(64px, 9vw, 104px); }
+.col { max-width: 680px; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3, .sans { font-family: var(--sans); }
+h1, h2, h3 { margin: 0; text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(34px, 5.4vw, 60px); font-weight: 600; line-height: 1.06; letter-spacing: -0.028em; max-width: 17ch; }
+h1 .late { color: var(--red); }
+h2 { font-size: clamp(25px, 3.1vw, 33px); font-weight: 600; line-height: 1.15; letter-spacing: -0.018em; }
+h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.008em; }
+p { margin: 0; }
+strong { font-weight: 600; }
+.lede { font-size: clamp(19px, 2.1vw, 22px); line-height: 1.5; color: var(--ink); max-width: 33em; }
+.small { font-family: var(--sans); font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+a { color: var(--ai); text-decoration-color: color-mix(in srgb, var(--ai) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--ai); }
+:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 2px; }
+em.term { font-style: normal; font-family: var(--sans); font-weight: 600; font-size: .92em; }
+.late { color: var(--red); }
+blockquote { margin: 4px 0; padding: 2px 0 2px 22px; border-left: 3px solid var(--red); font-size: clamp(20px, 2.3vw, 24px); font-style: italic; line-height: 1.42; max-width: 30em; color: var(--ink); }
+ul.list { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; }
+ul.list li::marker { color: var(--ink-3); }
+.stack { display: flex; flex-direction: column; gap: 28px; }
+
+/* hero */
+.hero { display: flex; flex-direction: column; gap: 28px; }
+.hero .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; font-family: var(--sans); font-size: 15.5px; }
+.hero .links a { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--radius); background: var(--ink); color: var(--paper); text-decoration: none; }
+.hero .links a::after { content: ""; width: 7px; height: 7px; border-top: 1.75px solid currentColor; border-right: 1.75px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
+.hero .links a:hover { background: var(--ai); color: #fff; }
+.hero .links span { color: var(--ink-2); }
+
+/* schedule figures */
+.sched { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 20px; overflow-x: auto; margin: 0; }
+.sched svg { display: block; width: 100%; min-width: 660px; height: auto; }
+.sched text { font-family: var(--sans); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; }
+.key { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+.swatch { width: 16px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.3s cubic-bezier(.2,.7,.2,1) .4s both; }
+  .bracket, .late-tag { animation: fadein .5s ease-out 1.6s both; }
+}
+@keyframes grow { from { transform: scaleX(.55); } to { transform: scaleX(1); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* actor tags (AI / code / person) */
+.who { display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: var(--code); }
+.who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.ai .who, .who.ai { color: var(--ai); }
+.person .who, .who.person { color: var(--person); }
+
+/* five-step flow */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+.flow > div { padding: 16px 18px 4px 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; color: var(--ink-2); border-top: 3px solid var(--code); margin-right: 6px; }
+.flow > div.ai { border-top-color: var(--ai); }
+.flow > div.person { border-top-color: var(--person); }
+.flow b { font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+@media (max-width: 820px) { .flow { grid-template-columns: 1fr 1fr; row-gap: 22px; } }
+@media (max-width: 480px) { .flow { grid-template-columns: 1fr; row-gap: 18px; } .flow > div { margin-right: 0; padding-right: 0; } }
+
+/* catch grid */
+.catch { display: flex; flex-direction: column; gap: 6px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(14px, 3vw, 26px); }
+.crow { display: grid; grid-template-columns: 210px 1fr 76px; gap: 18px; align-items: center; padding: 12px 12px; border-radius: 4px; }
+.crow + .crow { border-top: 1px solid var(--line); }
+.crow.chosen { background: var(--ai-soft); border-top-color: transparent; }
+.crow.chosen + .legend { margin-top: 6px; }
+.crow .name { font-family: var(--sans); font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.crow .name small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.crow .score { font-family: var(--sans); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; text-align: right; font-variant-numeric: tabular-nums; line-height: 1; }
+.crow .score::after { content: "/44"; font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+.crow.chosen .score { color: var(--ai); }
+.cells { display: grid; grid-template-columns: repeat(44, 1fr); gap: 3px; }
+.cells i { aspect-ratio: 1; border-radius: 2px; background: var(--code); }
+.cells i.miss { background: transparent; box-shadow: inset 0 0 0 1.5px var(--red); }
+.crow.model .cells i:not(.miss) { background: var(--ai-mid); }
+.crow.chosen .cells i:not(.miss) { background: var(--ai); }
+.catch .legend { padding: 4px 12px 0; }
+@media (max-width: 720px) {
+  .crow { grid-template-columns: 1fr 64px; gap: 10px 12px; padding: 12px 8px; }
+  .crow .cells { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(22, 1fr); gap: 3px; }
+  .catch .legend { padding: 4px 8px 0; }
+}
+
+/* value calculator */
+.calc { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 760px) { .calc { grid-template-columns: 1fr; } }
+.calc .inputs { display: flex; flex-direction: column; gap: 22px; padding: clamp(18px, 3vw, 28px); }
+.calc label { display: flex; flex-direction: column; gap: 8px; font-family: var(--sans); font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+.calc label span { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.calc label b { color: var(--ink); font-weight: 600; font-size: 15.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc input[type=range] { width: 100%; accent-color: var(--ai); margin: 0; height: 20px; }
+.calc .outs { display: flex; flex-direction: column; gap: 22px; background: var(--code-soft); padding: clamp(18px, 3vw, 28px); border-left: 1px solid var(--line); }
+@media (max-width: 760px) { .calc .outs { border-left: 0; border-top: 1px solid var(--line); } }
+.out { display: flex; flex-direction: column; gap: 6px; }
+.out .v { font-family: var(--sans); font-size: clamp(34px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.out .l { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.out.cost { padding-top: 18px; border-top: 1px solid var(--line); }
+.out.cost .v { font-size: 26px; color: var(--ai); }
+
+/* stop rules + assumptions */
+.kill { display: flex; flex-direction: column; border-top: 1px solid var(--line-strong); }
+.krow { display: grid; grid-template-columns: 190px 1fr; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.krow .thr { font-family: var(--sans); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+.krow .thr small { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-top: 8px; }
+.krow h3 { font-size: 18px; margin-bottom: 4px; }
+.krow p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 560px) { .krow { grid-template-columns: 1fr; gap: 8px; } }
+.assume-h { font-size: 22px !important; }
+.assume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .assume { grid-template-columns: 1fr; } }
+.assume > div { display: flex; flex-direction: column; gap: 14px; font-size: 16.5px; line-height: 1.5; padding: 22px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); }
+.assume h3 { font-size: 17.5px; }
+.assume dl { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.assume dt { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-top: 8px; }
+.assume dt:first-child { margin-top: 0; }
+.assume dd { margin: 0; color: var(--ink-2); }
+
+/* the ask */
+.ask { background: var(--panel); color: var(--panel-ink); border-radius: 10px; padding: clamp(24px, 5vw, 52px); display: flex; flex-direction: column; gap: 24px; }
+.ask h2 { color: var(--panel-ink); max-width: 22ch; }
+.ask p, .ask li { color: var(--panel-ink); }
+.ask strong { color: #fff; }
+:root[data-theme="dark"] .ask strong { color: var(--panel-ink); }
+.ask .sub { color: var(--panel-ink-2); font-size: 17px; max-width: 40em; }
+.ask ol { margin: 0; padding: 0; list-style: none; counter-reset: ask; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ask ol li { counter-increment: ask; background: var(--panel-2); border: 1px solid var(--panel-line); border-radius: var(--radius); padding: 18px 18px 20px; font-size: 16.5px; line-height: 1.5; color: var(--panel-ink-2); }
+.ask ol li::before { content: counter(ask); display: block; font-family: var(--sans); font-weight: 600; font-size: 13px; color: var(--panel-accent); margin-bottom: 8px; }
+.ask ol li strong { display: block; font-family: var(--sans); font-size: 16.5px; margin-bottom: 4px; }
+@media (max-width: 820px) { .ask ol { grid-template-columns: 1fr; } }
+.ask .sched { background: var(--panel-2); border-color: var(--panel-line); padding: 22px 22px 14px; }
+.ask .sched svg { min-width: 700px; }
+
+/* engineer section */
+.eng { display: flex; flex-direction: column; gap: 64px; border-top: 1px solid var(--line-strong); padding-top: 48px; }
+.eng p, .eng li { font-size: 17.5px; }
+.decisions { display: flex; flex-direction: column; }
+.dec { display: grid; grid-template-columns: 270px 1fr; gap: 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+.dec:first-child { border-top-color: var(--line-strong); }
+.dec:last-child { border-bottom: 1px solid var(--line); }
+.dec h3 { font-size: 18px; }
+.dec dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 8px 18px; font-size: 16.5px; line-height: 1.55; }
+.dec dt { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-3); padding-top: 3px; }
+.dec dd { margin: 0; color: var(--ink-2); }
+.dec dd:nth-of-type(2) { color: var(--ink); }
+@media (max-width: 780px) { .dec { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 480px) { .dec dl { grid-template-columns: 1fr; gap: 2px; } .dec dd { margin-bottom: 10px; } }
+
+.tbl { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 14.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12.5px; background: var(--code-soft); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.results td:not(:first-child), .results th:not(:first-child) { text-align: right; white-space: nowrap; }
+.results td { color: var(--ink-2); }
+.results td:first-child { color: var(--ink); }
+.results { min-width: 640px; }
+.mistakes { min-width: 760px; }
+.mistakes td:nth-child(2), .mistakes td:nth-child(3), .mistakes td:nth-child(4) { white-space: nowrap; }
+.mistakes td:last-child, .prod td { color: var(--ink-2); }
+.prod td:first-child { color: var(--ink); }
+.prod { min-width: 620px; }
+tr.pick td { background: var(--ai-soft); color: var(--ink); font-weight: 600; }
+tr.pick td:first-child { color: var(--ai); }
+tr.pick td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ai); margin-right: 8px; vertical-align: 1px; }
+td.late { color: var(--red) !important; font-weight: 600; }
+
+/* pipeline diagram */
+.pipe { margin: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 22px; }
+.pipe .legend { margin: 0; }
+.pipe .legend .who { font-size: 13px; }
+.line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.node { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); font-family: var(--sans); }
+.node .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 650; color: var(--sheet); background: var(--code); }
+.node div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.node b { font-size: 15.5px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.node .d { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.node.ai .n { background: var(--ai); }
+.node.person .n { background: var(--person); }
+.node.input .n { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.node.ai { border-color: var(--ai-mid); }
+.node.person { border-color: var(--person); }
+@media (max-width: 760px) { .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .line { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.eng p.small { font-size: 14.5px; max-width: 680px; }
+.sv-narrow { display: none !important; }
+@media (max-width: 640px) {
+  .sched { overflow: visible; }
+  .sched svg.sv-wide { display: none !important; }
+  .sched svg.sv-narrow { display: block !important; min-width: 0 !important; max-width: 460px; }
+  .ask .sched { padding: 16px 12px 10px; }
+}
+footer { font-family: var(--sans); font-size: 13.5px; line-height: 1.55; color: var(--ink-3); max-width: 680px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* tabs */
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); display: flex; flex-wrap: wrap; gap: 6px; padding-block: 12px; border-bottom: 1px solid var(--line); margin-bottom: -40px; }
+.tabs button { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.tabs button small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.tabs button:hover { color: var(--ink); border-color: var(--line-strong); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tabs button[aria-selected="true"] small { color: var(--paper); opacity: .7; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.tab { display: flex; flex-direction: column; gap: inherit; }
+.tabnext { align-self: flex-start; font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+.tabnext:hover { border-color: var(--ink); }
+
+.triage { display: grid; grid-template-columns: auto 1fr; gap: 14px 32px; align-items: center; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.tri-num { display: flex; flex-direction: column; gap: 4px; }
+.tri-num .big { font-family: var(--sans); font-size: clamp(56px, 9vw, 88px); font-weight: 650; line-height: .9; color: var(--person); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tri-num .of { font-size: .38em; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.tri-num .lbl { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--ink); }
+.tri-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; max-width: 420px; }
+.tri-grid i { aspect-ratio: 1; border-radius: 3px; background: var(--code-soft); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.tri-grid i.on { background: var(--person); box-shadow: none; }
+.tri-note { grid-column: 1 / -1; font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 70ch; }
+@media (max-width: 560px) { .triage { grid-template-columns: 1fr; } }
+
+.hl-ai { color: var(--ai); } .hl-code { color: var(--code); } .hl-person { color: var(--person); } .hl-red { color: var(--red); } .hl-muted { color: var(--ink-2); }
+
+.calc.static { grid-template-columns: 1fr; }
+.calc.static .outs { border-left: 0; padding-left: 0; flex-direction: row; flex-wrap: wrap; gap: 20px 40px; }
+
+.lead-in { font-family: var(--sans); font-size: 15.5px; color: var(--ink-2); max-width: 70ch; }
+.math { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 0; }
+.assume-row { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.chip { font-family: var(--sans); font-size: 14px; font-weight: 550; color: var(--ink); background: var(--code-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.eq { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); }
+.eq .what { font-size: 16px; font-weight: 600; color: var(--ink); }
+.eq .how { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.eq .res { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; letter-spacing: -0.01em; }
+.eq.good .res { color: var(--person); }
+.eq.cost .res { color: var(--ai); }
+.math .foot { font-family: var(--sans); font-size: 14px; color: var(--ink-2); padding-top: 14px; }
+@media (max-width: 620px) { .eq { grid-template-columns: 1fr auto; } .eq .how { grid-column: 1 / -1; grid-row: 2; } }
+.risks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 820px) { .risks { grid-template-columns: 1fr; } }
+.risk { background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.risk h3 { font-size: 18px; }
+.risk p { font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.risk .r-what { color: var(--ink-2); }
+.risk .r-guard { color: var(--ink); padding-left: 12px; border-left: 3px solid var(--person); }
+
+/* plan section: part of the page, not an embedded panel */
+.ask { --panel: transparent; --panel-2: var(--sheet); --panel-ink: var(--ink); --panel-ink-2: var(--ink-2); --panel-line: var(--line); --panel-bar: var(--plan); --panel-accent: var(--ai); --panel-person: var(--person);
+  background: transparent; color: var(--ink); padding: 0; border-radius: 0; }
+.ask strong { color: var(--ink); }
+.ask .sub { font-family: var(--sans); font-size: 15.5px; }
+.ask ol li { border-top: 3px solid var(--plan); }
+
+.pipe-note { font-family: var(--sans); font-size: 14px; color: var(--ink-2); margin: 0; }
+.ctrl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .ctrl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .ctrl { grid-template-columns: minmax(0, 1fr); } }
+.ctrl .c { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.ctrl h4 { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 650; color: var(--ink); }
+.ctrl p { margin: 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+</style>
+
+<div class="page">
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="b-pitch" aria-controls="t-pitch" aria-selected="true" data-t="pitch">1. The pitch <small>4 min</small></button>
+  <button role="tab" id="b-stop" aria-controls="t-stop" aria-selected="false" data-t="stop">2. Stop rules <small>2 min</small></button>
+  <button role="tab" id="b-review" aria-controls="t-review" aria-selected="false" data-t="review">3. Design review <small>4 min</small></button>
+</nav>
+<div class="tab" id="t-pitch" role="tabpanel" aria-labelledby="b-pitch">
+
+<header class="hero">
+  <h1>The ERP says on time. The supplier's email says <span class="late">11 days late.</span></h1>
+  <p class="lede">On big construction projects, delays hide in supplier emails and in systems that do not talk to each other. I built an assistant that brings orders, schedules and supplier updates together, works out the real delivery date, and shows only the orders that will land late, each with a message ready to approve.</p>
+  <div class="links">
+    <a href="https://northstar-expediting.vercel.app/needs-you">Open the working app</a>
+    <span>Demo video: link coming</span>
+  </div>
+
+  <figure class="sched" aria-label="Order PO-4471. The ERP plan arrives 7 June, before the 10 June need-by date. The real plan, restarting on 15 May because drawings are unsigned, arrives 21 June, 11 days late.">
+    <svg class="sv-narrow" viewBox="0 0 360 258" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>PO-4471 schedule: ERP plan versus what the email says</title>
+      <defs>
+        <pattern id="hatch-n" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="var(--red-soft)"/>
+          <line x1="0" y1="0" x2="0" y2="6" stroke="var(--red)" stroke-width="1.6" opacity=".7"/>
+        </pattern>
+      </defs>
+      <line x1="90.4" y1="38" x2="90.4" y2="230" stroke="var(--ink-3)" stroke-dasharray="2 4"/>
+      <line x1="236.0" y1="38" x2="236.0" y2="230" stroke="var(--red)" stroke-width="2"/>
+      <g font-size="11.5">
+        <text x="90.4" y="28" fill="var(--ink-2)" text-anchor="middle">Today, 15 May</text>
+        <text x="236.0" y="28" fill="var(--red)" font-weight="600" text-anchor="middle">Needed 10 Jun</text>
+      </g>
+      <g font-size="12.5" font-weight="600" fill="var(--ink)">
+        <text x="12" y="66">What the ERP says</text>
+        <text x="12" y="146">What the email says</text>
+      </g>
+      <g fill="var(--plan-soft)" stroke="var(--plan)" stroke-width="1">
+        <rect x="12.0" y="74" width="67.2" height="22" rx="3"/>
+        <rect x="79.2" y="74" width="100.8" height="22" rx="3"/>
+        <rect x="180.0" y="74" width="16.8" height="22" rx="3"/>
+        <rect x="196.8" y="74" width="22.4" height="22" rx="3"/>
+      </g>
+      <g font-size="11" fill="var(--ink)" text-anchor="middle">
+        <text x="45.6" y="89">Drawings</text>
+        <text x="129.6" y="89">Build</text>
+      </g>
+      <text x="219.2" y="112" font-size="11.5" font-weight="600" fill="var(--plan)" text-anchor="end">7 Jun</text>
+      <rect x="12.0" y="154" width="78.4" height="22" rx="3" fill="url(#hatch-n)" stroke="var(--red)" stroke-width="1"/>
+      <g fill="var(--red-soft)" stroke="var(--red)" stroke-width="1">
+        <rect x="90.4" y="154" width="67.2" height="22" rx="3"/>
+        <rect x="157.6" y="154" width="100.8" height="22" rx="3"/>
+        <rect x="258.4" y="154" width="16.8" height="22" rx="3"/>
+        <rect x="275.2" y="154" width="22.4" height="22" rx="3"/>
+      </g>
+      <g font-size="11" fill="var(--ink)" text-anchor="middle">
+        <text x="124.0" y="169">Drawings</text>
+        <text x="208.0" y="169">Build</text>
+      </g>
+      <text x="301.6" y="169" font-size="11.5" font-weight="600" fill="var(--red)">21 Jun</text>
+      <text x="12" y="194" font-size="11" fill="var(--red)">Waiting on our comments</text>
+      <path d="M236.0 192 H297.6 M297.6 186 V198" stroke="var(--red)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="242" y="214" font-size="12" font-weight="700" fill="var(--red)">11 days late</text>
+      <line x1="12" y1="230" x2="348" y2="230" stroke="var(--line-strong)"/>
+      <g font-size="11" fill="var(--ink-2)">
+        <text x="12" y="248">1 May</text><text x="180.0" y="248" text-anchor="middle">31 May</text><text x="348" y="248" text-anchor="end">30 Jun</text>
+      </g>
+    </svg>
+    <svg class="sv-wide" viewBox="0 0 960 252" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>PO-4471 schedule: ERP plan versus what the email says</title>
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="var(--red-soft)"/>
+          <line x1="0" y1="0" x2="0" y2="6" stroke="var(--red)" stroke-width="1.6" opacity=".7"/>
+        </pattern>
+      </defs>
+      <!-- scale: x = 170 + 12.5 * day, day 0 = 1 May, day 60 = 30 Jun -->
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="345" y1="44" x2="345" y2="206" stroke-dasharray="2 4" stroke="var(--ink-3)"/>
+        <line x1="545" y1="44" x2="545" y2="206"/>
+      </g>
+      <g stroke="var(--line-strong)">
+        <line x1="170" y1="206" x2="920" y2="206"/>
+        <line x1="170" y1="206" x2="170" y2="212"/><line x1="545" y1="206" x2="545" y2="212"/><line x1="920" y1="206" x2="920" y2="212"/>
+      </g>
+      <g font-size="13" fill="var(--ink-2)">
+        <text x="170" y="230" text-anchor="middle">1 May</text>
+        <text x="545" y="230" text-anchor="middle">31 May</text>
+        <text x="920" y="230" text-anchor="end">30 Jun</text>
+      </g>
+      <text x="345" y="30" font-size="13" fill="var(--ink-2)" text-anchor="middle">Today, 15 May</text>
+      <line x1="670" y1="40" x2="670" y2="206" stroke="var(--red)" stroke-width="2"/>
+      <text x="670" y="30" font-size="13" font-weight="600" fill="var(--red)" text-anchor="middle">Needed on site, 10 Jun</text>
+
+      <g font-size="14.5" font-weight="600" fill="var(--ink)">
+        <text x="0" y="81">What the ERP says</text>
+        <text x="0" y="151">What the email says</text>
+      </g>
+      <!-- ERP row: drawings 0-12, build 12-30, inspect 30-33, ship 33-37 -->
+      <g fill="var(--plan-soft)" stroke="var(--plan)" stroke-width="1">
+        <rect x="170.5" y="62.5" width="149" height="28" rx="3"/>
+        <rect x="320.5" y="62.5" width="224" height="28" rx="3"/>
+        <rect x="545.5" y="62.5" width="36.5" height="28" rx="3"/>
+        <rect x="583" y="62.5" width="49" height="28" rx="3"/>
+      </g>
+      <g font-size="12.5" font-weight="500" fill="var(--ink)">
+        <text x="245" y="81" text-anchor="middle">Drawings</text>
+        <text x="432" y="81" text-anchor="middle">Build</text>
+      </g>
+      <text x="632" y="110" font-size="13" font-weight="600" fill="var(--plan)" text-anchor="end">7 Jun</text>
+
+      <!-- Email row: stuck 0-14, drawings 14-26, build 26-44, inspect 44-47, ship 47-51 -->
+      <rect x="170.5" y="132.5" width="174" height="28" rx="3" fill="url(#hatch)" stroke="var(--red)" stroke-width="1"/>
+      <text x="257" y="124" font-size="12.5" font-weight="500" fill="var(--red)" text-anchor="middle">Waiting on our comments</text>
+      <g class="grow">
+        <g fill="var(--red-soft)" stroke="var(--red)" stroke-width="1">
+          <rect x="345.5" y="132.5" width="149" height="28" rx="3"/>
+          <rect x="495.5" y="132.5" width="224" height="28" rx="3"/>
+          <rect x="720.5" y="132.5" width="36.5" height="28" rx="3"/>
+          <rect x="758" y="132.5" width="49" height="28" rx="3"/>
+        </g>
+        <g font-size="12.5" font-weight="500" fill="var(--ink)">
+          <text x="420" y="151" text-anchor="middle">Drawings</text>
+          <text x="607" y="151" text-anchor="middle">Build</text>
+        </g>
+      </g>
+      <text x="816" y="151" font-size="13.5" font-weight="600" fill="var(--red)">21 Jun</text>
+      <path class="bracket" d="M670.5 178 H807 M807 171 V185" stroke="var(--red)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text class="late-tag" x="738.5" y="198" font-size="13.5" font-weight="700" fill="var(--red)" text-anchor="middle">11 days late</text>
+    </svg>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--plan-soft);border:1px solid var(--plan)"></span>Planned steps: drawings, build, inspection, shipping</span>
+      <span class="key"><span class="swatch" style="background:var(--red-soft);border:1px solid var(--red)"></span>Same steps, starting today because drawings are unsigned</span>
+    </div>
+  </figure>
+</header>
+
+<section class="col">
+  <h2>Let's take one order from the data</h2>
+  <p>Order PO-4471 is for switchgear, the big electrical panels a building's power runs through. The ordering system (the <em class="term">ERP</em>) promises 7 June; the site needs them on 10 June. On paper that is fine, so nobody looks.</p>
+  <blockquote>"Drawings are still waiting on your comments, we start fabrication once approved."</blockquote>
+  <p>That line in the supplier's reply moves delivery to <strong class="late">21 June</strong>: nothing gets built until our own engineers sign the drawings. A check of the ERP alone says all is fine.</p>
+</section>
+
+<section class="col">
+  <h2>Who it is for</h2>
+  <p>An <em class="term">expediter</em> chases suppliers so equipment arrives before construction needs it. The facts they need are split across the ERP, the project schedule and hundreds of supplier emails, and the expediter is the only link between them. When they are overloaded, away or handing over, slips like PO-4471 go unnoticed. NorthStar runs projects across North America, Europe, the Middle East and Asia-Pacific, each with its own formats, languages and rules.</p>
+</section>
+
+<section class="stack">
+  <div class="col">
+    <h2><span class="hl-ai">AI reads the messy parts.</span> <span class="hl-code">Code does the maths.</span> <span class="hl-person">A person decides.</span></h2>
+    <p>Each time new data arrives, whether a supplier email, an ERP change or a schedule update, these five steps run:</p>
+  </div>
+  <div class="flow">
+    <div class="code"><span class="who">Code</span><b>Brings it together</b>Orders, schedule and supplier updates, cleaned into one record per order.</div>
+    <div class="ai"><span class="who">AI</span><b>Makes sense of it</b>Turns messy text into facts: step, blocker, new date and the exact quote.</div>
+    <div class="code"><span class="who">Code</span><b>Checks and recalculates</b>The quote is real; the new delivery date and spare days.</div>
+    <div class="ai"><span class="who">AI, then code</span><b>Drafts</b>Writes the message from the order record. Code checks the facts.</div>
+    <div class="person"><span class="who">The expediter</span><b>Decides</b>Send, edit or dismiss. Nothing sends itself.</div>
+  </div>
+  <div class="col">
+    <p>Every flag shows the supplier's sentence and the calculation in plain words, and the expediter can open exactly what the AI was asked and answered.</p>
+  </div>
+  <div class="col"><p class="lead-in">The result in the mock data, below: the expediter looks at 7 orders instead of 33.</p></div>
+  <div class="triage" role="img" aria-label="33 orders, 7 highlighted as needing the expediter.">
+    <div class="tri-num"><span class="big">7<span class="of"> of 33</span></span><span class="lbl">orders need the expediter today</span></div>
+    <div class="tri-grid" id="tri-grid"></div>
+    <p class="tri-note">From the mock data: 39 emails for 33 orders. Auto-replies and noise skipped at no cost, one unmatched email held for a person, and the other 26 orders still visible in the All orders view.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="col">
+    <h2><span class="hl-person">43 of 44 late orders caught.</span> <span class="hl-muted">The best rule without AI caught 12.</span></h2>
+    <p>I built a ground-truth set of 100 supplier emails and checked every answer myself. The assistant had never seen them before the test. In 44 the order will land late, and half of those never say "late" or "delay".</p>
+  </div>
+  <div class="col"><p class="lead-in">Each row below is one approach. Each square is one of the 44 late orders: filled if caught, red outline if missed.</p></div>
+  <div class="catch" role="img" aria-label="Late orders caught out of 44: ERP date rule 0, keyword rule 12, Claude Haiku 41, Claude Sonnet 43.">
+    <div class="crow"><div class="name">Date rule<small>reads the ERP only</small></div><div class="cells" data-n="0"></div><div class="score">0</div></div>
+    <div class="crow"><div class="name">Keyword rule<small>no AI, 34% false alarms</small></div><div class="cells" data-n="12"></div><div class="score">12</div></div>
+    <div class="crow model"><div class="name">Claude Haiku<small>smallest model</small></div><div class="cells" data-n="41"></div><div class="score">41</div></div>
+    <div class="crow model chosen"><div class="name">Claude Sonnet<small>chosen, $0.004 to read an email</small></div><div class="cells" data-n="43"></div><div class="score">43</div></div>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--code)"></span>Caught by a rule</span>
+      <span class="key"><span class="swatch" style="background:var(--ai)"></span>Caught by a model</span>
+      <span class="key"><span class="swatch" style="box-shadow:inset 0 0 0 1.5px var(--red)"></span>Missed late order</span>
+    </div>
+  </div>
+  <div class="col"><p class="small">Test emails, not NorthStar's inbox, and a small sample; the pilot re-measures on real email. Sonnet picked the right action on 96 of 100 and never escalated an order that was fine; twice it sent an extra polite chaser.</p></div>
+</section>
+
+<section class="stack">
+  <div class="col">
+    <h2>The value is a late order found <span class="hl-person">weeks earlier</span></h2>
+    <p>A week of delay on a critical piece of equipment can leave a crew idle and push the work after it. Time saved reading email is real but smaller.</p>
+  </div>
+  <p class="lead-in">The numbers below are my assumptions, not NorthStar figures. The pilot measures the real ones; try your own in the Design review tab.</p>
+  <div class="math">
+    <div class="assume-row">
+      <span class="chip">4 late orders a year caught early</span>
+      <span class="chip">each catch saves 1 week of delay, worth $50,000</span>
+      <span class="chip">3 expediters</span>
+      <span class="chip">1 hour a day saved each</span>
+      <span class="chip">$75 an hour</span>
+      <span class="chip">40 emails per expediter a day</span>
+      <span class="chip">$15,000 per engineer-month</span>
+    </div>
+    <div class="eq good"><span class="what">Late orders caught early</span><span class="how">4 &times; $50,000</span><span class="res">$200,000</span></div>
+    <div class="eq good"><span class="what">Expediter time freed</span><span class="how">3 &times; 1 h &times; $75 &times; 252 working days</span><span class="res">$56,700</span></div>
+    <div class="eq cost"><span class="what">Cost to run the AI</span><span class="how">3 &times; 40 emails &times; 252 days &times; $0.0043</span><span class="res">$130</span></div>
+    <div class="eq cost"><span class="what">Build, one-off (estimate)</span><span class="how">2 engineers &times; 6 months &times; $15,000, plus part-time IT and security</span><span class="res">$210,000</span></div>
+    <p class="foot">Yearly figures are per project. At these assumptions one project pays back the build in under a year, and each further project adds about $250,000 a year for $130 of AI. The plan below shows what the build covers.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="col">
+    <h2>Risks</h2>
+    <p class="lead-in">The ones that matter most, and what keeps each one small.</p>
+  </div>
+  <div class="risks">
+    <div class="risk"><h3>It misses a late order</h3><p class="r-what">It missed 1 of 44 in testing. That was 100 synthetic emails; at real volume it could be many more.</p><p class="r-guard">Every order stays visible, and nothing is sent without a person, so any draft can be rejected and no mistake is final.</p></div>
+    <div class="risk"><h3>An email tries to trick the AI</h3><p class="r-what">Anyone can write to a supplier address.</p><p class="r-guard">The AI only fills in fixed facts. Code decides the action and a person approves every message.</p></div>
+    <div class="risk"><h3>Privacy</h3><p class="r-what">It reads staff mailboxes.</p><p class="r-guard">A privacy and works-council review is step one of the plan.</p></div>
+    <div class="risk"><h3>It goes down</h3><p class="r-what">The AI provider or the service has an outage.</p><p class="r-guard">Nothing breaks. It only reads and never writes to the ERP, so expediters work from their inbox as they do today.</p></div>
+  </div>
+</section>
+
+<section class="ask">
+  <h2>Production plan: two quarters, a small team and three things</h2>
+  <ol>
+    <li><strong>Data access.</strong> Read-only access to expediter mailboxes and a nightly export of orders and the schedule, from whatever systems the company runs.</li>
+    <li><strong>Security and identity.</strong> Privacy and works-council review, data terms with the AI provider, single sign-on, access by project and region, and data kept in-region where local rules require it.</li>
+    <li><strong>Languages.</strong> Extend the benchmark to each region's main supplier languages, and pass it before that region goes live.</li>
+  </ol>
+  <p class="sub"><strong>Small team:</strong> two engineers, a part-time IT and security partner, and a senior expediter as the owner.</p>
+  <p class="sub">The timeline below: quarter one gets approvals and access in place, quarter two runs the pilot and decides.</p>
+  <figure class="sched" aria-label="Two-quarter plan: quarter one for security review, data access, sign-on and the language test set; quarter two for a two-week shadow run, six live weeks, a decision in week 20, then a second region if it goes ahead.">
+    <svg class="sv-narrow" viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>Two-quarter plan</title>
+      <line x1="180.0" y1="8" x2="180.0" y2="292" stroke="var(--panel-line)"/>
+      <g font-size="11.5" font-weight="600" fill="var(--panel-ink-2)">
+        <text x="12" y="18">Quarter 1</text><text x="186.0" y="18">Quarter 2</text>
+      </g>
+      <text x="12" y="46" font-size="12.5" fill="var(--panel-ink)">Security and privacy review</text>
+      <rect x="12.0" y="52" width="101.4" height="14" rx="2" fill="var(--panel-bar)"/>
+      <text x="12" y="90" font-size="12.5" fill="var(--panel-ink)">Mailbox and ERP access</text>
+      <rect x="12.0" y="96" width="127.2" height="14" rx="2" fill="var(--panel-bar)"/>
+      <text x="12" y="134" font-size="12.5" fill="var(--panel-ink)">Sign-on and permissions</text>
+      <rect x="50.8" y="140" width="114.3" height="14" rx="2" fill="var(--panel-bar)"/>
+      <text x="12" y="178" font-size="12.5" fill="var(--panel-ink)">Language test set</text>
+      <rect x="76.6" y="184" width="88.4" height="14" rx="2" fill="var(--panel-bar)"/>
+      <text x="12" y="222" font-size="12.5" fill="var(--panel-ink)">Pilot on one project</text>
+      <rect x="168.0" y="228.5" width="22.8" height="13" rx="2" fill="none" stroke="var(--panel-accent)" stroke-dasharray="3 2"/>
+      <rect x="192.9" y="228" width="75.5" height="14" rx="2" fill="var(--panel-accent)"/>
+      <line x1="270.4" y1="212" x2="270.4" y2="243" stroke="var(--panel-ink)" stroke-width="2"/>
+      <text x="276.4" y="222" font-size="11.5" font-weight="600" fill="var(--panel-ink)">Go, fix or stop</text>
+      <text x="167.0" y="259" font-size="11" fill="var(--panel-ink-2)">Shadow, then live with approval</text>
+      <text x="12" y="278" font-size="12.5" fill="var(--panel-ink)">Second region, if it goes ahead</text>
+      <rect x="284.3" y="284.5" width="61.6" height="13" rx="2" fill="var(--panel-bar)" fill-opacity=".35" stroke="var(--panel-bar)" stroke-dasharray="3 2"/>
+      <line x1="12" y1="292" x2="348" y2="292" stroke="var(--panel-line)"/>
+      <g font-size="11" fill="var(--panel-ink-2)">
+        <text x="12" y="310">Week 1</text><text x="167.0" y="310" text-anchor="middle">13</text><text x="270.4" y="310" text-anchor="middle">20</text><text x="348" y="310" text-anchor="end">26</text>
+      </g>
+    </svg>
+    <svg class="sv-wide" viewBox="0 0 960 292" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>Two-quarter plan</title>
+      <!-- scale: x = 270 + 25 * (week - 1), weeks 1..26 -->
+      <rect x="595" y="8" width="325" height="252" fill="var(--panel-ink)" opacity=".04"/>
+      <g font-size="13" font-weight="600" fill="var(--panel-ink-2)">
+        <text x="278" y="26">Quarter 1</text>
+        <text x="603" y="26">Quarter 2</text>
+      </g>
+      <g stroke="var(--panel-line)">
+        <line x1="270" y1="8" x2="270" y2="260"/>
+        <line x1="595" y1="8" x2="595" y2="260"/>
+        <line x1="920" y1="8" x2="920" y2="260"/>
+      </g>
+      <g font-size="14" fill="var(--panel-ink)">
+        <text x="0" y="59">Security and privacy review</text>
+        <text x="0" y="95">Mailbox and ERP access</text>
+        <text x="0" y="131">Sign-on and permissions</text>
+        <text x="0" y="167">Language test set</text>
+        <text x="0" y="203">Pilot on one project</text>
+        <text x="0" y="239">Second region, if it goes ahead</text>
+      </g>
+      <g fill="var(--panel-bar)">
+        <rect x="271" y="44" width="198" height="22" rx="3"/>
+        <rect x="271" y="80" width="248" height="22" rx="3"/>
+        <rect x="346" y="116" width="223" height="22" rx="3"/>
+        <rect x="396" y="152" width="173" height="22" rx="3"/>
+      </g>
+      <rect x="571.5" y="188.5" width="47" height="21" rx="3" fill="none" stroke="var(--panel-accent)" stroke-dasharray="3 3"/>
+      <rect x="621" y="188" width="148" height="22" rx="3" fill="var(--panel-accent)"/>
+      <g font-size="12" font-weight="600">
+        <text x="595" y="222" text-anchor="middle" fill="var(--panel-accent)" font-weight="500">Shadow</text>
+        <text x="695" y="203" text-anchor="middle" fill="var(--panel)">Live with approval</text>
+      </g>
+      <line x1="770" y1="180" x2="770" y2="218" stroke="var(--panel-ink)" stroke-width="2"/>
+      <path d="M770 191 l8 8 l-8 8 l-8 -8 z" fill="var(--panel-ink)"/>
+      <text x="784" y="203" font-size="13" font-weight="600" fill="var(--panel-ink)">Go, fix or stop</text>
+      <rect x="796.5" y="224.5" width="122" height="21" rx="3" fill="var(--panel-bar)" fill-opacity=".35" stroke="var(--panel-bar)" stroke-dasharray="3 3"/>
+      <g font-size="12" fill="var(--panel-ink-2)">
+        <text x="270" y="282">Week 1</text>
+        <text x="570" y="282" text-anchor="middle">13</text>
+        <text x="770" y="282" text-anchor="middle">20</text>
+        <text x="920" y="282" text-anchor="end">26</text>
+      </g>
+      <g stroke="var(--panel-line)">
+        <line x1="570" y1="260" x2="570" y2="266"/><line x1="770" y1="260" x2="770" y2="266"/><line x1="270" y1="260" x2="920" y2="260"/>
+      </g>
+    </svg>
+  </figure>
+  <p class="sub">The prototype, test set and stop rules already exist. Quarter one is mostly approvals and access, which take longer than the code.</p>
+</section>
+
+<button class="tabnext" data-t="stop">Next: stop rules</button>
+</div>
+<div class="tab" id="t-stop" role="tabpanel" aria-labelledby="b-stop" hidden>
+
+
+<section class="stack">
+  <div class="col">
+    <h2>When we would <span class="hl-red">stop</span></h2>
+    <p>If any one of these is hit by week 20, we stop or redesign. Two come straight from the app; late orders caught comes from the weekly spot check. Nobody fills in a form. We also report time saved, but it is too noisy to decide on.</p>
+  </div>
+  <div class="kill">
+    <div class="krow"><div class="thr">Below 85%<small>all 6 live weeks pooled</small></div><div><h3>Late orders caught</h3><p>A second person checks a sample of emails each week. The assistant must catch at least 85 of every 100 late orders, the same bar as our release tests.</p></div></div>
+    <div class="krow"><div class="thr">Above 25%<small>4 of the 6 live weeks</small></div><div><h3>False alarms</h3><p>Flags the expediter dismisses as "not actually late". Too many and people stop trusting it.</p></div></div>
+    <div class="krow"><div class="thr">Below 50%<small>4 of the 6 live weeks</small></div><div><h3>Drafts accepted</h3><p>Drafts sent as written or with small edits. Below half, it makes work instead of saving it.</p></div></div>
+  </div>
+
+  <div class="col"><h3 class="assume-h">The three assumptions it rests on</h3><p class="lead-in">Risks are things the tool might get wrong, and we guard against them. Assumptions are things about NorthStar's world we believe but have not checked yet. If one is false, the case gets weaker however well the tool works, so the pilot checks each one.</p></div>
+  <div class="assume">
+    <div><h3>Suppliers put a date, a time window or a blocker in their emails.</h3>
+      <dl><dt>Why it matters</dt><dd>The assistant can only find what the email says.</dd><dt>How to check</dt><dd>Sample 200 real emails in the shadow weeks and count how many carry usable status.</dd><dt>If it's false</dt><dd>It becomes a "please confirm your date" chaser. Still useful, much smaller value.</dd></dl></div>
+    <div><h3>The dates in our own system are right.</h3>
+      <dl><dt>Why it matters</dt><dd>If the ERP says 10 June but the site really needs it on 1 July, the alarm is false.</dd><dt>How to check</dt><dd>For the pilot project, compare the ERP dates with the planner's schedule.</dd><dt>If it's false</dt><dd>Take the dates from the planner's schedule instead, or fix the data first.</dd></dl></div>
+    <div><h3>Expediters will really review the drafts.</h3>
+      <dl><dt>Why it matters</dt><dd>Approving without reading lets mistakes out. Ignoring drafts gives no value.</dd><dt>How to check</dt><dd>Drafts accepted and dismiss reasons on the app's health page, plus the weekly spot check.</dd><dt>If it's false</dt><dd>Redesign the routine with them, for example a fixed 10-minute morning review, or stop.</dd></dl></div>
+  </div>
+</section>
+
+<button class="tabnext" data-t="review">Next: design review</button>
+</div>
+<div class="tab" id="t-review" role="tabpanel" aria-labelledby="b-review" hidden>
+<section class="eng">
+  <div class="col">
+    <h2>For the design review</h2>
+    <p>The decisions behind the prototype, how I measured it, and what changes for production.</p>
+  </div>
+
+  <div class="decisions">
+    <div class="dec"><h3>AI reads text. Code does every date and every decision.</h3><dl>
+      <dt>Considered</dt><dd>Letting the model reason about dates and choose the action end to end.</dd>
+      <dt>Why</dt><dd>Dates and spare days must be exact, testable and explainable to a project manager. Code gives the same answer every time and writes out its working. The model does the one thing code can't: read messy human text and make sense of it.</dd>
+      <dt>Would change if</dt><dd>The routing thresholds may move into per-region settings. The arithmetic stays in code.</dd></dl></div>
+    <div class="dec"><h3>A person approves every message</h3><dl>
+      <dt>Considered</dt><dd>Sending routine chasers automatically.</dd>
+      <dt>Why</dt><dd>People who did not ask for a tool need control first. A wrong email to a supplier costs a relationship. Even on clean synthetic data the best model made 4 mistakes in 100; real email is messier, so a person stays in the loop.</dd>
+      <dt>Would change if</dt><dd>One kind of chaser is approved unchanged about 95% of the time for a few months. Then that kind could send itself.</dd></dl></div>
+    <div class="dec"><h3>Claude Sonnet as the default model</h3><dl>
+      <dt>Considered</dt><dd>Haiku (about 13 times cheaper, 41 of 44), Opus and Fable (no better, 2.5 to 6 times the cost).</dd>
+      <dt>Why</dt><dd>I pick models by one rule, in this order: catch the most late orders, then raise the fewest false alarms, then get the most actions right, and only then save money. Sonnet caught 43, Haiku 41. On 44 cases that gap could be luck, so it is a judgment call. Sonnet costs about $10 a month more per project; one missed late order costs far more.</dd>
+      <dt>Would change if</dt><dd>Haiku matches Sonnet on the real pilot emails. Then Haiku, or Haiku first with Sonnet on vague emails.</dd></dl></div>
+    <div class="dec"><h3>A held-out test set with human-reviewed answers</h3><dl>
+      <dt>Considered</dt><dd>Testing on the emails I wrote the prompts against.</dd>
+      <dt>Why</dt><dd>I first tuned the prompt on the same emails I tested with, so it overfit: it learned their exact phrases and every model scored 100%. When I noticed, I retired that set, marked the 100% as inflated, and built a new set of 100 emails. A separate agent drafted them from written bucket definitions and routing rules, without my code or prompts. I reviewed every email and every label myself, a script recomputes each label independently, and a test fails if any prompt shares wording with them.</dd>
+      <dt>Would change if</dt><dd>Labelled emails from the pilot exist. They replace the synthetic set, so one author's style stops being a risk.</dd></dl></div>
+    <div class="dec"><h3>Vague dates become a range, never a guess</h3><dl>
+      <dt>Considered</dt><dd>Picking a midpoint for "end of Q2".</dd>
+      <dt>Why</dt><dd>Invented precision is how trust breaks. If even the earliest date in the range is too late, escalate. Otherwise ask the supplier for a firm date and show spare days as "?".</dd>
+      <dt>Would change if</dt><dd>Supplier history shows how each supplier's vague phrases usually turn out.</dd></dl></div>
+    <div class="dec"><h3>Buy the models and hosting, build the engine</h3><dl>
+      <dt>Considered</dt><dd>A supplier portal or a procurement-suite add-on.</dd>
+      <dt>Why</dt><dd>Portals need every supplier to log in and update status; in practice suppliers email. Models, hosting and storage are commodities. The schedule logic is NorthStar's own and small, so it is built and tested in code.</dd>
+      <dt>Would change if</dt><dd>NorthStar already runs a portal most suppliers really use. Vercel is only for this demo. The real system runs in the company's own cloud, next to its email and ERP, under its own security rules.</dd></dl></div>
+    <div class="dec"><h3>Run on every new email, not once a day</h3><dl>
+      <dt>Considered</dt><dd>One nightly batch over all emails.</dd>
+      <dt>Why</dt><dd>Each email or ERP change is its own small job, so it can run the moment data arrives and the expediter sees a flag within minutes. The prototype runs the same engine as a batch on demand (the "Run checks" button), which made the demo and tests repeatable.</dd>
+      <dt>Would change if</dt><dd>Volume or cost made per-email runs wasteful. Then a short batch every hour gives almost the same result.</dd></dl></div>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>How it fits together</h3>
+<figure class="pipe" aria-label="Pipeline: sources come in; code ingests and cleans them into one record per order; AI turns unstructured text into facts; code tools check the quote, do the schedule maths and pick the action; AI drafts from the record; a person decides.">
+      <div class="legend"><span class="who ai">AI reads and drafts</span><span class="who">Code checks, calculates, decides</span><span class="who person">A person approves</span></div>
+      <ol class="line">
+        <li class="node input"><span class="n">1</span><div><b>Sources come in</b><span class="d">ERP orders, project schedule, supplier emails. Later: inspection reports, shipping notices.</span></div></li>
+        <li class="node code"><span class="n">2</span><div><b>Ingest and clean</b><span class="d">4 regions, mixed formats, duplicates. One clean record per order, plus a cleaning report.</span></div></li>
+        <li class="node ai"><span class="n">3</span><div><b>AI makes sense of text</b><span class="d">Unstructured updates into fixed facts and the exact quote.</span></div></li>
+        <li class="node code"><span class="n">4</span><div><b>Code tools run</b><span class="d">Quote check, schedule maths, action rules. Same answer every time.</span></div></li>
+        <li class="node ai"><span class="n">5</span><div><b>AI drafts from the record</b><span class="d">Uses the order record only. A code check confirms the facts made it in.</span></div></li>
+        <li class="node person"><span class="n">6</span><div><b>Person decides</b><span class="d">Send, edit or dismiss with a reason. Every step is logged.</span></div></li>
+      </ol>
+      <p class="pipe-note">Today the code tools run in a fixed order. Letting an agent choose its own tools is a later step, once the evals cover it.</p>
+    </figure>
+    <p class="small">Prototype: Python and FastAPI, pages rendered on the server, Claude through the API, Vercel hosting in Frankfurt (for the demo only), Upstash Redis for the shared action log. Saved AI answers let the tests and the demo run without an API key.</p>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>How I know it works, and how it stays in control</h3>
+    <div class="ctrl">
+      <div class="c"><h4>Evals</h4><p>A held-out ground-truth set: 100 emails across six kinds, every answer checked by me. A release gate in CI blocks any change that catches fewer than 85% of late orders, verifies fewer than 95% of quotes, or raises more than 15% false alarms.</p></div>
+      <div class="c"><h4>Benchmarks</h4><p>Two rules without AI and four Claude models, run on the same set and compared on late orders caught, false alarms, right action, cost and time. Results in the table below.</p></div>
+      <div class="c"><h4>Tracing</h4><p>Every AI call is recorded with standard OpenTelemetry names: model, tokens, time, cost, and the exact input and output. Errors are logged without email text. Nothing is exported yet; it plugs into the company's monitoring.</p></div>
+      <div class="c"><h4>Human approval</h4><p>Nothing is sent without a person. Approve, edit, or dismiss with a reason. The reasons feed the false-alarm stop rule.</p></div>
+      <div class="c"><h4>Clicks</h4><p>Anonymous product events per screen and action show what people really use and where they hesitate.</p></div>
+      <div class="c"><h4>Audit trail</h4><p>Every flag, decision and reopen is logged per order and never overwritten, so anyone can see who decided what and why.</p></div>
+    </div>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>Results on the held-out test set</h3>
+    <div class="col"><p>100 emails across six kinds: on track (22), openly late (16), late but hidden (22), late but absorbed by spare days (16), vague date (14), and auto-replies or noise (10). 44 of them put the order at risk. Writers came from many countries, and the noise was in six languages.</p></div>
+    <div class="tbl"><table class="results">
+      <thead><tr><th>Approach</th><th>Right action</th><th>Late caught</th><th>False alarms</th><th>Per email</th><th>Median time</th></tr></thead>
+      <tbody>
+        <tr><td>Date rule, no AI</td><td>43%</td><td>0 of 44</td><td>0%</td><td>$0</td><td>instant</td></tr>
+        <tr><td>Keyword rule, no AI</td><td>46%</td><td>12 of 44</td><td>34%</td><td>$0</td><td>instant</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td>90%</td><td>41 of 44</td><td>0%</td><td>$0.0003</td><td>3.1 s</td></tr>
+        <tr class="pick"><td>Claude Sonnet 5.5</td><td>96%</td><td>43 of 44</td><td>0%</td><td>$0.0043</td><td>2.4 s</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>95%</td><td>42 of 44</td><td>0%</td><td>$0.0108</td><td>4.3 s</td></tr>
+        <tr><td>Claude Fable 5.2</td><td>96%</td><td>43 of 44</td><td>0%</td><td>$0.0256</td><td>5.0 s</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Running all four models on the full set cost $4.11. Here a false alarm means escalating an order that was fine; the pilot's stop rule counts any flag the expediter dismisses as not actually late. With 100 emails the error bars are wide, and the app shows 95% ranges. A gate in CI blocks any change that drops late orders caught below 85%, verified quotes below 95%, or raises false alarms above 15%. The pilot's stop rule uses the same 85% bar on real email.</p>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>The four mistakes Sonnet made</h3>
+    <div class="tbl"><table class="mistakes">
+      <thead><tr><th>Email</th><th>Kind</th><th>Should</th><th>Did</th><th>What limits the damage</th></tr></thead>
+      <tbody>
+        <tr><td>EM-V090</td><td>Vague date</td><td>Escalate</td><td class="late">Chase supplier</td><td>The 1 missed late order: it asked the supplier for a firm date instead of escalating. The order still reached the expediter, with spare days shown as "?".</td></tr>
+        <tr><td>EM-V026</td><td>Vague date</td><td>Chase supplier</td><td>Do nothing</td><td>A vague reply let through on an order that was not late. Code already turns vague dates into a chase, but the AI did not mark this date as vague. Next fix: a code check for vague wording that does not depend on the AI's label.</td></tr>
+        <tr><td>EM-V027</td><td>Absorbed by buffer</td><td>Do nothing</td><td>Chase supplier</td><td>Over-cautious. One polite email, which the expediter can dismiss.</td></tr>
+        <tr><td>EM-V089</td><td>Absorbed by buffer</td><td>Do nothing</td><td>Chase supplier</td><td>Same as above.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>Team</h3>
+    <div class="col"><p>Estimate, to confirm: two engineers, a part-time IT and security partner, and one senior expediter as the product owner. A project manager on the pilot project sponsors it. The senior expediter owns it after the pilot, with alerts on failed runs in the company's monitoring.</p></div>
+  </div>
+
+  <div class="stack" style="gap:18px">
+    <h3>Try your own numbers</h3>
+    <div class="col"><p class="small">None of these are NorthStar figures. Running cost assumes $0.004 to read each email, 40 emails per expediter per day and 21 working days a month; drafts add a little, only for flagged orders.</p></div>
+  <div class="calc">
+    <div class="inputs">
+      <label for="r-slips"><span>Late orders caught early, per project per year <b id="v-slips">4</b></span><input id="r-slips" type="range" min="0" max="12" step="1" value="4"></label>
+      <label for="r-week"><span>Cost of one week of delay avoided <b id="v-week">$50,000</b></span><input id="r-week" type="range" min="0" max="250000" step="5000" value="50000"></label>
+      <label for="r-exp"><span>Expediters on the project <b id="v-exp">3</b></span><input id="r-exp" type="range" min="1" max="15" step="1" value="3"></label>
+    </div>
+    <div class="outs">
+      <div class="out"><span class="v" id="o-slip">$200,000</span><span class="l">a year from late orders caught early</span></div>
+      <div class="out"><span class="v" id="o-time">$56,700</span><span class="l">a year of expediter time freed, at 1 hour a day each and $75 an hour</span></div>
+      <div class="out cost"><span class="v" id="o-run">$130</span><span class="l">a year to run the AI: $0.004 to read each email, 40 emails per expediter per day, 21 working days a month. Drafts add a little, only for flagged orders.</span></div>
+      <p class="small">The real cost is the build and the data access, set out in the production plan in tab 1.</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="col">
+    <h3>With more time</h3>
+    <ul class="list">
+      <li>Real mailbox and ERP connectors.</li>
+      <li>Sender checks: only read emails that really come from the supplier on the order, and drop spam before any AI sees it.</li>
+      <li>Supplier history: how late each supplier usually runs, and what their vague phrases usually mean.</li>
+      <li>Monitoring export and alerts.</li>
+      <li>A test set in other languages.</li>
+      <li>Learning from edits: every edited draft becomes a new test case.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<footer>NorthStar is the fictional company from the case brief. All orders and emails are mocked; the model results come from a full run on the held-out test set.</footer>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.cells').forEach(function (el) {
+    var n = +el.dataset.n, html = '';
+    for (var i = 0; i < 44; i++) html += i < n ? '<i></i>' : '<i class="miss"></i>';
+    el.innerHTML = html;
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var ids = ['slips', 'week', 'exp'];
+  function update() {
+    var slips = +$('r-slips').value, week = +$('r-week').value, exp = +$('r-exp').value,
+        hrs = 1, rate = 75;
+    $('v-slips').textContent = slips;
+    $('v-week').textContent = usd(week);
+    $('v-exp').textContent = exp;
+    $('o-slip').textContent = usd(slips * week);
+    $('o-time').textContent = usd(exp * hrs * rate * 21 * 12);
+    $('o-run').textContent = usd(exp * 40 * 21 * 12 * 0.0043);
+  }
+  ids.forEach(function (k) { $('r-' + k).addEventListener('input', update); });
+  update();
+})();
+</script>
+
+<script>
+(function () {
+  var names = ['pitch', 'stop', 'review'];
+  function show(t, scroll) {
+    if (names.indexOf(t) < 0) t = 'pitch';
+    names.forEach(function (n) {
+      document.getElementById('t-' + n).hidden = n !== t;
+      document.getElementById('b-' + n).setAttribute('aria-selected', n === t ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', '#' + t); } catch (e) {}
+    if (scroll) window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-t]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.t, true); });
+  });
+  show((location.hash || '').slice(1), false);
+})();
+</script>
+<script>
+(function () { var g = document.getElementById('tri-grid'); if (!g) return; var h = ''; for (var i = 0; i < 33; i++) h += i < 7 ? '<i class="on"></i>' : '<i></i>'; g.innerHTML = h; })();
+</script>

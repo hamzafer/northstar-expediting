@@ -1,5 +1,8 @@
 # AGENTS.md
 
+> **Mantra:** I would rather do less than not understand what's going on and present it.
+> Keep everything simple enough to explain out loud, like a flow. Cut anything complex that needs explaining.
+
 NorthStar Infrastructure Group (`PRO · Procurement`): Procurement Expediting Agent.
 Case brief: [BRIEF.md](BRIEF.md). Spec: [SPEC.md](SPEC.md).
 

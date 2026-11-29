@@ -1,4 +1,4 @@
-"""Activity: the overnight run, step by step."""
+"""Activity: each run of checks, step by step."""
 
 from dataclasses import dataclass, field
 from datetime import date
@@ -125,10 +125,12 @@ def activity(view: DemoView, snapshot: Snapshot, selected: str | None) -> Activi
         )
         for s in view.activity
     ]
-    when = "overnight, 14 to 15 May" if view.round_number == 1 else "on the replies, 16 May"
+    when = (
+        "in this demo's run, 14 to 15 May" if view.round_number == 1 else "on the replies, 16 May"
+    )
     subtitle = (
         f"What the agent did {when}. Every order rechecked, every new email read. "
-        "Times are the nightly schedule; this demo replays recorded model answers."
+        "This demo replays recorded model answers."
     )
     report = snapshot.cleaning_report
     fixes = [

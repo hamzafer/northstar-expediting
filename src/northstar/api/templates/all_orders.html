@@ -2,7 +2,7 @@
 {% block main %}
 <div>
   <h1>All orders</h1>
-  <p class="muted lede">Every open order on this project, rechecked last night. Sorted by spare days, least first.</p>
+  <p class="muted lede">Every open order on this project, rechecked on each new email. Sorted by spare days, least first.</p>
 </div>
 <form method="get" action="/all-orders" class="filters" id="filters"
       hx-get="/all-orders" hx-trigger="input changed delay:150ms from:#f-search, change from:select" hx-target="#orders-table" hx-select="#orders-table" hx-swap="outerHTML" hx-push-url="true">
