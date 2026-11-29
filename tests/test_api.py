@@ -165,3 +165,9 @@ def test_read_step_counts_only_the_replies_in_the_reply_round(tmp_path: Path) ->
     page = client.get("/activity?step=read").text
     assert "8 read" in page
     assert "Read 8 emails. 8 of 8 quotes were found word for word." in page
+    # A decision after the run must not change what the run read.
+    assert client.post("/api/orders/PO-4502/decide", json={"decision": "approved_as_is"}).is_success
+    assert (
+        "Read 8 emails. 8 of 8 quotes were found word for word."
+        in client.get("/activity?step=read").text
+    )
