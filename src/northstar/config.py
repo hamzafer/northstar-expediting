@@ -46,6 +46,10 @@ class RegionConfig(BaseModel):
     chase_quiet_days: int = Field(gt=0)
 
 
+class UnknownModelPricingError(ValueError):
+    """Raised when a model has no price in config; a run must stop rather than guess cost."""
+
+
 class ModelPricing(BaseModel):
     input: float = Field(ge=0.0)
     output: float = Field(ge=0.0)
@@ -69,7 +73,9 @@ class LLMConfig(BaseModel):
     ) -> float:
         pricing = self.pricing_per_1m_tokens.get(model)
         if pricing is None:
-            raise ValueError(f"Unknown model pricing: {model!r}; add it to config/project.json")
+            raise UnknownModelPricingError(
+                f"Unknown model pricing: {model!r}; add it to config/project.json"
+            )
         effective_input = (
             input_tokens + 0.1 * cache_read_input_tokens + 1.25 * cache_creation_input_tokens
         )

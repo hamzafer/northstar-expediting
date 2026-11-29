@@ -1,23 +1,23 @@
 {
-  "run_id": "20261129-102226",
-  "created_at": "2026-11-29T10:22:26.270363+00:00",
+  "run_id": "20261129-162610",
+  "created_at": "2026-11-29T16:26:10.523600+00:00",
   "eval_dir": "/Users/hamza/developer/career/take-homes/aecom/data/eval",
   "default_model": "claude-sonnet-5-5",
   "gate_passed": true,
   "gate_failures": [],
   "rules_baseline": {
     "model": "rules_baseline",
-    "total_emails": 60,
+    "total_emails": 100,
     "ooo_skipped": 0,
     "llm_calls_made": 0,
     "truncated_calls": 0,
     "parse_errors": 0,
     "quote_failures": 0,
-    "action_accuracy": 0.4667,
-    "critical_slip_recall": 0.4167,
-    "critical_slips_missed": 14,
-    "critical_slips_total": 24,
-    "false_alarm_rate": 0.25,
+    "action_accuracy": 0.43,
+    "critical_slip_recall": 0.0,
+    "critical_slips_missed": 44,
+    "critical_slips_total": 44,
+    "false_alarm_rate": 0.0,
     "quote_match_rate": 1.0,
     "p50_latency_ms": 0.0,
     "p95_latency_ms": 0.0,
@@ -32,46 +32,64 @@
     "cost_per_po_usd": 0.0,
     "by_bucket": [
       {
+        "bucket": "late_with_float",
+        "total": 16,
+        "correct": 11,
+        "accuracy": 0.6875
+      },
+      {
         "bucket": "on_track",
-        "total": 14,
-        "correct": 14,
+        "total": 22,
+        "correct": 22,
         "accuracy": 1.0
       },
       {
         "bucket": "openly_late",
-        "total": 10,
-        "correct": 10,
-        "accuracy": 1.0
+        "total": 16,
+        "correct": 0,
+        "accuracy": 0.0
       },
       {
         "bucket": "hidden_step_slip",
-        "total": 14,
-        "correct": 0,
-        "accuracy": 0.0
-      },
-      {
-        "bucket": "late_with_float",
-        "total": 10,
-        "correct": 0,
-        "accuracy": 0.0
-      },
-      {
-        "bucket": "vague_date",
-        "total": 8,
+        "total": 22,
         "correct": 0,
         "accuracy": 0.0
       },
       {
         "bucket": "ooo_noise",
-        "total": 4,
-        "correct": 4,
+        "total": 10,
+        "correct": 10,
         "accuracy": 1.0
+      },
+      {
+        "bucket": "vague_date",
+        "total": 14,
+        "correct": 0,
+        "accuracy": 0.0
       }
     ],
     "failure_cases": [
       {
-        "email_id": "EM-E025",
-        "po_id": "PO-8025",
+        "email_id": "EM-V006",
+        "po_id": "PO-7095",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V008",
+        "po_id": "PO-7017",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V010",
+        "po_id": "PO-7087",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -79,8 +97,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E026",
-        "po_id": "PO-8026",
+        "email_id": "EM-V012",
+        "po_id": "PO-7032",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -88,8 +106,35 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E027",
-        "po_id": "PO-8027",
+        "email_id": "EM-V013",
+        "po_id": "PO-7056",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V015",
+        "po_id": "PO-7099",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V016",
+        "po_id": "PO-7015",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V017",
+        "po_id": "PO-7021",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -97,8 +142,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E028",
-        "po_id": "PO-8028",
+        "email_id": "EM-V018",
+        "po_id": "PO-7055",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V019",
+        "po_id": "PO-7072",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -106,8 +160,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E029",
-        "po_id": "PO-8029",
+        "email_id": "EM-V024",
+        "po_id": "PO-7004",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -115,8 +169,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E030",
-        "po_id": "PO-8030",
+        "email_id": "EM-V026",
+        "po_id": "PO-7008",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V028",
+        "po_id": "PO-7030",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -124,134 +187,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E031",
-        "po_id": "PO-8031",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E032",
-        "po_id": "PO-8032",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E033",
-        "po_id": "PO-8033",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E034",
-        "po_id": "PO-8034",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E035",
-        "po_id": "PO-8035",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E036",
-        "po_id": "PO-8036",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E037",
-        "po_id": "PO-8037",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E038",
-        "po_id": "PO-8038",
-        "bucket": "hidden_step_slip",
-        "expected_action": "escalate",
-        "actual_action": "do_nothing",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E039",
-        "po_id": "PO-8039",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E040",
-        "po_id": "PO-8040",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E041",
-        "po_id": "PO-8041",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E042",
-        "po_id": "PO-8042",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E043",
-        "po_id": "PO-8043",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E044",
-        "po_id": "PO-8044",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E045",
-        "po_id": "PO-8045",
+        "email_id": "EM-V030",
+        "po_id": "PO-7036",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
         "actual_action": "do_nothing",
@@ -259,8 +196,107 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E046",
-        "po_id": "PO-8046",
+        "email_id": "EM-V031",
+        "po_id": "PO-7039",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V032",
+        "po_id": "PO-7054",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V033",
+        "po_id": "PO-7059",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V034",
+        "po_id": "PO-7066",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V038",
+        "po_id": "PO-7089",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V039",
+        "po_id": "PO-7090",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V041",
+        "po_id": "PO-7012",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V043",
+        "po_id": "PO-7024",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V046",
+        "po_id": "PO-7033",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V048",
+        "po_id": "PO-7043",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V050",
+        "po_id": "PO-7052",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V051",
+        "po_id": "PO-7053",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
         "actual_action": "do_nothing",
@@ -268,8 +304,107 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E047",
-        "po_id": "PO-8047",
+        "email_id": "EM-V052",
+        "po_id": "PO-7057",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V053",
+        "po_id": "PO-7058",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V054",
+        "po_id": "PO-7064",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V055",
+        "po_id": "PO-7065",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V056",
+        "po_id": "PO-7068",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V057",
+        "po_id": "PO-7073",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V061",
+        "po_id": "PO-7086",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V062",
+        "po_id": "PO-7092",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V063",
+        "po_id": "PO-7009",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V066",
+        "po_id": "PO-7028",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V067",
+        "po_id": "PO-7037",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V068",
+        "po_id": "PO-7044",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
         "actual_action": "do_nothing",
@@ -277,8 +412,62 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E048",
-        "po_id": "PO-8048",
+        "email_id": "EM-V070",
+        "po_id": "PO-7049",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V072",
+        "po_id": "PO-7061",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V074",
+        "po_id": "PO-7063",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V075",
+        "po_id": "PO-7067",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V076",
+        "po_id": "PO-7070",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V077",
+        "po_id": "PO-7071",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V078",
+        "po_id": "PO-7076",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
         "actual_action": "do_nothing",
@@ -286,8 +475,26 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E049",
-        "po_id": "PO-8049",
+        "email_id": "EM-V081",
+        "po_id": "PO-7088",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V083",
+        "po_id": "PO-7093",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V084",
+        "po_id": "PO-7005",
         "bucket": "vague_date",
         "expected_action": "chase_vendor",
         "actual_action": "do_nothing",
@@ -295,83 +502,112 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E050",
-        "po_id": "PO-8050",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V085",
+        "po_id": "PO-7011",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E051",
-        "po_id": "PO-8051",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V086",
+        "po_id": "PO-7014",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E052",
-        "po_id": "PO-8052",
+        "email_id": "EM-V090",
+        "po_id": "PO-7031",
         "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E053",
-        "po_id": "PO-8053",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V091",
+        "po_id": "PO-7035",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E054",
-        "po_id": "PO-8054",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V092",
+        "po_id": "PO-7040",
+        "bucket": "late_with_float",
+        "expected_action": "nudge_internal",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E055",
-        "po_id": "PO-8055",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V093",
+        "po_id": "PO-7041",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E056",
-        "po_id": "PO-8056",
-        "bucket": "vague_date",
-        "expected_action": "chase_vendor",
+        "email_id": "EM-V095",
+        "po_id": "PO-7046",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V097",
+        "po_id": "PO-7060",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V099",
+        "po_id": "PO-7081",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
         "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       }
-    ]
+    ],
+    "critical_slip_recall_ci95": [
+      0.0,
+      0.0803
+    ],
+    "false_alarm_rate_ci95": [
+      0.0,
+      0.0918
+    ],
+    "false_alarms": 0,
+    "false_alarm_pool": 38,
+    "draft_failures": 0
   },
   "rules_baseline_regex": {
     "model": "rules_baseline_regex",
-    "total_emails": 60,
+    "total_emails": 100,
     "ooo_skipped": 0,
     "llm_calls_made": 0,
     "truncated_calls": 0,
     "parse_errors": 0,
     "quote_failures": 0,
-    "action_accuracy": 0.5833,
-    "critical_slip_recall": 0.7917,
-    "critical_slips_missed": 5,
-    "critical_slips_total": 24,
-    "false_alarm_rate": 0.8333,
+    "action_accuracy": 0.46,
+    "critical_slip_recall": 0.2727,
+    "critical_slips_missed": 32,
+    "critical_slips_total": 44,
+    "false_alarm_rate": 0.3421,
     "quote_match_rate": 1.0,
     "p50_latency_ms": 0.0,
     "p95_latency_ms": 0.0,
@@ -386,46 +622,55 @@
     "cost_per_po_usd": 0.0,
     "by_bucket": [
       {
+        "bucket": "late_with_float",
+        "total": 16,
+        "correct": 7,
+        "accuracy": 0.4375
+      },
+      {
         "bucket": "on_track",
-        "total": 14,
-        "correct": 4,
-        "accuracy": 0.2857
+        "total": 22,
+        "correct": 13,
+        "accuracy": 0.5909
       },
       {
         "bucket": "openly_late",
+        "total": 16,
+        "correct": 9,
+        "accuracy": 0.5625
+      },
+      {
+        "bucket": "hidden_step_slip",
+        "total": 22,
+        "correct": 2,
+        "accuracy": 0.0909
+      },
+      {
+        "bucket": "ooo_noise",
         "total": 10,
         "correct": 10,
         "accuracy": 1.0
       },
       {
-        "bucket": "hidden_step_slip",
-        "total": 14,
-        "correct": 9,
-        "accuracy": 0.6429
-      },
-      {
-        "bucket": "late_with_float",
-        "total": 10,
-        "correct": 0,
-        "accuracy": 0.0
-      },
-      {
         "bucket": "vague_date",
-        "total": 8,
-        "correct": 8,
-        "accuracy": 1.0
-      },
-      {
-        "bucket": "ooo_noise",
-        "total": 4,
-        "correct": 4,
-        "accuracy": 1.0
+        "total": 14,
+        "correct": 5,
+        "accuracy": 0.3571
       }
     ],
     "failure_cases": [
       {
-        "email_id": "EM-E001",
-        "po_id": "PO-8001",
+        "email_id": "EM-V002",
+        "po_id": "PO-7019",
+        "bucket": "late_with_float",
+        "expected_action": "chase_vendor",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V007",
+        "po_id": "PO-7002",
         "bucket": "on_track",
         "expected_action": "do_nothing",
         "actual_action": "escalate",
@@ -433,8 +678,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E002",
-        "po_id": "PO-8002",
+        "email_id": "EM-V008",
+        "po_id": "PO-7017",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V009",
+        "po_id": "PO-7025",
         "bucket": "on_track",
         "expected_action": "do_nothing",
         "actual_action": "escalate",
@@ -442,80 +696,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E004",
-        "po_id": "PO-8004",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E005",
-        "po_id": "PO-8005",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E007",
-        "po_id": "PO-8007",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E008",
-        "po_id": "PO-8008",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E010",
-        "po_id": "PO-8010",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E011",
-        "po_id": "PO-8011",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E013",
-        "po_id": "PO-8013",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E014",
-        "po_id": "PO-8014",
-        "bucket": "on_track",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E026",
-        "po_id": "PO-8026",
+        "email_id": "EM-V010",
+        "po_id": "PO-7087",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -523,8 +705,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E029",
-        "po_id": "PO-8029",
+        "email_id": "EM-V012",
+        "po_id": "PO-7032",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -532,8 +714,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E030",
-        "po_id": "PO-8030",
+        "email_id": "EM-V016",
+        "po_id": "PO-7015",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V017",
+        "po_id": "PO-7021",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -541,8 +732,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E033",
-        "po_id": "PO-8033",
+        "email_id": "EM-V018",
+        "po_id": "PO-7055",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V019",
+        "po_id": "PO-7072",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -550,8 +750,8 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E038",
-        "po_id": "PO-8038",
+        "email_id": "EM-V024",
+        "po_id": "PO-7004",
         "bucket": "hidden_step_slip",
         "expected_action": "escalate",
         "actual_action": "do_nothing",
@@ -559,8 +759,17 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E039",
-        "po_id": "PO-8039",
+        "email_id": "EM-V026",
+        "po_id": "PO-7008",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V027",
+        "po_id": "PO-7016",
         "bucket": "late_with_float",
         "expected_action": "do_nothing",
         "actual_action": "escalate",
@@ -568,376 +777,910 @@
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E040",
-        "po_id": "PO-8040",
-        "bucket": "late_with_float",
+        "email_id": "EM-V028",
+        "po_id": "PO-7030",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V029",
+        "po_id": "PO-7034",
+        "bucket": "on_track",
         "expected_action": "do_nothing",
         "actual_action": "escalate",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E041",
-        "po_id": "PO-8041",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E042",
-        "po_id": "PO-8042",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E043",
-        "po_id": "PO-8043",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E044",
-        "po_id": "PO-8044",
-        "bucket": "late_with_float",
-        "expected_action": "do_nothing",
-        "actual_action": "escalate",
-        "quote_verified": true,
-        "note": "Routing mismatch"
-      },
-      {
-        "email_id": "EM-E045",
-        "po_id": "PO-8045",
+        "email_id": "EM-V030",
+        "po_id": "PO-7036",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V032",
+        "po_id": "PO-7054",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V033",
+        "po_id": "PO-7059",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V034",
+        "po_id": "PO-7066",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V036",
+        "po_id": "PO-7080",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
         "actual_action": "escalate",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E046",
-        "po_id": "PO-8046",
-        "bucket": "late_with_float",
-        "expected_action": "nudge_internal",
+        "email_id": "EM-V039",
+        "po_id": "PO-7090",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "chase_vendor",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V041",
+        "po_id": "PO-7012",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
         "actual_action": "escalate",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E047",
-        "po_id": "PO-8047",
+        "email_id": "EM-V043",
+        "po_id": "PO-7024",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V046",
+        "po_id": "PO-7033",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V050",
+        "po_id": "PO-7052",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V051",
+        "po_id": "PO-7053",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V052",
+        "po_id": "PO-7057",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V053",
+        "po_id": "PO-7058",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V054",
+        "po_id": "PO-7064",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "chase_vendor",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V056",
+        "po_id": "PO-7068",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V060",
+        "po_id": "PO-7083",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
         "actual_action": "escalate",
         "quote_verified": true,
         "note": "Routing mismatch"
       },
       {
-        "email_id": "EM-E048",
-        "po_id": "PO-8048",
+        "email_id": "EM-V061",
+        "po_id": "PO-7086",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V063",
+        "po_id": "PO-7009",
+        "bucket": "vague_date",
+        "expected_action": "chase_vendor",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V068",
+        "po_id": "PO-7044",
         "bucket": "late_with_float",
         "expected_action": "nudge_internal",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V070",
+        "po_id": "PO-7049",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V072",
+        "po_id": "PO-7061",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "chase_vendor",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V074",
+        "po_id": "PO-7063",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V077",
+        "po_id": "PO-7071",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V078",
+        "po_id": "PO-7076",
+        "bucket": "late_with_float",
+        "expected_action": "nudge_internal",
+        "actual_action": "chase_vendor",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V079",
+        "po_id": "PO-7079",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
         "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V080",
+        "po_id": "PO-7085",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V081",
+        "po_id": "PO-7088",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V082",
+        "po_id": "PO-7091",
+        "bucket": "late_with_float",
+        "expected_action": "do_nothing",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V083",
+        "po_id": "PO-7093",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V085",
+        "po_id": "PO-7011",
+        "bucket": "openly_late",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V086",
+        "po_id": "PO-7014",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V087",
+        "po_id": "PO-7022",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V089",
+        "po_id": "PO-7029",
+        "bucket": "late_with_float",
+        "expected_action": "do_nothing",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V090",
+        "po_id": "PO-7031",
+        "bucket": "vague_date",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V091",
+        "po_id": "PO-7035",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V092",
+        "po_id": "PO-7040",
+        "bucket": "late_with_float",
+        "expected_action": "nudge_internal",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V093",
+        "po_id": "PO-7041",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V094",
+        "po_id": "PO-7045",
+        "bucket": "on_track",
+        "expected_action": "do_nothing",
+        "actual_action": "escalate",
+        "quote_verified": true,
+        "note": "Routing mismatch"
+      },
+      {
+        "email_id": "EM-V095",
+        "po_id": "PO-7046",
+        "bucket": "hidden_step_slip",
+        "expected_action": "escalate",
+        "actual_action": "do_nothing",
         "quote_verified": true,
         "note": "Routing mismatch"
       }
-    ]
+    ],
+    "critical_slip_recall_ci95": [
+      0.1635,
+      0.4185
+    ],
+    "false_alarm_rate_ci95": [
+      0.2121,
+      0.5011
+    ],
+    "false_alarms": 13,
+    "false_alarm_pool": 38,
+    "draft_failures": 0
   },
   "models": [
     {
       "model": "claude-haiku-5-5",
-      "total_emails": 60,
-      "ooo_skipped": 4,
-      "llm_calls_made": 56,
+      "total_emails": 100,
+      "ooo_skipped": 7,
+      "llm_calls_made": 93,
       "truncated_calls": 0,
-      "parse_errors": 0,
-      "quote_failures": 2,
-      "action_accuracy": 0.95,
-      "critical_slip_recall": 0.9167,
-      "critical_slips_missed": 2,
-      "critical_slips_total": 24,
-      "false_alarm_rate": 0.0417,
-      "quote_match_rate": 0.9643,
-      "p50_latency_ms": 2905.0,
-      "p95_latency_ms": 3880.8,
-      "total_input_tokens": 18248,
-      "total_output_tokens": 32947,
-      "avg_input_tokens": 325.9,
-      "avg_output_tokens": 588.3,
-      "cache_read_tokens": 47190,
-      "cache_creation_tokens": 858,
-      "cache_hit_rate": 0.9821,
-      "total_cost_usd": 0.0189,
-      "cost_per_po_usd": 0.000315,
+      "parse_errors": 2,
+      "quote_failures": 0,
+      "action_accuracy": 0.9,
+      "critical_slip_recall": 0.9318,
+      "critical_slips_missed": 3,
+      "critical_slips_total": 44,
+      "false_alarm_rate": 0.0,
+      "quote_match_rate": 1.0,
+      "p50_latency_ms": 3105.1,
+      "p95_latency_ms": 5424.5,
+      "total_input_tokens": 26777,
+      "total_output_tokens": 60382,
+      "avg_input_tokens": 287.9,
+      "avg_output_tokens": 649.3,
+      "cache_read_tokens": 100924,
+      "cache_creation_tokens": 1097,
+      "cache_hit_rate": 0.9892,
+      "total_cost_usd": 0.034,
+      "cost_per_po_usd": 0.00034,
       "by_bucket": [
         {
+          "bucket": "late_with_float",
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375
+        },
+        {
           "bucket": "on_track",
-          "total": 14,
-          "correct": 14,
-          "accuracy": 1.0
+          "total": 22,
+          "correct": 20,
+          "accuracy": 0.9091
         },
         {
           "bucket": "openly_late",
-          "total": 10,
-          "correct": 10,
-          "accuracy": 1.0
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375
         },
         {
           "bucket": "hidden_step_slip",
-          "total": 14,
-          "correct": 12,
-          "accuracy": 0.8571
-        },
-        {
-          "bucket": "late_with_float",
-          "total": 10,
-          "correct": 9,
-          "accuracy": 0.9
-        },
-        {
-          "bucket": "vague_date",
-          "total": 8,
-          "correct": 8,
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
           "bucket": "ooo_noise",
-          "total": 4,
-          "correct": 4,
-          "accuracy": 1.0
+          "total": 10,
+          "correct": 8,
+          "accuracy": 0.8
+        },
+        {
+          "bucket": "vague_date",
+          "total": 14,
+          "correct": 10,
+          "accuracy": 0.7143
         }
       ],
       "failure_cases": [
         {
-          "email_id": "EM-E031",
-          "po_id": "PO-8031",
-          "bucket": "hidden_step_slip",
-          "expected_action": "escalate",
+          "email_id": "EM-V020",
+          "po_id": "PO-7084",
+          "bucket": "ooo_noise",
+          "expected_action": "do_nothing",
           "actual_action": "manual_review",
           "quote_verified": false,
-          "note": "Failure: quote_unverified"
+          "note": "Failure: parse_error"
         },
         {
-          "email_id": "EM-E034",
-          "po_id": "PO-8034",
-          "bucket": "hidden_step_slip",
-          "expected_action": "escalate",
-          "actual_action": "manual_review",
-          "quote_verified": false,
-          "note": "Failure: quote_unverified"
-        },
-        {
-          "email_id": "EM-E046",
-          "po_id": "PO-8046",
-          "bucket": "late_with_float",
-          "expected_action": "nudge_internal",
-          "actual_action": "escalate",
+          "email_id": "EM-V023",
+          "po_id": "PO-7003",
+          "bucket": "on_track",
+          "expected_action": "do_nothing",
+          "actual_action": "nudge_internal",
           "quote_verified": true,
           "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V026",
+          "po_id": "PO-7008",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V027",
+          "po_id": "PO-7016",
+          "bucket": "late_with_float",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V039",
+          "po_id": "PO-7090",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V045",
+          "po_id": "PO-7027",
+          "bucket": "on_track",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V055",
+          "po_id": "PO-7065",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V076",
+          "po_id": "PO-7070",
+          "bucket": "openly_late",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V090",
+          "po_id": "PO-7031",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V096",
+          "po_id": "PO-7051",
+          "bucket": "ooo_noise",
+          "expected_action": "do_nothing",
+          "actual_action": "manual_review",
+          "quote_verified": false,
+          "note": "Failure: parse_error"
         }
-      ]
+      ],
+      "critical_slip_recall_ci95": [
+        0.8177,
+        0.9765
+      ],
+      "false_alarm_rate_ci95": [
+        0.0,
+        0.0918
+      ],
+      "false_alarms": 0,
+      "false_alarm_pool": 38,
+      "draft_failures": 0
     },
     {
       "model": "claude-sonnet-5-5",
-      "total_emails": 60,
-      "ooo_skipped": 4,
-      "llm_calls_made": 56,
+      "total_emails": 100,
+      "ooo_skipped": 7,
+      "llm_calls_made": 93,
       "truncated_calls": 0,
       "parse_errors": 0,
       "quote_failures": 0,
-      "action_accuracy": 1.0,
-      "critical_slip_recall": 1.0,
-      "critical_slips_missed": 0,
-      "critical_slips_total": 24,
+      "action_accuracy": 0.96,
+      "critical_slip_recall": 0.9773,
+      "critical_slips_missed": 1,
+      "critical_slips_total": 44,
       "false_alarm_rate": 0.0,
       "quote_match_rate": 1.0,
-      "p50_latency_ms": 3107.9,
-      "p95_latency_ms": 5965.0,
-      "total_input_tokens": 18248,
-      "total_output_tokens": 20285,
-      "avg_input_tokens": 325.9,
-      "avg_output_tokens": 362.2,
-      "cache_read_tokens": 47190,
-      "cache_creation_tokens": 858,
-      "cache_hit_rate": 0.9821,
-      "total_cost_usd": 0.251,
-      "cost_per_po_usd": 0.004183,
+      "p50_latency_ms": 2397.3,
+      "p95_latency_ms": 6405.1,
+      "total_input_tokens": 26777,
+      "total_output_tokens": 35310,
+      "avg_input_tokens": 287.9,
+      "avg_output_tokens": 379.7,
+      "cache_read_tokens": 100924,
+      "cache_creation_tokens": 1097,
+      "cache_hit_rate": 0.9892,
+      "total_cost_usd": 0.4295,
+      "cost_per_po_usd": 0.004295,
       "by_bucket": [
         {
-          "bucket": "on_track",
-          "total": 14,
+          "bucket": "late_with_float",
+          "total": 16,
           "correct": 14,
+          "accuracy": 0.875
+        },
+        {
+          "bucket": "on_track",
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
           "bucket": "openly_late",
-          "total": 10,
-          "correct": 10,
+          "total": 16,
+          "correct": 16,
           "accuracy": 1.0
         },
         {
           "bucket": "hidden_step_slip",
-          "total": 14,
-          "correct": 14,
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
-          "bucket": "late_with_float",
+          "bucket": "ooo_noise",
           "total": 10,
           "correct": 10,
           "accuracy": 1.0
         },
         {
           "bucket": "vague_date",
-          "total": 8,
-          "correct": 8,
-          "accuracy": 1.0
-        },
-        {
-          "bucket": "ooo_noise",
-          "total": 4,
-          "correct": 4,
-          "accuracy": 1.0
+          "total": 14,
+          "correct": 12,
+          "accuracy": 0.8571
         }
       ],
-      "failure_cases": []
+      "failure_cases": [
+        {
+          "email_id": "EM-V026",
+          "po_id": "PO-7008",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V027",
+          "po_id": "PO-7016",
+          "bucket": "late_with_float",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V089",
+          "po_id": "PO-7029",
+          "bucket": "late_with_float",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V090",
+          "po_id": "PO-7031",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        }
+      ],
+      "critical_slip_recall_ci95": [
+        0.8819,
+        0.996
+      ],
+      "false_alarm_rate_ci95": [
+        0.0,
+        0.0918
+      ],
+      "false_alarms": 0,
+      "false_alarm_pool": 38,
+      "draft_failures": 0
     },
     {
       "model": "claude-opus-5-5",
-      "total_emails": 60,
-      "ooo_skipped": 4,
-      "llm_calls_made": 56,
+      "total_emails": 100,
+      "ooo_skipped": 7,
+      "llm_calls_made": 93,
       "truncated_calls": 0,
       "parse_errors": 0,
       "quote_failures": 0,
-      "action_accuracy": 1.0,
-      "critical_slip_recall": 1.0,
-      "critical_slips_missed": 0,
-      "critical_slips_total": 24,
+      "action_accuracy": 0.95,
+      "critical_slip_recall": 0.9545,
+      "critical_slips_missed": 2,
+      "critical_slips_total": 44,
       "false_alarm_rate": 0.0,
       "quote_match_rate": 1.0,
-      "p50_latency_ms": 4799.2,
-      "p95_latency_ms": 9342.6,
-      "total_input_tokens": 18248,
-      "total_output_tokens": 27824,
-      "avg_input_tokens": 325.9,
-      "avg_output_tokens": 496.9,
-      "cache_read_tokens": 47190,
-      "cache_creation_tokens": 858,
-      "cache_hit_rate": 0.9821,
-      "total_cost_usd": 0.6526,
-      "cost_per_po_usd": 0.010877,
+      "p50_latency_ms": 4296.6,
+      "p95_latency_ms": 7493.9,
+      "total_input_tokens": 26777,
+      "total_output_tokens": 46549,
+      "avg_input_tokens": 287.9,
+      "avg_output_tokens": 500.5,
+      "cache_read_tokens": 100924,
+      "cache_creation_tokens": 1097,
+      "cache_hit_rate": 0.9892,
+      "total_cost_usd": 1.084,
+      "cost_per_po_usd": 0.01084,
       "by_bucket": [
         {
+          "bucket": "late_with_float",
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375
+        },
+        {
           "bucket": "on_track",
-          "total": 14,
-          "correct": 14,
-          "accuracy": 1.0
+          "total": 22,
+          "correct": 21,
+          "accuracy": 0.9545
         },
         {
           "bucket": "openly_late",
-          "total": 10,
-          "correct": 10,
+          "total": 16,
+          "correct": 16,
           "accuracy": 1.0
         },
         {
           "bucket": "hidden_step_slip",
-          "total": 14,
-          "correct": 14,
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
-          "bucket": "late_with_float",
+          "bucket": "ooo_noise",
           "total": 10,
           "correct": 10,
           "accuracy": 1.0
         },
         {
           "bucket": "vague_date",
-          "total": 8,
-          "correct": 8,
-          "accuracy": 1.0
-        },
-        {
-          "bucket": "ooo_noise",
-          "total": 4,
-          "correct": 4,
-          "accuracy": 1.0
+          "total": 14,
+          "correct": 11,
+          "accuracy": 0.7857
         }
       ],
-      "failure_cases": []
+      "failure_cases": [
+        {
+          "email_id": "EM-V026",
+          "po_id": "PO-7008",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V027",
+          "po_id": "PO-7016",
+          "bucket": "late_with_float",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V039",
+          "po_id": "PO-7090",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V080",
+          "po_id": "PO-7085",
+          "bucket": "on_track",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V090",
+          "po_id": "PO-7031",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        }
+      ],
+      "critical_slip_recall_ci95": [
+        0.8486,
+        0.9874
+      ],
+      "false_alarm_rate_ci95": [
+        0.0,
+        0.0918
+      ],
+      "false_alarms": 0,
+      "false_alarm_pool": 38,
+      "draft_failures": 0
     },
     {
       "model": "claude-fable-5-2",
-      "total_emails": 60,
-      "ooo_skipped": 4,
-      "llm_calls_made": 56,
+      "total_emails": 100,
+      "ooo_skipped": 7,
+      "llm_calls_made": 93,
       "truncated_calls": 0,
       "parse_errors": 0,
       "quote_failures": 0,
-      "action_accuracy": 1.0,
-      "critical_slip_recall": 1.0,
-      "critical_slips_missed": 0,
-      "critical_slips_total": 24,
+      "action_accuracy": 0.96,
+      "critical_slip_recall": 0.9773,
+      "critical_slips_missed": 1,
+      "critical_slips_total": 44,
       "false_alarm_rate": 0.0,
       "quote_match_rate": 1.0,
-      "p50_latency_ms": 4880.2,
-      "p95_latency_ms": 8012.1,
-      "total_input_tokens": 18248,
-      "total_output_tokens": 30497,
-      "avg_input_tokens": 325.9,
-      "avg_output_tokens": 544.6,
-      "cache_read_tokens": 47190,
-      "cache_creation_tokens": 858,
-      "cache_hit_rate": 0.9821,
-      "total_cost_usd": 1.4122,
-      "cost_per_po_usd": 0.023537,
+      "p50_latency_ms": 4993.0,
+      "p95_latency_ms": 11955.1,
+      "total_input_tokens": 26777,
+      "total_output_tokens": 56415,
+      "avg_input_tokens": 287.9,
+      "avg_output_tokens": 606.6,
+      "cache_read_tokens": 100924,
+      "cache_creation_tokens": 1097,
+      "cache_hit_rate": 0.9892,
+      "total_cost_usd": 2.5626,
+      "cost_per_po_usd": 0.025626,
       "by_bucket": [
         {
+          "bucket": "late_with_float",
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375
+        },
+        {
           "bucket": "on_track",
-          "total": 14,
-          "correct": 14,
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
           "bucket": "openly_late",
-          "total": 10,
-          "correct": 10,
+          "total": 16,
+          "correct": 16,
           "accuracy": 1.0
         },
         {
           "bucket": "hidden_step_slip",
-          "total": 14,
-          "correct": 14,
+          "total": 22,
+          "correct": 22,
           "accuracy": 1.0
         },
         {
-          "bucket": "late_with_float",
+          "bucket": "ooo_noise",
           "total": 10,
           "correct": 10,
           "accuracy": 1.0
         },
         {
           "bucket": "vague_date",
-          "total": 8,
-          "correct": 8,
-          "accuracy": 1.0
-        },
-        {
-          "bucket": "ooo_noise",
-          "total": 4,
-          "correct": 4,
-          "accuracy": 1.0
+          "total": 14,
+          "correct": 11,
+          "accuracy": 0.7857
         }
       ],
-      "failure_cases": []
+      "failure_cases": [
+        {
+          "email_id": "EM-V026",
+          "po_id": "PO-7008",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V027",
+          "po_id": "PO-7016",
+          "bucket": "late_with_float",
+          "expected_action": "do_nothing",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V039",
+          "po_id": "PO-7090",
+          "bucket": "vague_date",
+          "expected_action": "escalate",
+          "actual_action": "chase_vendor",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        },
+        {
+          "email_id": "EM-V055",
+          "po_id": "PO-7065",
+          "bucket": "vague_date",
+          "expected_action": "chase_vendor",
+          "actual_action": "do_nothing",
+          "quote_verified": true,
+          "note": "Routing mismatch"
+        }
+      ],
+      "critical_slip_recall_ci95": [
+        0.8819,
+        0.996
+      ],
+      "false_alarm_rate_ci95": [
+        0.0,
+        0.0918
+      ],
+      "false_alarms": 0,
+      "false_alarm_pool": 38,
+      "draft_failures": 0
     }
-  ]
+  ],
+  "selected_model": "claude-sonnet-5-5",
+  "selection_rule": "Highest critical-slip recall, then lowest false-alarm rate, then highest action accuracy; the cheaper model wins any remaining tie.",
+  "git_sha": "2024856",
+  "eval_set_sha": "5a0492765d2c",
+  "prompt_files": {
+    "extract": "extract_v2.md",
+    "draft": "draft_v2.md"
+  }
 }
