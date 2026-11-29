@@ -31,7 +31,8 @@ def test_needs_you_shows_money_at_risk_and_summary_tiles(tmp_path: Path) -> None
     client = _client(tmp_path)
     page = client.get("/needs-you").text
     assert (
-        "7 orders need you, $4.4M of equipment, 4 will delay the project (no buffer left)." in page
+        "7 orders need you, $4.4M of equipment, 4 will delay the project (no spare days left)."
+        in page
     )
     for label, value in [
         ("Open orders", 33),
@@ -46,7 +47,8 @@ def test_needs_you_shows_money_at_risk_and_summary_tiles(tmp_path: Path) -> None
     assert client.post("/api/orders/PO-4471/decide", json={"decision": "approved_as_is"}).is_success
     after = client.get("/needs-you").text
     assert (
-        "6 orders need you, $3.6M of equipment, 3 will delay the project (no buffer left)." in after
+        "6 orders need you, $3.6M of equipment, 3 will delay the project (no spare days left)."
+        in after
     )
 
 

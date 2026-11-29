@@ -40,7 +40,7 @@ from northstar.telemetry.budget import SpendCap
 from northstar.telemetry.events import TelemetrySink
 
 REJECT_REASON_TEXT: dict[str, str] = {
-    "false_alarm": "not urgent, false alarm",
+    "false_alarm": "not actually late, false alarm",
     "wrong_step_or_date": "wrong date or step read",
     "wrong_recipient": "wrong recipient",
     "already_handled_offline": "already handled offline",

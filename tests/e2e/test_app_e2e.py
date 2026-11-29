@@ -154,7 +154,7 @@ def test_needs_you_shows_the_hero_order_like_the_design(page: Page) -> None:
 def test_needs_you_leads_with_money_at_risk_and_four_tiles(page: Page) -> None:
     page.goto("/needs-you")
     expect(page.locator("#money-line")).to_have_text(
-        "7 orders need you, $4.4M of equipment, 4 will delay the project (no buffer left)."
+        "7 orders need you, $4.4M of equipment, 4 will delay the project (no spare days left)."
     )
     tiles = page.locator("#needs-tiles .kpi-cell")
     expect(tiles).to_have_count(4)

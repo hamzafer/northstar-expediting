@@ -56,7 +56,7 @@ DONE_TOAST = {
     "reopen": "Reopened. The order is back in Needs you.",
     "run_checks": "Checks done: supplier replies read and every order rechecked.",
     "run_checks_again": "Checks done: no new replies since the last run.",
-    "reset": "Demo reset to the start of the overnight run.",
+    "reset": "Demo reset to before the first run of checks.",
     "stale": "That order already changed (another click or window). Showing the latest.",
     "need_text": "Write the message first, then send it.",
     "store_down": "Could not save: the shared store is unreachable. Nothing changed; try again.",

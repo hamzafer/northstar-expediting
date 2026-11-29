@@ -62,7 +62,8 @@ def health(
     edited = sum(1 for d in decisions if d.decision == "edited")
     rejected = sum(1 for d in decisions if d.decision == "rejected")
     total = approved + edited + rejected
-    live = round(approved / total * 100) if total else None
+    accepted = approved + edited
+    live = round(accepted / total * 100) if total else None
     bars = [
         BarVM(f"W{i + 1}", v, True, f"Sample week {i + 1}: {v}%")
         for i, v in enumerate(SAMPLE_WEEKS)
@@ -163,7 +164,7 @@ def health(
         models=models,
         error_kinds=error_kinds,
         alerts=[
-            ("Fewer than half the drafts sent as written for a week", "Alerts the owner"),
+            ("Drafts accepted below 50% in 4 of 6 live weeks", "Alerts the owner"),
             ("Test score drops after a prompt or model change", "Blocks the release (CI)"),
             ("A quote is not found in its email", "Held for a person"),
             ("Live spend reaches the $50 run cap", "Run stops in code"),

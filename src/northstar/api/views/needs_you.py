@@ -383,7 +383,8 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
     draft_failed = bool(draft and draft.failure_reason)
     settled_headline = ""
     settled_note = (
-        "The agent rechecks this order tonight and flags it again if the issue stays open."
+        "The agent rechecks this order when the next update arrives and flags it again "
+        "if the issue stays open."
     )
     if settled and rec.decision is not None:
         if rejected:
@@ -396,8 +397,8 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
             to = RECIPIENT[sent.recipient if sent else sched.recipient]
             settled_headline = f"Settled. Sent to the {to} at {at}."
             settled_note = (
-                "The agent rechecks this order tonight and flags it again if the issue stays "
-                "open. (Demo: the message is recorded here, not emailed.)"
+                "The agent rechecks this order when the next update arrives and flags it again "
+                "if the issue stays open. (Demo: the message is recorded here, not emailed.)"
             )
     no_draft = ""
     if sched.action == "do_nothing":
@@ -467,7 +468,7 @@ def money_line(needs: list[OrderRecord]) -> str:
     late = sum(1 for r in needs if r.schedule.remaining_float_days < 0)
     return (
         f"{plural(len(needs), 'order needs', 'orders need')} you, "
-        f"{_money(value)} of equipment, {late} will delay the project (no buffer left)."
+        f"{_money(value)} of equipment, {late} will delay the project (no spare days left)."
     )
 
 
@@ -515,7 +516,7 @@ def needs_you(view: DemoView, selected: str | None, quiet_days: dict[str, int]) 
     if settled:
         parts.append(f"{len(settled)} settled today.")
     parts.append(
-        f"{len(fine)} {'was' if len(fine) == 1 else 'were'} checked overnight and "
+        f"{len(fine)} {'was' if len(fine) == 1 else 'were'} checked in this run and "
         f"{'is' if len(fine) == 1 else 'are'} fine."
     )
     preview = fine[:3]

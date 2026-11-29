@@ -50,7 +50,7 @@ RECIPIENT = {
     "none": "no one",
 }
 REJECT_OPTIONS = [
-    ("false_alarm", "Not urgent"),
+    ("false_alarm", "Not actually late"),
     ("wrong_step_or_date", "Wrong date read"),
     ("wrong_recipient", "Wrong recipient"),
     ("already_handled_offline", "Already handled offline"),
