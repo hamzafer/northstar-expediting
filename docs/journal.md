@@ -34,3 +34,13 @@
   - Hashed both `system_prompt` and `user_prompt` into the replay cache key so edits to email text, PO dates, or schedule invalidate stale entries.
   - Applied Anthropic's prompt-cache pricing multipliers (`0.1x` cache read, `1.25x` cache write) in `LLMConfig.estimate_cost_usd` and updated pre-flight spend-cap input estimation to scale with actual prompt size.
 - **Verification:** `make verify` green (26/26 pytest, 0 ruff, 0 pyright, offline replay eval gate PASS).
+
+## Slice 4 — Review State, Round 2 Loop & Live Telemetry
+
+- **Built:** `src/northstar/review/store.py` (`ReviewWorkspace`, `load_workspace`, `record_decision`, `run_next_day`, `reset`), `src/northstar/telemetry/events.py` (`TelemetrySink` with OTel GenAI spans, Mixpanel-style UI/decision events, Sentry-safe errors, and live `health_snapshot()`), and `tests/test_review_telemetry.py`.
+- **Review fixes (Opus 5.5 + Codex `gpt-6-luna`, reports in `docs/reviews/slice4-*.md`):**
+  - Enforced strict state guards on `record_decision`: only `queued` POs can be decided (rejects `closed_no_action` and repeat decisions), `edited` requires an existing draft, and `decision_history` is preserved across Round 2 updates.
+  - Typed `OrderLifecycle` as `Literal["queued", "decided", "closed_no_action", "round2_updated"]`.
+  - Scoped `TelemetrySink.health_snapshot()` to the active `session_id` (deduplicating spans per `(email_id, call_kind)` and counting latest decision per PO) so `reset()` never double-counts spans or cost.
+  - Renamed external flags to `otlp_configured` / `mixpanel_configured` / `sentry_configured` so telemetry never claims external forwarding occurred when running local JSONL.
+- **Verification:** `make verify` green (30/30 pytest, 0 ruff, 0 pyright, offline replay eval gate PASS).
