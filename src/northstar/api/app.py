@@ -120,7 +120,7 @@ class UIEventRequest(BaseModel):
 
 
 def create_app(store: EventStore | None = None) -> FastAPI:
-    app = FastAPI(title="NorthStar Procurement Expediting")
+    app = FastAPI(title="NorthStar Expediting Agent")
     app.mount("/static", StaticFiles(directory=str(API_DIR / "static")), name="static")
     event_store = store or open_store()
     cfg = load_project_config()
