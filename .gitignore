@@ -1,0 +1,22 @@
+_prep/
+aecom-ai-engineer-case.pdf
+.DS_Store
+.playwright-mcp/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & runtime logs
+.env
+.env.*
+!.env.example
+.local/
+data/runtime/
+.vercel/
