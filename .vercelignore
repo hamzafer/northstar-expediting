@@ -1,0 +1,13 @@
+_prep/
+.local/
+.venv/
+.env
+.env.*
+aecom-ai-engineer-case.pdf
+data/runtime/
+tests/
+docs/
+.git/
+.pytest_cache/
+.ruff_cache/
+__pycache__/

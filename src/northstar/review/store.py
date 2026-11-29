@@ -264,6 +264,13 @@ class ReviewWorkspace:
             else:
                 lifecycle = "queued"
 
+            # On Round 2, if a PO still requires an action, open a fresh review decision while
+            # preserving all prior decisions in append-only decision_history.
+            current_decision = (
+                None
+                if (round_num == 2 and sched.action != "do_nothing")
+                else (existing.decision if existing else None)
+            )
             self.orders[po.po_id] = OrderRecord(
                 po=po,
                 latest_email=chosen_email,
@@ -271,7 +278,7 @@ class ReviewWorkspace:
                 schedule=sched,
                 draft=draft,
                 lifecycle_state=lifecycle,
-                decision=existing.decision if existing else None,
+                decision=current_decision,
                 decision_history=list(existing.decision_history) if existing else [],
                 audit=audit,
             )
@@ -353,7 +360,10 @@ class ReviewWorkspace:
         rec = self.orders.get(po_id)
         if rec is None:
             raise KeyError(f"Unknown PO: {po_id}")
-        if rec.lifecycle_state != "queued":
+        can_decide = rec.lifecycle_state == "queued" or (
+            rec.lifecycle_state == "round2_updated" and rec.schedule.action != "do_nothing"
+        )
+        if not can_decide:
             raise ValueError(
                 f"PO {po_id} is in state '{rec.lifecycle_state}' and cannot accept a new decision"
             )
