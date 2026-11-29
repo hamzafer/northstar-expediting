@@ -116,6 +116,7 @@
       <div class="muted" style="font-size:13px;">Subject: <strong>{{ d.draft_subject }}</strong></div>
       {% endif %}
       <textarea id="draft-text" name="edited_body" class="draft-area" rows="6">{{ d.draft_body }}</textarea>
+      {% if d.draft_check %}<span class="chip chip-{{ d.draft_check_tone }} draft-check" id="draft-check">{{ d.draft_check }}</span>{% endif %}
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         {% if d.draft_body and not d.draft_failed %}<button type="submit" name="decision" value="approved_as_is" class="btn btn-primary" id="btn-approve" data-busy="Sending…">Approve and send</button>{% endif %}
         <button type="submit" name="decision" value="edited" class="btn {{ 'btn-primary' if not d.draft_body or d.draft_failed }}" id="btn-edit" data-busy="Sending…">{{ 'Save edit and send' if d.draft_body and not d.draft_failed else 'Send my message' }}</button>
@@ -124,7 +125,7 @@
         <select id="reject-reason" name="reject_reason" class="ctrl">
           {% for value, label in d.reject_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
         </select>
-        <span class="muted" style="margin-left:auto;font-size:13px;">Nothing is sent until you approve.</span>
+        <span class="muted" style="margin-left:auto;font-size:13px;">Nothing is sent until you approve. Demo: recorded, not emailed.</span>
       </div>
     </form>
     {% else %}

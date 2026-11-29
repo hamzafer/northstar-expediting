@@ -24,7 +24,7 @@ _STEP_LABEL = {
 }
 
 # Generic, vocabulary-level keyword lists for the non-LLM regex baseline. These are written
-# from general expediting language, never from eval emails (tests/test_eval_leakage.py checks).
+# from general expediting language, never from eval emails (tests/test_eval_set.py checks).
 _REGEX_NOISE_RE = r"\b(automatic reply|auto-reply|autoreply|out of (the )?office|read receipt)\b"
 _REGEX_VAGUE_RE = r"\b(next month|end of (the )?(month|quarter)|q[1-4]|few weeks|asap|soon|tbc)\b"
 _REGEX_LATE_RE = r"\b(late|delay\w*|slip\w*|behind|postpon\w*|reschedul\w*|hold|stuck)\b"

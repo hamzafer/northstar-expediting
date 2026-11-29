@@ -121,14 +121,21 @@ def wilson_ci95(successes: int, total: int) -> tuple[float, float]:
 
 def _git_sha() -> str | None:
     try:
-        out = subprocess.run(
+        sha = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=REPO_ROOT,
             capture_output=True,
             text=True,
             check=True,
-        )
-        return out.stdout.strip() or None
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", "src", "prompts", "config", "data/eval"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return f"{sha}+uncommitted" if dirty else (sha or None)
     except (OSError, subprocess.CalledProcessError):
         return None
 

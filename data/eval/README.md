@@ -11,17 +11,19 @@ Built in isolation from the system under test, using only the written brief. "To
 | `oracle_facts.json` | What a perfect reader extracts from each email, plus a verbatim evidence quote |
 | `ground_truth.json` | Labels derived from the oracle facts using the documented rules |
 | `specs_*.py` | The hand-written source: one file per bucket, every email body written on its own |
-| `build.py` | Puts the specs together into the JSON files and checks that each one lands in the bucket it was written for |
-| `check.py` | Independent checker. It reads only the 4 JSON files, normalizes the messy dates per region, recomputes P, remaining float, action and critical slip, and checks against ground truth. It also checks that quotes are verbatim, bucket counts are right, no sentence (30+ chars) appears in two emails, and fewer than half of the hidden slips use "late"/"delay" |
+| `tools/build.py` | Puts the specs together into the JSON files and checks that each one lands in the bucket it was written for |
+| `tools/check_labels.py` | Independent checker. It reads only the 4 JSON files, normalizes the messy dates per region, recomputes P, remaining float, action and critical slip, and checks against ground truth. It also checks that quotes are verbatim, bucket counts are right, no sentence (30+ chars) appears in two emails, and fewer than half of the hidden slips use "late"/"delay" |
 
-Rebuild and check: `python3 build.py && python3 check.py`.
+Rebuild and check (from the repo root): `python3 data/eval/tools/build.py && python3 data/eval/tools/check_labels.py`. The hand-planned specs are in `tools/specs_*.py`.
 
 ## How it was built
 
-1. I planned each PO by hand: the step it is at, whether it is blocked, who owns the blocker, and the dates the vendor gives. Then I picked `need_by_date` and `activity_float_days` so the rules put it in the intended bucket.
-2. I wrote each email body by hand: a different writer per vendor, with regional English (Norwegian, German, Italian, Gulf, Korean, Japanese, Filipino and others), terse and long styles, and signatures that never repeat.
-3. Formatting was the only mechanical step. Region aliases and promised dates were written by hand. `need_by_date` and `last_contact_date` are put into a format allowed for the region (NA month-first, everyone else day-first, ISO anywhere). Six PO ids are messy (`7012`, `po 7013`, `PO7044`, `po-7090`, `PO 7055`, `7101`).
-4. The labels come straight from the rules, and `check.py` recomputes them on its own.
+Who wrote it: a separate AI agent (Claude Opus), deliberately isolated: it was given only the bucket definitions, the data formats and the routing rules, and never saw this repo, its prompts or its code. "By hand" below means each email was individually written, not filled from a template.
+
+1. I planned each PO individually: the step it is at, whether it is blocked, who owns the blocker, and the dates the vendor gives. Then I picked `need_by_date` and `activity_float_days` so the rules put it in the intended bucket.
+2. I wrote each email body individually: a different writer per vendor, with regional English (Norwegian, German, Italian, Gulf, Korean, Japanese, Filipino and others), terse and long styles, and signatures that never repeat.
+3. Formatting was the only mechanical step. Region aliases and promised dates were written individually. `need_by_date` and `last_contact_date` are put into a format allowed for the region (NA month-first, everyone else day-first, ISO anywhere). Six PO ids are messy (`7012`, `po 7013`, `PO7044`, `po-7090`, `PO 7055`, `7101`).
+4. The labels come straight from the rules, and `tools/check_labels.py` recomputes them on its own.
 
 ## Counts
 

@@ -102,6 +102,8 @@ class DetailVM:
     audit: list[tuple[str, str, str]]
     traces: list[TraceVM]
     trace_total: str
+    draft_check: str
+    draft_check_tone: str
     reject_options: list[tuple[str, str]] = field(default_factory=lambda: REJECT_OPTIONS)
 
 
@@ -228,6 +230,26 @@ def _pretty(text: str) -> str:
         return json.dumps(json.loads(text), indent=2, ensure_ascii=False)
     except ValueError:
         return text
+
+
+def draft_fact_check(rec: OrderRecord) -> tuple[str, str]:
+    """Code checks the AI draft against the computed facts: quote, dates, spare days."""
+    draft, sched, ext = rec.draft, rec.schedule, rec.extraction
+    if draft is None or draft.failure_reason or not draft.body:
+        return "", ""
+    body = draft.body
+    missing: list[str] = []
+    if ext is not None and ext.evidence_quote.strip() and ext.evidence_quote.strip() not in body:
+        missing.append("the supplier's quote")
+    if sched.date_confidence != "vague" and day(sched.projected_arrival_date) not in body:
+        missing.append(f"arrival {day(sched.projected_arrival_date)}")
+    if day(rec.po.need_by_date) not in body:
+        missing.append(f"need-by {day(rec.po.need_by_date)}")
+    if sched.date_confidence != "vague" and str(abs(sched.remaining_float_days)) not in body:
+        missing.append(f"{abs(sched.remaining_float_days)} spare days")
+    if missing:
+        return f"Code check: draft is missing {', '.join(missing)}. Read before sending.", "bad"
+    return "Code check: quote, dates and spare days match the facts ✓", "good"
 
 
 def _traces(rec: OrderRecord) -> tuple[list[TraceVM], str]:
@@ -369,6 +391,10 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
             )
         else:
             settled_headline = f"Settled. Sent to the {RECIPIENT[sched.recipient]} at {at}."
+            settled_note = (
+                "The agent rechecks this order tonight and flags it again if the issue stays "
+                "open. (Demo: the message is recorded here, not emailed.)"
+            )
     no_draft = ""
     if sched.action == "do_nothing":
         no_draft = "No message needed. This order is tracked quietly."
@@ -376,6 +402,7 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
         no_draft = "No draft for this order: read the email and decide."
 
     traces, trace_total = _traces(rec)
+    draft_check, draft_check_tone = draft_fact_check(rec)
     return DetailVM(
         po_id=po.po_id,
         title=f"{po.po_id} · {po.item}",
@@ -415,6 +442,8 @@ def detail(view: DemoView, rec: OrderRecord) -> DetailVM:
         audit=[(a.date_label, a.actor, a.message) for a in rec.audit],
         traces=traces,
         trace_total=trace_total,
+        draft_check=draft_check,
+        draft_check_tone=draft_check_tone,
     )
 
 

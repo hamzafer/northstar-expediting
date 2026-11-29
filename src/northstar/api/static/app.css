@@ -423,3 +423,4 @@ form.is-busy .is-busy-btn { opacity: 1; cursor: progress; }
 .trace-io pre { margin: 4px 0 0; max-height: 220px; overflow: auto; background: #F3F5F6; border: 1px solid #E4E8EB; border-radius: 6px; padding: 10px; font: 12px/1.45 'IBM Plex Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; }
 .trace-label { font-size: 12px; color: #45535E; font-weight: 600; }
 .trace-src { font-size: 12px; }
+.draft-check { align-self: flex-start; }

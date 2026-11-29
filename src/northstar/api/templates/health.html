@@ -41,11 +41,11 @@
 <section class="card" style="display:flex;flex-direction:column;gap:12px;">
   <div class="head-row" style="align-items:baseline;">
     <h2>Model calls, by model</h2>
-    <span class="muted">From the last benchmark run ({{ h.run_id }}). One row per model on the same {{ h.eval_total }} emails.</span>
+    <span class="muted">From the last benchmark run ({{ h.run_id }}): one row per model on the same {{ h.eval_total }} emails, run back to back so the system prompt stays cached. Demo traces on Needs you are single calls, so they show no cache hit.</span>
   </div>
   <div class="tbl-wrap">
     <table class="grid-tbl">
-      <thead><tr><th>gen_ai.request.model</th><th style="text-align:right;">Calls</th><th style="text-align:right;">Tokens in / out (avg)</th><th style="text-align:right;">Cache hit</th><th style="text-align:right;">p50 / p95 latency</th><th style="text-align:right;">Errors</th><th style="text-align:right;">Cost</th></tr></thead>
+      <thead><tr><th>gen_ai.request.model</th><th style="text-align:right;">Calls</th><th style="text-align:right;">Tokens in / out (avg)</th><th style="text-align:right;">Prompt cache hit</th><th style="text-align:right;">p50 / p95 latency</th><th style="text-align:right;">Errors</th><th style="text-align:right;">Cost</th></tr></thead>
       <tbody>
       {% for m in h.models %}
       <tr class="{{ 'chosen-row' if m.chosen }}"><td>{{ m.model }}</td><td class="num" style="text-align:right;">{{ m.calls }}</td><td class="num" style="text-align:right;">{{ m.tokens }}</td><td class="num" style="text-align:right;">{{ m.cache }}</td><td class="num" style="text-align:right;">{{ m.latency }}</td><td class="num" style="text-align:right;">{{ m.errors }}</td><td class="num" style="text-align:right;">{{ m.cost }}</td></tr>

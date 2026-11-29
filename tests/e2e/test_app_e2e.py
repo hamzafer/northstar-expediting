@@ -17,6 +17,7 @@ import time
 import urllib.request
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from playwright.sync_api import Browser, Page, expect, sync_playwright
@@ -31,6 +32,19 @@ CODE_WORDS = re.compile(
     r"configured: (true|false))\b"
 )
 ISO_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
+
+
+def _auth_headers() -> dict[str, str]:
+    """Protected Vercel previews: pass the short-lived dev OIDC token (never printed)."""
+    token = os.environ.get("VERCEL_OIDC_TOKEN")
+    if os.environ.get("BASE_URL") and token:
+        return {"x-vercel-trusted-oidc-idp-token": token}
+    return {}
+
+
+def _open(url: str, method: str = "GET") -> Any:
+    req = urllib.request.Request(url, method=method, headers=_auth_headers())
+    return urllib.request.urlopen(req, timeout=15)
 
 
 def _free_port() -> int:
@@ -80,15 +94,19 @@ def browser() -> Iterator[Browser]:
 
 @pytest.fixture
 def page(browser: Browser, base_url: str) -> Iterator[Page]:
-    urllib.request.urlopen(urllib.request.Request(f"{base_url}/api/reset", method="POST"))
-    ctx = browser.new_context(viewport={"width": 1440, "height": 1000}, base_url=base_url)
+    _open(f"{base_url}/api/reset", method="POST")
+    ctx = browser.new_context(
+        viewport={"width": 1440, "height": 1000},
+        base_url=base_url,
+        extra_http_headers=_auth_headers(),
+    )
     pg = ctx.new_page()
     yield pg
     ctx.close()
 
 
 def _state(base_url: str) -> dict:
-    with urllib.request.urlopen(f"{base_url}/api/state") as r:
+    with _open(f"{base_url}/api/state") as r:
         return json.loads(r.read())
 
 
@@ -115,8 +133,8 @@ def test_screen_renders_filled_with_no_code_words(page: Page, path: str) -> None
 
 
 def test_favicon_and_health_endpoint(page: Page, base_url: str) -> None:
-    assert urllib.request.urlopen(f"{base_url}/favicon.ico").status == 200
-    assert urllib.request.urlopen(f"{base_url}/healthz").status == 200
+    assert _open(f"{base_url}/favicon.ico").status == 200
+    assert _open(f"{base_url}/healthz").status == 200
 
 
 # --- Needs you ---------------------------------------------------------------------------
@@ -311,7 +329,11 @@ def test_health_dashboards_have_no_empty_weeks(page: Page) -> None:
 
 @pytest.mark.parametrize("path", SCREENS)
 def test_no_sideways_scroll_on_a_phone(browser: Browser, base_url: str, path: str) -> None:
-    ctx = browser.new_context(viewport={"width": 400, "height": 850}, base_url=base_url)
+    ctx = browser.new_context(
+        viewport={"width": 400, "height": 850},
+        base_url=base_url,
+        extra_http_headers=_auth_headers(),
+    )
     pg = ctx.new_page()
     pg.goto(path)
     width = pg.evaluate("document.documentElement.scrollWidth")
