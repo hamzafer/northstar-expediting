@@ -1,4 +1,4 @@
-.PHONY: setup test lint format typecheck check dev eval
+.PHONY: setup test lint format typecheck eval verify dev
 
 setup:
 	uv sync
@@ -7,6 +7,7 @@ test:
 	uv run pytest
 
 lint:
+	uv run ruff format --check src tests
 	uv run ruff check src tests
 
 format:
@@ -15,10 +16,10 @@ format:
 typecheck:
 	uv run pyright
 
-check: lint typecheck test
+eval:
+	uv run python -m northstar.evaluation.runner --replay --gate
+
+verify: lint typecheck test
 
 dev:
 	uv run uvicorn northstar.api.app:app --reload --port 8000
-
-eval:
-	uv run python -m northstar.evaluation.runner

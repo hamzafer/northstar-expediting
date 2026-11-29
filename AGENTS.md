@@ -1,11 +1,11 @@
 # AGENTS.md
 
 NorthStar Infrastructure Group (`PRO · Procurement`): Procurement Expediting Agent.
-Case brief: [BRIEF.md](BRIEF.md).
+Case brief: [BRIEF.md](BRIEF.md). Spec: [SPEC.md](SPEC.md).
 
 ## Read first
 
-- [docs/workflow.md](docs/workflow.md) before starting work (Neon is CTO; `.claude/agents/` and multi-model reviews run via T3 `delegate_task`).
+- [docs/workflow.md](docs/workflow.md) before starting work.
 - [docs/testing.md](docs/testing.md) before writing or changing tests.
 - [docs/pr-style.md](docs/pr-style.md) before writing a PR description.
 - [docs/design/README.md](docs/design/README.md) before building UI (`Needs you`, `Activity`, `Accuracy` first; use real eval numbers, never sample numbers).
@@ -21,6 +21,6 @@ Case brief: [BRIEF.md](BRIEF.md).
 
 ## Done means
 
-- `make check` passes (`ruff`, `pyright`, `pytest`).
-- Evals run against the answer key (Rules Baseline vs. LLM) and offline replay works end-to-end.
-- Required review passes from [docs/workflow.md](docs/workflow.md) are logged in `.local/reports/`.
+- `make verify` passes (`ruff`, `pyright`, `pytest`, offline eval gate, UI smoke).
+- Evals run against the held-out answer key (Rules Baseline vs. LLM) and offline replay works end-to-end.
+- One Codex (`gpt-6.2-sol`) correctness review per slice; `hiring-cto` once before submission.

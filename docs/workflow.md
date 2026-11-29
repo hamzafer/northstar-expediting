@@ -1,27 +1,21 @@
 # Workflow
 
-Neon (Cursor in T3) acts as CTO: drives each slice, delegates `.claude/agents/` and multi-model reviews via
-T3 `delegate_task`, and summarizes decisions for Hamza.
+One coding thread (Neon in T3) builds in small slices, verified by `make verify` on every change.
 
-```mermaid
-flowchart LR
-  U[1 Understand] --> D[2 Decide] --> P[3 Plan] --> B[4 Build] --> C[5 Check] --> L[6 Learn & Submit]
-  L -.-> D
-```
+## Loop per slice
 
-| Step | Skill / Work | Checker (`claudeAgent`) | Multi-Model Review |
-| --- | --- | --- | --- |
-| 1 Understand | Read `BRIEF.md`, inspect data | `data-skeptic` | |
-| 2 Decide | `/grill-with-docs` -> `GLOSSARY.md`, `docs/adr/` | `domain-expert` | **Claude Opus 5.5** per ADR |
-| 3 Plan | `/to-spec`, `/to-tickets` | | |
-| 4 Build | `/implement` + `/tdd` (`make check`) | | |
-| 5 Check | CI + `/code-review` | `panel-judge` | **Claude Fable 5.2** (every 2–3 ADRs/slices) + **one Codex (`gpt-6.2-sol`) pass per PR** |
-| 6 Learn & Submit | `/retro` + Submission Gate | `domain-expert`, `hiring-cto`, `teacher` | |
+1. **Build with TDD:** Write contract tests at the module seam (`docs/testing.md`), then implement the smallest deep module that passes.
+2. **Verify locally:** Run `make verify` (`ruff`, `pyright`, `pytest`, offline replay eval gate, UI smoke check).
+3. **One correctness review:** Run one fresh **Codex (`gpt-6.2-sol`)** review via `delegate_task` checking correctness and bugs only (skip style). Fix `must-fix` items (max 3 rounds).
+4. **Commit & push:** Small, single-purpose commit matching `docs/pr-style.md`.
+
+## Before submission
+
+- Run **`hiring-cto`** (`claudeAgent` via `delegate_task`) once against the finished repo, evals, and offline replay as a final rehearsal for the 5-minute exec read and 30-minute Q&A.
+- Keep `.local/pitch-ideas.md` and `.local/call-script.md` updated as slices land.
 
 ## Rules
 
-- **Prove what code can prove:** cleaner invariants, domino date math, quote-in-email, replay, sensitivity tests. Agents spend tokens only on judgment.
-- **Read-only checkers:** `.claude/agents/` write reports to `.local/reports/<YYYY-MM-DD>-<agent>-<topic>.md`, tagging findings `must-fix`, `should`, or `fyi`. Only builders edit code.
-- **Async brief (`teacher`):** While Hamza is away, `teacher` condenses `.local/reports/` into one short morning brief (every `must-fix` first, max 5 bullets, 1 decision).
-- **Submission Gate:** Before sending, `panel-judge` audits Tasks 2–3, `hiring-cto` audits Tasks 4–5 cold and runs offline replay, and `.local/pitch-ideas.md` / `.local/call-script.md` stay current.
-- **Flow & limits:** Commits/merges flow when CI and required reviews are green. Max 3 fix rounds per change, then Hamza decides. Repeat mistakes become tests or lint rules.
+- Prove what code can prove (cleaner, domino math, quote-in-email, replay, sensitivity, CI eval gate). Spend review tokens only on judgment code cannot check.
+- Never commit `_prep/`, `.local/`, secrets, or PII. No AI attribution anywhere.
+- Repeat mistakes become a test or lint rule, not another line of prose.
