@@ -224,8 +224,8 @@ def prompt_history(runs: list[dict]) -> list[HistoryRowVM]:
         prompts = s.get("prompt_files") or {"extract": "extract_v1.md"}
         n = rule["total_emails"]
         if s.get("eval_set_sha"):
-            test_set = f"Held-out v2 ({n} emails, separate author)"
-            note = "Honest score: the author never saw our prompt or code."
+            test_set = f"Held-out v2 ({n} emails, built and checked by hand)"
+            note = "Honest score: the prompts and code never saw these emails."
         else:
             test_set = f"v1 ({n} emails, same author as the prompt)"
             note = "Inflated: the prompt and keyword rule quoted this set's phrases. Retired."

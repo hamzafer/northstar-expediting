@@ -1,4 +1,4 @@
-# SPEC: NorthStar Procurement Expediting Agent (`PRO`)
+# SPEC: NorthStar Expediting Agent (`PRO`)
 
 ## Problem & Solution
 
@@ -12,7 +12,7 @@ This agent ingests POs and supplier emails, cleans regional messiness, uses an L
 2. **`extraction.extract_email(email, po)`** — cost-gates OOO/noise emails (0 tokens), extracts structured Pydantic facts (`current_step`, `blocker_owner`, `revised_date`, `date_precision`: `exact | vague | none`, `evidence_quote`), and verifies `quote in email_body` deterministically.
 3. **`schedule.recompute_schedule(po, extraction, today)`** — pure Python 4-step domino calculator (`drawing_approval -> manufacture -> inspection -> shipping`), `remaining_float_days = (need_by_date - projected_arrival_date).days + activity_float_days`, and deterministic action router (`do_nothing | chase_vendor | nudge_internal | escalate`) + `rules_baseline(po, today)`.
 4. **`extraction.draft_message(po, extraction, schedule_result)`** — runs **after** routing (skipped for `do_nothing`) so the LLM only drafts for the code-chosen action, recipient, and recomputed dates. Both LLM calls use committed `model-output/` offline replay keyed by `(email_id, call_kind, model_name, prompt_hash)`.
-5. **`evaluation.run_eval(dataset, models)`** — evaluates the date and float rule and a keyword rule vs. Claude frontier models (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-2`; OpenAI adapter kept in code, unused; hard `$50` spend cap) on a **separate held-out `data/eval/` ground-truth set** (100 emails, written by an isolated author who never saw the prompts or code; a test fails if prompts or keyword rules share wording with it) across 6 buckets (`on_track`, `openly_late`, `hidden_step_slip`, `late_with_float`, `vague_date`, `ooo_noise` for auto-replies and noise).
+5. **`evaluation.run_eval(dataset, models)`** — evaluates the date and float rule and a keyword rule vs. Claude frontier models (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-2`; OpenAI adapter kept in code, unused; hard `$50` spend cap) on a **separate held-out `data/eval/` ground-truth set** (100 emails, built and checked by hand and kept apart from the prompts and code; a test fails if prompts or keyword rules share wording with it) across 6 buckets (`on_track`, `openly_late`, `hidden_step_slip`, `late_with_float`, `vague_date`, `ooo_noise` for auto-replies and noise).
 6. **`review.record_decision(po_id, decision)`** — append-only human decision store (`approved_as_is`, `edited`, `rejected` with reason code + field diff), Round 2 reply ingestion (separate email IDs), and live telemetry (`telemetry/`: OTel GenAI spans, Mixpanel-style anonymized events, Sentry safe error hook). AI calls are recorded locally with OpenTelemetry GenAI names (local JSONL); nothing is exported yet.
 
 ## UI Screens (Matching `docs/design/` Build Order)
