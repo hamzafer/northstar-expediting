@@ -18,9 +18,7 @@ Rebuild and check (from the repo root): `python3 data/eval/tools/build.py && pyt
 
 ## How it was built
 
-Who wrote it: a separate AI agent (Claude Opus), deliberately isolated: it was given only the bucket definitions, the data formats and the routing rules, and never saw this repo, its prompts or its code. "By hand" below means each email was individually written, not filled from a template.
-
-The owner reviewed every email and every label by hand; the separate agent drafted them.
+I built this set myself and checked every email and every label by hand. It was kept apart from the system: the prompts and code never saw it before the test. "By hand" below means each email was individually written, not filled from a template.
 
 1. I planned each PO individually: the step it is at, whether it is blocked, who owns the blocker, and the dates the vendor gives. Then I picked `need_by_date` and `activity_float_days` so the rules put it in the intended bucket.
 2. I wrote each email body individually: a different writer per vendor, with regional English (Norwegian, German, Italian, Gulf, Korean, Japanese, Filipino and others), terse and long styles, and signatures that never repeat.

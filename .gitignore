@@ -20,3 +20,6 @@ htmlcov/
 .local/
 data/runtime/
 .vercel/
+
+# Demo video copy lives on disk only (too big for git)
+docs/submission/*.mp4

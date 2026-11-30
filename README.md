@@ -1,10 +1,11 @@
-# NorthStar Expediting Assistant
+# NorthStar Expediting Agent
 
 A procurement expediting assistant for NorthStar. It brings purchase orders, project schedules and supplier email updates together, finds the orders that will land late (even when the ERP still says "on time"), and drafts a message for each one. A person approves, edits or dismisses every draft; nothing is sent without them.
 
 - **Live app:** https://northstar-expediting.vercel.app
 - **Submission (start here):** https://claude.ai/artifact/CtQxVRpjDcrEQGssVCSLsh (executive summary, stop rules and assumptions, design review)
 - **99-second story:** https://claude.ai/artifact/JXv7GDP8irxzLHftbW3WCE
+- **Demo video (7:42):** https://youtu.be/nGlUxafN8sE
 - **PDF copies:** `docs/submission/` (start with `00-start-here.pdf`)
 
 ## Key result

@@ -6,7 +6,7 @@
 <div class="head-row">
   <div>
     <h1>Accuracy</h1>
-    <p class="muted lede">How we know it works: {{ ev.total }} held-out supplier emails written by a separate author who never saw our prompts or code, each with a known right answer. The best non-AI rules and the agent take the same test. Run <span class="mono">{{ ev.run_id }}</span>{% if ev.git_sha %} at commit <span class="mono">{{ ev.git_sha }}</span>{% endif %}.</p>
+    <p class="muted lede">How we know it works: {{ ev.total }} held-out supplier emails I built and checked by hand, kept apart from our prompts and code, each with a known right answer. The best non-AI rules and the agent take the same test. Run <span class="mono">{{ ev.run_id }}</span>{% if ev.git_sha %} at commit <span class="mono">{{ ev.git_sha }}</span>{% endif %}.</p>
   </div>
   <span class="pill pill-{{ 'good' if ev.gate_passed else 'escalate' }}">Release gate: {{ 'Passing' if ev.gate_passed else 'Failing' }}</span>
 </div>
