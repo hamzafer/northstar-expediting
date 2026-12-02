@@ -35,10 +35,11 @@
 <div class="card" style="padding:0;overflow:hidden;">
   <div class="tbl-wrap">
     <table class="grid-tbl orders-tbl">
-      <thead><tr><th>Order</th><th>Supplier</th><th>Region</th><th>Current step</th><th>Needed on site</th><th>Projected</th><th style="text-align:right;">Spare days</th><th>Status</th><th>Last heard</th></tr></thead>
+      <thead><tr><th class="num" style="text-align:right;">#</th><th>Order</th><th>Supplier</th><th>Region</th><th>Current step</th><th>Needed on site</th><th>Projected</th><th style="text-align:right;">Spare days</th><th>Status</th><th>Last heard</th></tr></thead>
       <tbody>
       {% for r in rows %}
         <tr>
+          <td class="num muted" style="text-align:right;">{{ loop.index }}</td>
           <td class="nowrap"><a href="/needs-you?po={{ r.po_id }}" style="font-weight:600;">{{ r.po_id }}</a> {{ r.item }}</td>
           <td>{{ r.vendor }}</td>
           <td>{{ r.region }}</td>
@@ -50,7 +51,7 @@
           <td class="nowrap {{ r.last_heard_tone }}">{{ r.last_heard }}</td>
         </tr>
       {% else %}
-        <tr><td colspan="9" class="muted" style="padding:20px;text-align:center;">No orders match these filters.</td></tr>
+        <tr><td colspan="10" class="muted" style="padding:20px;text-align:center;">No orders match these filters.</td></tr>
       {% endfor %}
       </tbody>
     </table>

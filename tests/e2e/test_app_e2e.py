@@ -258,7 +258,7 @@ def test_all_orders_filters_chips_and_links(page: Page) -> None:
     page.locator("#f-search").fill("Voltaro")
     expect(rows.first).to_contain_text("Voltaro")
     page.goto("/all-orders?region=NA")
-    for cell in page.locator("table.orders-tbl tbody tr td:nth-child(3)").all_inner_texts():
+    for cell in page.locator("table.orders-tbl tbody tr td:nth-child(4)").all_inner_texts():
         assert cell == "NA"
     page.goto("/all-orders?q=zzzz-no-match")
     expect(rows).to_have_count(1)
