@@ -13,7 +13,7 @@
     <div class="kill-chart">
       <span class="kill-line"></span>
       <span class="kill-lbl">Kill line: below 50%</span>
-      {% for b in h.bars %}<span class="chart-bar {{ 'sample' if b.sample }}" style="height:{{ b.height }}%;" title="{{ b.title }}"></span>{% endfor %}
+      {% for b in h.bars %}<span class="chart-bar {{ 'sample' if b.sample }}" style="height:{{ b.height }}%;" data-tip="{{ b.title }}" aria-label="{{ b.title }}"></span>{% endfor %}
     </div>
     <div class="chart-labels num">{% for b in h.bars %}<span class="{{ 'ink strong' if not b.sample }}">{{ b.label }}</span>{% endfor %}</div>
     <div style="display:flex;flex-wrap:wrap;gap:20px;" class="num">

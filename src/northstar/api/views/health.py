@@ -68,7 +68,16 @@ def health(
         BarVM(f"W{i + 1}", v, True, f"Sample week {i + 1}: {v}%")
         for i, v in enumerate(SAMPLE_WEEKS)
     ]
-    bars.append(BarVM("Now", live if live is not None else 2, False, "This demo session"))
+    bars.append(
+        BarVM(
+            "Now",
+            live if live is not None else 2,
+            False,
+            f"This week (live): {live}%"
+            if live is not None
+            else "This week (live): no decisions yet",
+        )
+    )
     reasons_count: dict[str, int] = {}
     for d in decisions:
         if d.reject_reason:
