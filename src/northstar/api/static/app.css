@@ -425,3 +425,11 @@ form.is-busy .is-busy-btn { opacity: 1; cursor: progress; }
 .trace-label { font-size: 12px; color: #45535E; font-weight: 600; }
 .trace-src { font-size: 12px; }
 .draft-check { align-self: flex-start; }
+
+.chart-bar { position: relative; cursor: default; }
+.chart-bar:hover { filter: brightness(0.92); }
+.chart-bar:hover::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; background: #1D2939; color: #FFFFFF; font-size: 12px; font-weight: 600;
+  padding: 4px 8px; border-radius: 6px; z-index: 5; pointer-events: none;
+}
