@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<div>
+  <h1>Data</h1>
+  <p class="muted lede">The inputs, counted. Demo project data first, then the separate held-out test set. Plain counts, no AI.</p>
+</div>
+<div class="data-tiles">
+  {% for label, value, sub in d.tiles %}
+  <div class="card data-tile"><span class="muted kpi-label">{{ label }}</span><span class="kpi-val num">{{ value }}</span><span class="muted" style="font-size:12.5px;">{{ sub }}</span></div>
+  {% endfor %}
+</div>
+<h2 style="margin-top:8px;">Demo project (what the app runs on)</h2>
+<div class="data-grid">
+  {% for c in d.charts_demo %}{% include "_data_bars.html" %}{% endfor %}
+</div>
+<h2 style="margin-top:8px;">Held-out test set ({{ d.eval_counts[0] }} emails, {{ d.eval_counts[1] }} orders, {{ d.eval_counts[2] }} real slips)</h2>
+<div class="data-grid">
+  {% for c in d.charts_eval %}{% include "_data_bars.html" %}{% endfor %}
+</div>
+{% endblock %}

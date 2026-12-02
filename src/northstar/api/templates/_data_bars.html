@@ -1,0 +1,12 @@
+<section class="card data-card">
+  <h3 style="margin:0;font-size:15px;">{{ c.title }}</h3>
+  <p class="muted" style="margin:2px 0 10px;font-size:12.5px;">{{ c.note }}</p>
+  {% for label, n, pct, extra in c.rows %}
+  <div class="dbar-row">
+    <span class="dbar-label">{{ label }}</span>
+    <span class="dbar-track"><span class="dbar-fill" style="width:{{ pct }}%;"></span></span>
+    <span class="dbar-n num">{{ n }}</span>
+    <span class="dbar-extra muted num">{{ extra }}</span>
+  </div>
+  {% endfor %}
+</section>
