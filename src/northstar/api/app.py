@@ -223,7 +223,7 @@ def create_app(store: EventStore | None = None) -> FastAPI:
     ) -> HTMLResponse:
         view, _, err = current()
         vf = request.query_params.get("view", "all")
-        vf = vf if vf in ("all", "needs", "quiet") else "all"
+        vf = vf if vf in ("all", "needs", "quiet", "late", "escalate") else "all"
         rows = orders_view.order_rows(view, quiet_days)
         needle = q.strip().lower()
         filtered = [
@@ -234,6 +234,8 @@ def create_app(store: EventStore | None = None) -> FastAPI:
             and (not needle or needle in f"{r.po_id} {r.item} {r.vendor}".lower())
             and (vf != "needs" or r.needs_you)
             and (vf != "quiet" or r.quiet)
+            and (vf != "late" or r.late)
+            and (vf != "escalate" or r.escalate)
         ]
         background.add_task(log_ui, "all_orders", "view")
         return render(

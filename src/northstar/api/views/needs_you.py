@@ -474,16 +474,21 @@ def money_line(needs: list[OrderRecord]) -> str:
 
 def tiles(
     view: DemoView, needs: list[OrderRecord], quiet_days: dict[str, int]
-) -> list[tuple[str, int]]:
+) -> list[tuple[str, int, str]]:
     quiet = sum(1 for row in order_rows(view, quiet_days) if row.quiet)
     return [
-        ("Open orders", len(view.orders)),
+        ("Open orders", len(view.orders), "/all-orders?view=all"),
         (
             "Will delay the project",
             sum(1 for r in view.orders.values() if r.schedule.remaining_float_days < 0),
+            "/all-orders?view=late",
         ),
-        ("Needs escalation", sum(1 for r in needs if r.schedule.action == "escalate")),
-        ("Unmatched or stale", view.stats.unmatched_emails + quiet),
+        (
+            "Needs escalation",
+            sum(1 for r in needs if r.schedule.action == "escalate"),
+            "/all-orders?view=escalate",
+        ),
+        ("Unmatched or stale", view.stats.unmatched_emails + quiet, "/activity?step=clean"),
     ]
 
 
@@ -491,7 +496,7 @@ def tiles(
 class NeedsYouVM:
     summary: str
     money: str
-    tiles: list[tuple[str, int]]
+    tiles: list[tuple[str, int, str]]
     needs: list[CardVM]
     settled: list[CardVM]
     fine_preview: list[CardVM]
