@@ -19,6 +19,7 @@ from pydantic import BaseModel
 
 from northstar.api.views import accuracy as accuracy_view
 from northstar.api.views import activity as activity_view
+from northstar.api.views import data as data_view
 from northstar.api.views import health as health_view
 from northstar.api.views import needs_you as needs_you_view
 from northstar.api.views import orders as orders_view
@@ -67,6 +68,7 @@ SCREEN_TITLES = {
     "activity": "Activity",
     "accuracy": "Accuracy",
     "health": "Health",
+    "data": "Data",
 }
 
 
@@ -273,6 +275,12 @@ def create_app(store: EventStore | None = None) -> FastAPI:
             ev = accuracy_view.accuracy(summary, emails, oracle)
         history = accuracy_view.prompt_history(_all_runs())
         return render(request, "accuracy.html", "accuracy", view, err, ev=ev, history=history)
+
+    @app.get("/data", response_class=HTMLResponse)
+    def screen_data(request: Request) -> HTMLResponse:
+        view, _, err = current()
+        d = data_view.data_screen(view, REPO_ROOT)
+        return render(request, "data.html", "data", view, err, d=d)
 
     @app.get("/health", response_class=HTMLResponse)
     def screen_health(request: Request) -> HTMLResponse:
