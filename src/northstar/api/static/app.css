@@ -433,3 +433,7 @@ form.is-busy .is-busy-btn { opacity: 1; cursor: progress; }
   white-space: nowrap; background: #1D2939; color: #FFFFFF; font-size: 12px; font-weight: 600;
   padding: 4px 8px; border-radius: 6px; z-index: 5; pointer-events: none;
 }
+
+.kpi-link { color: inherit; text-decoration: none; cursor: pointer; transition: background 0.12s; }
+.kpi-link:hover { background: #F2F6FA; }
+.kpi-link:hover .kpi-label { color: #0B5FA5; text-decoration: underline; }

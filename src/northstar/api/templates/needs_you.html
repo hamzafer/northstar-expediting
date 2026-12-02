@@ -12,8 +12,8 @@
   </div>
 </div>
 <div class="kpi-strip" id="needs-tiles">
-  {% for label, value in vm.tiles %}
-  <div class="kpi-cell"><span class="muted kpi-label">{{ label }}</span><span class="kpi-val">{{ value }}</span></div>
+  {% for label, value, href in vm.tiles %}
+  <a class="kpi-cell kpi-link" href="{{ href }}"><span class="muted kpi-label">{{ label }}</span><span class="kpi-val">{{ value }}</span></a>
   {% endfor %}
 </div>
 <div class="split-work">

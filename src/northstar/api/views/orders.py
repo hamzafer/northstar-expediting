@@ -26,6 +26,8 @@ class OrderRowVM:
     last_heard_tone: str
     needs_you: bool
     quiet: bool
+    late: bool = False
+    escalate: bool = False
     spare_note: str = ""
 
 
@@ -77,6 +79,8 @@ def order_rows(view: DemoView, quiet_days: dict[str, int]) -> list[OrderRowVM]:
                 last_heard_tone="warn" if quiet else "muted",
                 needs_you=pending,
                 quiet=quiet,
+                late=sched.remaining_float_days < 0,
+                escalate=pending and sched.action == "escalate",
                 spare_note=_spare_note(rec),
             )
         )
