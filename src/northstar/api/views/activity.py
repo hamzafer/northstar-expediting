@@ -114,7 +114,7 @@ def _raw_lines(rows: list[dict[str, object]], limit: int = 7) -> str:
 def activity(view: DemoView, snapshot: Snapshot, selected: str | None) -> ActivityVM:
     stats = view.stats
     keys = [s.key for s in view.activity]
-    sel = selected if selected in keys else "clean"
+    sel = selected if selected in keys else "ingest"
     steps = [
         PipelineStepVM(
             key=s.key,

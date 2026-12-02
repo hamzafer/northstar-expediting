@@ -277,6 +277,8 @@ def test_all_orders_filters_chips_and_links(page: Page) -> None:
 
 def test_activity_step_cards_switch_the_panel(page: Page) -> None:
     page.goto("/activity")
+    expect(page.locator("#step-panel h2")).to_have_text("Ingest")
+    page.goto("/activity?step=clean")
     expect(page.locator("#step-panel h2")).to_have_text("Clean and filter")
     expect(page.locator(".held-box")).to_contain_text("Held for you: 1 email")
     titles = {
